@@ -1,4 +1,174 @@
 @import 'tailwindcss';
-/* Design tokens are owned by the UI workstream (Agent A). */
-:root { color-scheme: dark; }
-body { background: #0b0a10; color: #ece9f5; }
+
+/*
+ * SHIZEN design tokens (workstream A).
+ *
+ * Palette: sumi (ink) blacks, fuji (wisteria) violets. Provenance uses three
+ * distinct hues so authentic / human / generated never look alike.
+ * Type: Zen Kaku Gothic New for UI + Japanese body text, Shippori Mincho B1 for
+ * display kanji (the ink-brush moments). System fallbacks keep Japanese legible
+ * offline.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Sumi: surfaces, from the page floor upward */
+  --color-sumi-950: #08070c;
+  --color-sumi-900: #0b0a10; /* page */
+  --color-sumi-850: #110f17; /* sidebar / bars */
+  --color-sumi-800: #15131d; /* card */
+  --color-sumi-750: #1b1825; /* raised card / hover */
+  --color-sumi-700: #242031; /* inputs, tracks */
+  --color-sumi-600: #2f2a40; /* hairlines */
+  --color-sumi-500: #433c58; /* strong borders */
+
+  /* Washi: text on dark */
+  --color-washi-50: #f3f0fa;
+  --color-washi-100: #e6e1f1;
+  --color-washi-300: #b9b2cb;
+  --color-washi-400: #958ea9;
+  --color-washi-500: #736c87;
+
+  /* Fuji (wisteria): primary accent */
+  --color-fuji-200: #ddd3ff;
+  --color-fuji-300: #c4b3ff;
+  --color-fuji-400: #a68bff;
+  --color-fuji-500: #8b6cf6;
+  --color-fuji-600: #7050e0;
+  --color-fuji-700: #5a3cc0;
+  --color-fuji-900: #2a1d5c;
+  --color-fuji-950: #1a1238;
+
+  /* Supporting hues (status, provenance, skills) */
+  --color-wakatake-300: #9fe0bf; /* young bamboo: authentic, success */
+  --color-wakatake-500: #4fb889;
+  --color-wakatake-900: #12342a;
+  --color-kohaku-300: #f2cf8f; /* amber: generated, caution */
+  --color-kohaku-500: #d9a24a;
+  --color-kohaku-900: #3a2a10;
+  --color-sora-300: #9cc7f5; /* sky: human-written, info */
+  --color-sora-500: #5a9be0;
+  --color-sora-900: #142a44;
+  --color-beni-300: #f4a3b4; /* crimson: errors only */
+  --color-beni-500: #e0607c;
+  --color-beni-900: #3d1520;
+
+  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+  --font-mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+
+  /* Type scale (major third from 16px) */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 0 0 1px rgb(166 139 255 / 0.35), 0 8px 28px -10px rgb(112 80 224 / 0.55);
+
+  --ease-ink: cubic-bezier(0.22, 0.8, 0.25, 1);
+
+  --animate-ink-in: ink-in 900ms var(--ease-ink) both;
+  --animate-rise: rise 420ms var(--ease-ink) both;
+  --animate-sheet-up: sheet-up 280ms var(--ease-ink) both;
+
+  @keyframes ink-in {
+    from { clip-path: inset(0 0 100% 0); opacity: 0.2; filter: blur(2px); }
+    to { clip-path: inset(0 0 0 0); opacity: 1; filter: blur(0); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    background: var(--color-sumi-900);
+  }
+  body {
+    background: var(--color-sumi-900);
+    color: var(--color-washi-100);
+    font-family: var(--font-sans);
+    font-feature-settings: 'palt' 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  :lang(ja) {
+    line-break: strict;
+    word-break: normal;
+  }
+  ruby rt {
+    font-size: 0.5em;
+    color: var(--color-washi-400);
+    letter-spacing: 0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-fuji-400);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  ::selection {
+    background: var(--color-fuji-700);
+    color: var(--color-white);
+  }
+  dialog::backdrop {
+    background: rgb(5 4 10 / 0.72);
+    backdrop-filter: blur(3px);
+  }
+}
+
+@layer components {
+  /* Seigaiha (blue-sea wave) pattern, drawn as stacked arcs. Decorative only. */
+  .pattern-seigaiha {
+    --wave: rgb(166 139 255 / 0.07);
+    background-image:
+      radial-gradient(circle at 100% 150%, transparent 24%, var(--wave) 24% 26%, transparent 26% 34%, var(--wave) 34% 36%, transparent 36% 44%, var(--wave) 44% 46%, transparent 46%),
+      radial-gradient(circle at 0 150%, transparent 24%, var(--wave) 24% 26%, transparent 26% 34%, var(--wave) 34% 36%, transparent 36% 44%, var(--wave) 44% 46%, transparent 46%),
+      radial-gradient(circle at 50% 100%, transparent 24%, var(--wave) 24% 26%, transparent 26% 34%, var(--wave) 34% 36%, transparent 36% 44%, var(--wave) 44% 46%, transparent 46%);
+    background-size: 48px 24px;
+  }
+  .pattern-fade-down {
+    mask-image: linear-gradient(to bottom, black, transparent);
+  }
+  .pattern-fade-up {
+    mask-image: linear-gradient(to top, black, transparent 85%);
+  }
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .px-safe {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
