@@ -69,6 +69,15 @@ export interface SelectNewItemsInput {
   count?: number;
   /** Allow one grammar point in the selection (default true). Never more than one. */
   includeGrammar?: boolean;
+  /**
+   * Teaching window: only the next N not-yet-introduced vocab items, in the
+   * milestone's authored teaching order, compete on priority. Keeps the
+   * curriculum's sequence (はじめまして before 好き) while letting frequency,
+   * usefulness and interests reorder locally. Default max(4, 2 * count).
+   * Items the learner has met in their own media always compete, whatever their
+   * position. Pass Infinity to rank the whole milestone.
+   */
+  window?: number;
 }
 
 /** Ids the learner has already met (any live review row, or a non-unseen vocab status). */
@@ -113,9 +122,11 @@ export function selectNewItems(input: SelectNewItemsInput): string[] {
     grammarPick = milestone.grammarIds.find((id) => !introduced.has(id) && prerequisitesMet(content, id, introduced));
   }
 
+  const window = Math.max(1, input.window ?? Math.max(4, 2 * count));
   const candidates = milestone.vocabIds
     .map((id) => content.vocab.get(id))
     .filter((v): v is VocabularyItem => !!v && !introduced.has(v.id) && !ignored.has(v.id))
+    .filter((v, pos) => pos < window || (encounters.get(v.id) ?? 0) > 0)
     .map((item, i) => ({
       item,
       i,

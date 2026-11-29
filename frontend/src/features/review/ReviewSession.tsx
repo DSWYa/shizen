@@ -22,11 +22,15 @@ export interface ReviewSessionProps {
   params: FsrsParams;
   now: () => Date;
   onFinish: (summary: SessionSummaryData) => void;
+  /** Lesson these reviews belong to (practice inside a daily lesson). */
+  lessonId?: string | null;
+  /** Label for the button that ends early. */
+  endLabel?: string;
 }
 
 type Loaded = { exercise: Exercise; previews: Record<Grade, IntervalPreview>; shownAt: number };
 
-export function ReviewSession({ tasks, rows, recentEvents, provider, params, now, onFinish }: ReviewSessionProps) {
+export function ReviewSession({ tasks, rows, recentEvents, provider, params, now, onFinish, lessonId = null, endLabel = 'End session' }: ReviewSessionProps) {
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [busy, setBusy] = useState(false);
@@ -99,6 +103,7 @@ export function ReviewSession({ tasks, rows, recentEvents, provider, params, now
           durationMs: Math.max(0, at.getTime() - loaded.shownAt),
           at,
           params,
+          lessonId,
         });
         graded.current[outcome.grade] += 1;
         setIndex((i) => i + 1);
@@ -108,7 +113,7 @@ export function ReviewSession({ tasks, rows, recentEvents, provider, params, now
         setBusy(false);
       }
     },
-    [tasks, index, loaded, busy, now, params],
+    [tasks, index, loaded, busy, now, params, lessonId],
   );
 
   return (
@@ -118,7 +123,7 @@ export function ReviewSession({ tasks, rows, recentEvents, provider, params, now
           {Math.min(index + 1, tasks.length)} of {tasks.length}
         </span>
         <button type="button" onClick={() => finish(index)} className="rounded-xl px-3 py-2 opacity-70 hover:opacity-100">
-          End session
+          {endLabel}
         </button>
       </header>
       <div className="h-1 overflow-hidden rounded-full bg-white/10">
