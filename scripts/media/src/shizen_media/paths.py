@@ -45,6 +45,10 @@ class Workspace:
     def bundles(self) -> Path:
         return self.generated / "bundles"
 
+    @property
+    def proxies(self) -> Path:
+        return self.generated / "proxies"
+
     def resolve_input(self, path: str | Path, *, allow_generated: bool = False) -> Path:
         """Resolve a user-supplied input path; it must live under media/ (or generated/)."""
         p = Path(path)

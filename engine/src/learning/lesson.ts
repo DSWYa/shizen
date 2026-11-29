@@ -21,11 +21,15 @@ import type {
   UserVocabularyRow,
   VocabularyItem,
 } from '../types';
+import { selectClips } from '../media/clips';
+import type { TokenizedSegment } from '../media/types';
 import { introducedItemIds, nextMilestone, selectNewItems } from './progression';
 
 export type LessonStep =
   /** Listen to a sentence first (no text), say what you caught, then see it explained. */
   | { kind: 'encounter'; sentenceId: string; newItemIds: string[] }
+  /** The same, but with a real clip from the learner's own media. */
+  | { kind: 'clip'; clip: LessonClip }
   /** Meet a new vocabulary item or grammar point. */
   | { kind: 'introduce'; itemId: string }
   /** A graded retrieval exercise; recorded as a review so the item enters the SRS. */
@@ -34,6 +38,25 @@ export type LessonStep =
   | { kind: 'produce'; itemIds: string[]; modelSentenceIds: string[] }
   /** Due reviews folded into the lesson (bounded by mode). */
   | { kind: 'review'; tasks: StudyTask[] };
+
+/** A moment in the learner's own media that contains a word being taught. */
+export interface LessonClip {
+  mediaId: string;
+  segmentIdxs: number[];
+  start_ms: number;
+  end_ms: number;
+  text: string;
+  /** New items heard in the clip. */
+  newItemIds: string[];
+  /** Words in the clip SHIZEN doesn't know yet (besides the new items). */
+  otherUnknown: number;
+}
+
+/** Tokenised, timestamped segments of one imported title. */
+export interface LessonMediaSource {
+  mediaId: string;
+  segments: readonly TokenizedSegment[];
+}
 
 export interface LessonPlan {
   mode: DailyMode;
@@ -57,6 +80,8 @@ export interface PlanLessonInput {
   goalMilestoneId?: string | null;
   /** Due review tasks, already prioritised (reviews/queue buildQueue). */
   dueTasks?: readonly StudyTask[];
+  /** The learner's imported media; a real clip replaces the first encounter when one fits. */
+  media?: readonly LessonMediaSource[];
 }
 
 interface ModeShape {
@@ -109,6 +134,7 @@ const MODE: Record<DailyMode, ModeShape> = {
 /** Minutes per step kind, used only for the estimate shown to the learner. */
 const STEP_MINUTES: Record<LessonStep['kind'], number> = {
   encounter: 1.5,
+  clip: 2,
   introduce: 0.75,
   exercise: 0.5,
   produce: 2,
@@ -164,6 +190,50 @@ function interleaveBySkillRound(perItem: StudyTask[][]): StudyTask[] {
   return out;
 }
 
+/**
+ * Find a short clip (1.2-8 s of dialogue) in the learner's media that contains
+ * at least one of the new items. Prefers clips with the fewest other unknown
+ * words, then the clip selector's own score. A beginner knows few words, so
+ * the known-ratio floor is dropped here; the cap on other unknowns keeps it
+ * from being overwhelming. Deterministic.
+ */
+export function pickLessonClip(
+  sources: readonly LessonMediaSource[],
+  newItemIds: readonly string[],
+  known: ReadonlySet<string>,
+  maxOtherUnknown = 4,
+): LessonClip | null {
+  const want = new Set(newItemIds);
+  let best: (LessonClip & { score: number }) | null = null;
+  for (const src of sources) {
+    const candidates = selectClips(src.segments, known, {
+      minMs: 1200,
+      maxMs: 8000,
+      minUnknown: 1,
+      maxUnknown: maxOtherUnknown + want.size,
+      minKnownRatio: 0,
+      limit: 200,
+    });
+    for (const c of candidates) {
+      const heard = c.unknown.filter((u) => want.has(u));
+      if (heard.length === 0) continue;
+      const otherUnknown = c.unknown.length - heard.length;
+      if (otherUnknown > maxOtherUnknown) continue;
+      const better =
+        !best ||
+        heard.length > best.newItemIds.length ||
+        (heard.length === best.newItemIds.length &&
+          (otherUnknown < best.otherUnknown || (otherUnknown === best.otherUnknown && c.score > best.score)));
+      if (better) {
+        best = { mediaId: src.mediaId, segmentIdxs: c.segmentIdxs, start_ms: c.start_ms, end_ms: c.end_ms, text: c.text, newItemIds: heard, otherUnknown, score: c.score };
+      }
+    }
+  }
+  if (!best) return null;
+  const { score: _score, ...clip } = best;
+  return clip;
+}
+
 export function planLesson(input: PlanLessonInput): LessonPlan {
   const { content, mode } = input;
   const shape = MODE[mode];
@@ -217,7 +287,10 @@ export function planLesson(input: PlanLessonInput): LessonPlan {
   const steps: LessonStep[] = [];
   if (newItemIds.length > 0) {
     const known = new Set(introduced);
-    for (const s of pickEncounterSentences(content, newItemIds, known, shape.encounters)) {
+    const clip = input.media?.length ? pickLessonClip(input.media, newItemIds, known) : null;
+    if (clip) steps.push({ kind: 'clip', clip });
+    const sentenceEncounters = Math.max(0, shape.encounters - (clip ? 1 : 0));
+    for (const s of pickEncounterSentences(content, newItemIds, known, sentenceEncounters)) {
       steps.push({ kind: 'encounter', sentenceId: s.id, newItemIds: newItemIds.filter((i) => [...s.vocabIds, ...s.grammarIds].includes(i)) });
     }
     for (const id of newItemIds) steps.push({ kind: 'introduce', itemId: id });

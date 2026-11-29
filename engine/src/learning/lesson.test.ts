@@ -84,3 +84,42 @@ describe('pickEncounterSentences', () => {
     for (const s of picks) expect([...s.vocabIds, ...s.grammarIds].some((x) => plan.newItemIds.includes(x))).toBe(true);
   });
 });
+
+describe('media clips in lessons', () => {
+  const seg = (idx: number, start: number, end: number, text: string, vocab: (string | null)[]) => ({
+    idx, start_ms: start, end_ms: end, text,
+    tokens: vocab.map((v, i) => ({ surface: `${text}-${i}`, ...(v ? { vocabId: v } : {}) })),
+  });
+
+  it('replaces the first encounter with a clip that contains a new word', async () => {
+    const { pickLessonClip } = await import('./lesson');
+    const first = planLesson({ content, mode: 'normal', schedule: [] });
+    const target = first.newItemIds.find((id) => id.startsWith('v:'))!;
+    const media = [{
+      mediaId: 'm1',
+      segments: [
+        seg(0, 0, 3000, 'no target here', [null, null]),
+        seg(1, 10_000, 13_000, 'has the target', [target, null]),
+        seg(2, 20_000, 23_000, 'target but crowded', [target, null, null, null, null, null, null]),
+      ],
+    }];
+    const clip = pickLessonClip(media, first.newItemIds, new Set());
+    expect(clip).toMatchObject({ mediaId: 'm1', segmentIdxs: [1], start_ms: 10_000, end_ms: 13_000, newItemIds: [target], otherUnknown: 1 });
+
+    const plan = planLesson({ content, mode: 'normal', schedule: [], media });
+    expect(plan.steps[0]).toMatchObject({ kind: 'clip', clip: { mediaId: 'm1' } });
+    expect(plan.steps.filter((s) => s.kind === 'encounter')).toHaveLength(0);
+  });
+
+  it('falls back to example sentences when no clip fits', () => {
+    const media = [{ mediaId: 'm1', segments: [seg(0, 0, 3000, 'nothing useful', [null])] }];
+    const plan = planLesson({ content, mode: 'normal', schedule: [], media });
+    expect(plan.steps[0]?.kind).toBe('encounter');
+  });
+
+  it('ignores clips that are too long or have too many unknown words', async () => {
+    const { pickLessonClip } = await import('./lesson');
+    const media = [{ mediaId: 'm1', segments: [seg(0, 0, 30_000, 'long', ['v:x', null])] }];
+    expect(pickLessonClip(media, ['v:x'], new Set())).toBeNull();
+  });
+});

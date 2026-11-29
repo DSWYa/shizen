@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { planLesson, type DailyMode, type LessonPlan } from '@shizen/engine';
+import { planLesson, type DailyMode, type LessonMediaSource, type LessonPlan } from '@shizen/engine';
 import { content } from '@shizen/engine/content';
 import { buildQueue } from '@shizen/engine/reviews/index';
 import { DAILY_MODES } from '../../app/daily-modes';
@@ -15,13 +15,21 @@ const isMode = (m: string | null): m is DailyMode => m === 'low_energy' || m ===
 function useLearnerExtras() {
   const userId = getCurrentUserId();
   return useLiveQuery(async () => {
-    const [userVocabulary, goals, prefs] = await Promise.all([
+    const [userVocabulary, goals, prefs, mediaRows] = await Promise.all([
       db.user_vocabulary.where('user_id').equals(userId).filter((r) => !r.deleted_at).toArray(),
       db.learning_goals.where('user_id').equals(userId).filter((g) => !g.deleted_at && g.status === 'active').toArray(),
       db.user_preferences.where('user_id').equals(userId).filter((p) => !p.deleted_at).first(),
+      // Only titles with a video/audio file attached on this device can provide clips.
+      db.media.where('user_id').equals(userId).filter((m) => !m.deleted_at && !!m.local_key).toArray(),
     ]);
     goals.sort((a, b) => a.created_at.localeCompare(b.created_at));
-    return { userVocabulary, activeGoal: goals[0] ?? null, prefs: prefs ?? null };
+    const media: LessonMediaSource[] = [];
+    for (const m of mediaRows) {
+      const segments = await db.media_segments.where('media_id').equals(m.id).filter((s) => !s.deleted_at).toArray();
+      if (segments.length) media.push({ mediaId: m.id, segments });
+    }
+    const mediaTitles = new Map(mediaRows.map((m) => [m.id, m.part_label ? `${m.title} · ${m.part_label}` : m.title]));
+    return { userVocabulary, activeGoal: goals[0] ?? null, prefs: prefs ?? null, media, mediaTitles };
   }, [userId]);
 }
 
@@ -55,6 +63,7 @@ export function LearnPage() {
       weights: extras.prefs?.priority_weights ?? null,
       goalMilestoneId: extras.activeGoal?.milestone_id ?? null,
       dueTasks: queue.tasks.filter((t) => t.reason !== 'new'),
+      media: extras.media,
     });
   }, [data, extras, mode, openedAt, fsrsParams]);
 
@@ -164,6 +173,11 @@ export function LearnPage() {
             </div>
           ) : (
             <p className="text-washi-300">Nothing new today, just a few things worth keeping fresh.</p>
+          )}
+          {plan.steps[0]?.kind === 'clip' && (
+            <p className="text-sm text-washi-300">
+              Starts with a real clip from <span className="text-washi-50">{extras?.mediaTitles.get(plan.steps[0].clip.mediaId) ?? 'your media'}</span>.
+            </p>
           )}
           {reviewCount > 0 && (
             <p className="text-sm text-washi-400">

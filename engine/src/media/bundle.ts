@@ -122,6 +122,37 @@ export function buildLemmaIndex(lexicon: readonly LexiconEntry[]) {
   };
 }
 
+/**
+ * Fixed phrases (はじめまして, よろしくお願いします, いらっしゃいませ) are split by
+ * Sudachi into several tokens, so they can't be found by lemma. This index maps
+ * every written form, alternate and reading of the lexicon to its id, for
+ * longest-match over runs of 2+ consecutive token surfaces.
+ */
+export function buildPhraseIndex(lexicon: readonly LexiconEntry[]): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const e of lexicon) {
+    for (const f of [e.written, ...(e.alternates ?? []), e.reading]) {
+      const k = kataToHira(f);
+      if (k && !m.has(k)) m.set(k, e.id);
+    }
+  }
+  return m;
+}
+
+const MAX_PHRASE_TOKENS = 8;
+
+/** Length (in tokens) and id of the longest phrase starting at `i`, if any spans 2+ tokens. */
+function matchPhrase(tokens: readonly BundleToken[], i: number, phrases: ReadonlyMap<string, string>): { n: number; id: string } | null {
+  let surface = kataToHira(tokens[i]!.surface);
+  let best: { n: number; id: string } | null = null;
+  for (let j = i + 1; j < tokens.length && j - i < MAX_PHRASE_TOKENS; j++) {
+    surface += kataToHira(tokens[j]!.surface);
+    const id = phrases.get(surface);
+    if (id) best = { n: j - i + 1, id };
+  }
+  return best;
+}
+
 const CONJUGATING = new Set(['動詞', '形容詞', '助動詞']);
 const TE_PARTICLES = new Set(['て', 'で', 'ちゃ', 'じゃ', 'たり', 'だり', 'ば']);
 
@@ -145,6 +176,7 @@ export interface BundleImport {
  */
 export function importBundleSegments(bundle: MediaBundle, lexicon: readonly LexiconEntry[]): BundleImport {
   const lookup = buildLemmaIndex(lexicon);
+  const phrases = buildPhraseIndex(lexicon);
   const linker = buildLinker(lexicon);
   let relinked = 0;
   const segments = [...bundle.segments]
@@ -155,7 +187,21 @@ export function importBundleSegments(bundle: MediaBundle, lexicon: readonly Lexi
       if (s.tokens && s.tokens.map((t) => t.surface).join('') === s.text) {
         tokens = [];
         let prevPos: string | undefined;
-        for (const t of s.tokens) {
+        const src = s.tokens;
+        for (let i = 0; i < src.length; i++) {
+          const t = src[i]!;
+          const phrase = matchPhrase(src, i, phrases);
+          if (phrase) {
+            const run = src.slice(i, i + phrase.n);
+            tokens.push({
+              surface: run.map((x) => x.surface).join(''),
+              reading: run.map((x) => kataToHira(x.reading ?? x.surface)).join(''),
+              vocabId: phrase.id,
+            });
+            prevPos = undefined; // a fixed phrase is not conjugated further
+            i += phrase.n - 1;
+            continue;
+          }
           const vocabId = lookup(t.lemma, t.lemma_reading);
           const prev = tokens[tokens.length - 1];
           // Fold auxiliaries into the verb/adjective they conjugate (食べ+まし+た → 食べました),

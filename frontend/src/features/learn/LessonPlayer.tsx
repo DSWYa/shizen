@@ -7,6 +7,7 @@ import { db, getCurrentUserId } from '../../services/db';
 import { useExerciseProvider } from '../review/exercise-provider';
 import { ReviewSession, type SessionSummaryData } from '../review/ReviewSession';
 import { ensureActiveGoal, finishLesson, markVocabularyMet, saveProduction, startLesson } from './lesson-repo';
+import { ClipStep } from './ClipStep';
 import { segmentPlan } from './segments';
 import { EncounterStep, IntroduceStep, ProduceStep } from './steps';
 
@@ -140,6 +141,7 @@ export function LessonPlayer({ plan, recentEvents, params, onExit }: LessonPlaye
           onDone={next}
         />
       )}
+      {seg.kind === 'step' && seg.step.kind === 'clip' && <ClipStep key={index} clip={seg.step.clip} onDone={next} />}
       {seg.kind === 'step' && seg.step.kind === 'introduce' && <IntroduceStep key={index} itemId={seg.step.itemId} onDone={next} />}
       {seg.kind === 'step' && seg.step.kind === 'produce' && (
         <ProduceStep

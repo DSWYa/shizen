@@ -60,3 +60,25 @@ describe('importBundleSegments', () => {
     expect(linked.find((t) => t.surface === 'ラーメン')!.vocabId).toBe('v:ramen');
   });
 });
+
+describe('fixed phrases split by Sudachi', () => {
+  it('merges consecutive tokens into one linked phrase (longest match)', async () => {
+    const { content } = await import('../content');
+    const lexicon = [...content.vocab.values()];
+    const tok = (surface: string, lemma: string, pos: string, reading = surface) => ({ surface, lemma, lemma_reading: reading, reading, pos });
+    const bundle = parseBundle({
+      kind: 'shizen-media-bundle', version: 1,
+      source: { file: 'x.srt', format: 'srt' },
+      segments: [
+        { idx: 0, start_ms: 0, end_ms: 2000, text: 'はじめまして。', speaker: null,
+          tokens: [tok('はじめ', 'はじめる', '動詞'), tok('まし', 'ます', '助動詞'), tok('て', 'て', '助詞'), tok('。', '。', '補助記号')] },
+        { idx: 1, start_ms: 3000, end_ms: 5000, text: 'よろしくお願いします。', speaker: null,
+          tokens: [tok('よろしく', 'よろしく', '副詞'), tok('お', 'お', '接頭辞'), tok('願い', '願う', '動詞', 'ねがい'), tok('し', 'する', '動詞'), tok('ます', 'ます', '助動詞'), tok('。', '。', '補助記号')] },
+      ],
+    });
+    if ('error' in bundle) throw new Error(bundle.error);
+    const { segments } = importBundleSegments(bundle.bundle, lexicon);
+    expect(segments[0]!.tokens[0]).toMatchObject({ surface: 'はじめまして', vocabId: 'v:hajimemashite' });
+    expect(segments[1]!.tokens[0]).toMatchObject({ surface: 'よろしくお願いします', vocabId: 'v:yoroshiku-onegaishimasu' });
+  });
+});

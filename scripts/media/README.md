@@ -11,6 +11,7 @@ own or are allowed to access. Do not break DRM.
 | `transcribe <file>` | Runs faster-whisper and writes `generated/transcripts/<name>.<model>.srt` and `.json` | `transcribe` extra and a model download |
 | `tokenize <subtitle\|transcript.json>` | Runs SudachiPy and writes `generated/bundles/<name>.shizen.json` for the web app to import | `tokenize` extra (or `--no-sudachi`) |
 | `clip <file> --start S --end S` | Cuts a short clip with FFmpeg into `generated/clips/`. Clips are cached by a hash and only made when you ask | FFmpeg on PATH |
+| `proxy <file> [--height 480]` | Writes a small H.264/AAC MP4 of a whole episode to `generated/proxies/`, with the same timeline, so browsers can play it (HEVC/FLAC can't). Cached | FFmpeg on PATH |
 
 ## Setup
 
@@ -34,6 +35,8 @@ uv run --project scripts/media shizen-media tokenize media/anime/show/ep01.ja.sr
 uv run --project scripts/media shizen-media transcribe media/podcast/ep5.mp3 --model small
 uv run --project scripts/media shizen-media tokenize generated/transcripts/ep5.small.json
 uv run --project scripts/media shizen-media clip media/anime/show/ep01.mkv --start 83.2 --end 89.0
+uv run --project scripts/media shizen-media proxy media/anime/show/ep01.mkv
+uv run --project scripts/media shizen-media transcribe media/anime/show/ep01.mkv --model large-v3-turbo
 ```
 
 Paths can be relative to the current folder or to the repo root. The tool

@@ -1,4 +1,32 @@
 # Local media (never committed)
-Put media you legally own or can legally access here, e.g. `media/anime/<series>/<episode>.mkv`
-alongside its subtitle file (`.srt`, `.ass`, `.vtt`). Only metadata and transcripts you
-import are stored by SHIZEN; files stay on this PC. See `scripts/media/README.md`.
+
+Put media you legally own or can legally access here. Files stay on this PC: SHIZEN only
+stores the transcript text and timestamps, and plays clips straight from your file.
+
+## Adding anime episodes
+
+1. Make a folder per show and name episodes so they sort:
+   ```
+   media/anime/polar-bear-cafe/ep01.mkv
+   media/anime/polar-bear-cafe/ep02.mkv
+   media/anime/soul-eater/ep01.mp4
+   ```
+   If you have a Japanese subtitle file for an episode, put it next to it with the same
+   name: `ep01.ja.srt` (or `.ass` / `.vtt`). It's more accurate than speech recognition.
+2. Tell Claude the episodes are in. For each one, Claude runs the local tool
+   (`scripts/media`):
+   - **transcribe:** only when there's no Japanese subtitle file. Uses faster-whisper
+     large-v3-turbo on the CPU, roughly 15–25 min per 24-min episode. The output is a
+     *machine transcript* and SHIZEN labels it that way.
+   - **tokenize:** splits the Japanese into words (SudachiPy) and writes
+     `generated/bundles/<episode>.shizen.json`.
+   - **proxy:** writes a small browser-friendly copy to `generated/proxies/`. Many
+     downloads use HEVC/x265 video or FLAC audio, which browsers can't play.
+3. In SHIZEN: **Media → Add media**. Enter the title and episode, choose the
+   `.shizen.json` bundle as the transcript, and attach the video, preferably the proxy `.mp4`.
+4. From then on, **Learn** opens with a real 1–8 s clip from your episodes whenever a
+   word you're learning appears in one. The Media page has the full transcript and the
+   viewing modes.
+
+Encrypted "offline downloads" from streaming apps can't be used: they only play inside
+the app. Clips play on this PC only; the phone can't reach this folder.

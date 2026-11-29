@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import __version__
 from .bundle import build_bundle, write_bundle
-from .clip import ClipError, make_clip, parse_time
+from .clip import ClipError, make_clip, make_proxy, parse_time
 from .paths import PathError, Workspace, find_repo_root
 from .scan import scan
 from .subtitles import parse_subtitles
@@ -80,6 +80,14 @@ def _cmd_clip(ws: Workspace, args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_proxy(ws: Workspace, args: argparse.Namespace) -> int:
+    media = ws.resolve_input(args.file)
+    out, cached = make_proxy(ws, media, height=args.height)
+    print(f"{'Cached' if cached else 'Wrote'} {ws.rel(out)}")
+    print("In SHIZEN, attach this .mp4 to the episode (Media → the episode → attach video).")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="shizen-media", description="SHIZEN local media pipeline (reads media/, writes generated/).")
     p.add_argument("--version", action="version", version=f"shizen-media {__version__}")
@@ -112,6 +120,11 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--end", required=True, help="seconds or hh:mm:ss.mmm")
     c.add_argument("--audio-only", action="store_true", help="write .m4a audio instead of .mp4")
     c.set_defaults(func=_cmd_clip)
+
+    x = sub.add_parser("proxy", help="browser-friendly H.264/AAC copy of a whole episode into generated/proxies/")
+    x.add_argument("file")
+    x.add_argument("--height", type=int, default=480, help="max video height (default 480)")
+    x.set_defaults(func=_cmd_proxy)
     return p
 
 

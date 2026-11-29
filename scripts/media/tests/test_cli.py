@@ -148,3 +148,25 @@ def test_clip_with_generated_test_video(ws):
     with pytest.raises(ClipError):
         make_clip(ws, media, 0, 60)
     assert not list(Path(ws.clips).glob("*.part.*"))
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs FFmpeg")
+def test_proxy_makes_browser_friendly_copy_with_same_timeline(ws):
+    from shizen_media.clip import make_proxy
+
+    media = ws.media / "hevc.mkv"
+    subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=10:duration=3",
+         "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-shortest", "-c:v", "libx265", "-c:a", "flac", str(media)],
+        check=True,
+    )
+    out, cached = make_proxy(ws, media, height=120)
+    assert not cached and out.parent == ws.proxies and out.suffix == ".mp4"
+    assert make_proxy(ws, media, height=120) == (out, True)
+    if shutil.which("ffprobe"):
+        probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,height", "-of", "csv=p=0", str(out)],
+                               capture_output=True, text=True, check=True).stdout
+        assert "h264" in probe and "aac" in probe and "120" in probe
+        dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
+                             capture_output=True, text=True, check=True).stdout
+        assert abs(float(dur) - 3.0) < 0.3

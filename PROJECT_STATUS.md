@@ -46,7 +46,7 @@ _Last updated: 2026-11-29 by the lead (Claude)_
   templates, so OTP codes are unavailable. The built-in SMTP allows 2 emails per hour.
 
 ## Known gaps (2026-11-29)
-- The encounter step uses generated content sentences with device text-to-speech. Authentic clips from the user's media aren't folded into lessons yet (Phase 5 link-up).
+- Lessons open with a real 1–8 s clip from the learner's imported media when a new word appears in it. Otherwise they fall back to generated sentences read by device TTS. Clips play on the PC only. Whole lines from shows aren't translated (no dictionary for unlisted words yet).
 - Conversations use 5 scripted scenarios with fixed partner lines. The rule-based checker knows a few phrasings per turn, so the learner can count their own reply. Voice input uses the browser's speech recognition (not in Firefox) and transcribes only, with no pronunciation scoring. Conversation turns aren't fed into the SRS yet.
 - Kana handwriting is self-graded. Stroke order isn't checked (it would need KanjiVG stroke data, which is CC BY-SA).
 - The produce step is self-checked: free sentences aren't auto-corrected.
@@ -56,5 +56,5 @@ _Last updated: 2026-11-29 by the lead (Claude)_
 - Contract requests from B are still open: document the `AnswerCheck` span offsets, `autoChecked`, `KanjiInfo.notes` and `Sentence` source.
 
 ## Next priorities
-1. Use media clips as lesson encounters when the user has imported subtitles.
+1. Process the owner's episodes once they're in `media/anime/` (transcribe with large-v3-turbo, tokenize, proxy, import).
 2. Native-speaker review of the content, and expanding it to milestones 3–4.

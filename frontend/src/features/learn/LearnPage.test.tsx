@@ -66,6 +66,28 @@ describe('LearnPage', () => {
     expect(await screen.findByRole('button', { name: 'Got it' })).toBeInTheDocument();
   });
 
+  it('opens with a real clip when imported media contains a new word', async () => {
+    const { putRow } = await import('../../services/db');
+    await putRow('media', {
+      id: 'm1', title: 'Polar Bear Cafe', media_type: 'anime', part_label: 'Ep 1', series_id: null, artwork_url: null,
+      local_key: 'local:abc', transcript_format: 'whisper', status: 'in_progress', stats: null,
+    });
+    await putRow('media_segments', {
+      id: 's1', media_id: 'm1', idx: 0, start_ms: 5000, end_ms: 8000, text: 'はじめまして。', speaker: null,
+      tokens: [{ surface: 'はじめまして', vocabId: 'v:hajimemashite' }, { surface: '。' }],
+    });
+    const user = userEvent.setup();
+    renderPage();
+    expect(await screen.findByText(/Starts with a real clip from/)).toBeInTheDocument();
+    expect(screen.getByText('Polar Bear Cafe · Ep 1')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Start lesson' }));
+    // The video isn't attached in this session, so the step asks for it and offers a skip.
+    expect(await screen.findByText(/needs you to open it once per visit/)).toBeInTheDocument();
+    expect(screen.getByText('Machine transcript')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Show the line' }));
+    expect(await screen.findByRole('button', { name: 'はじめまして' })).toBeInTheDocument();
+  });
+
   it('finishing early completes the lesson without inventing results', async () => {
     const user = userEvent.setup();
     renderPage('/learn?mode=low_energy');
