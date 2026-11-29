@@ -30,6 +30,7 @@ export function event(
     errors: [] as ErrorCategory[],
     duration_ms: null,
     lesson_id: null,
+    hinted: false,
     ...extra,
   };
 }

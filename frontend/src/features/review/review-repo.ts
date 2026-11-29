@@ -40,6 +40,7 @@ export async function recordReview(input: RecordReviewInput): Promise<{ event: R
       errors: [...new Set(input.errors)],
       duration_ms: input.durationMs,
       lesson_id: input.lessonId ?? null,
+      hinted: input.hinted,
     });
     const existing = await findScheduleRow(input.task.itemId, input.task.skill);
     const memory = applyReview(existing?.memory ?? null, grade, input.at, input.params);

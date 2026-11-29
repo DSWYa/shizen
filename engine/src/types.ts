@@ -218,6 +218,9 @@ export interface MemoryState {
   lapses: number;
   state: 'new' | 'learning' | 'review' | 'relearning';
   last_review: string | null;
+  /** FSRS-7 extras (optional; exact values restored by event replay). */
+  stability_fast?: number;
+  learning_step?: number;
 }
 
 /** One row per (item, skill). Mutable; rebuildable from review_events. */
@@ -256,6 +259,8 @@ export interface ReviewEventRow extends SyncRow {
   errors: ErrorCategory[];
   duration_ms: number | null;
   lesson_id: string | null;
+  /** True when the learner used a hint; hinted answers never count as independent recall. */
+  hinted: boolean;
 }
 
 export type ErrorCategory =
