@@ -2,14 +2,14 @@ import type { DailyMode } from '@shizen/engine';
 import { Link } from 'react-router';
 import { DAILY_MODES, learnHref } from '../../app/daily-modes';
 import { ButtonLink, Card, cx, EmptyState, Icon, LoadingText, Pill, SectionHeader, SegmentedBar, Skeleton } from '../../components';
-import { bandSegments, idLabel, SKILL_LABELS, type SkillSummary } from '../../hooks/stats';
+import { bandSegments, SKILL_LABELS, type SkillSummary } from '../../hooks/stats';
 import {
   useActiveGoals, useActivity, useCurrentMedia, useDueReviewCount, useHistoryCounts, useRecentVocabulary,
   useReviewOverview, useSkillSummary,
 } from '../../hooks/use-learning-data';
 import { useNow } from '../../hooks/use-now';
 import { usePreferences } from '../../hooks/use-preferences';
-import { lookupVocabulary } from '../../hooks/vocabulary-content';
+import { lookupVocabulary, milestoneTitle } from '../../hooks/vocabulary-content';
 import { VocabEntry } from '../vocabulary/VocabEntry';
 
 const linkClass = 'inline-flex min-h-9 items-center gap-1 rounded-md text-sm font-medium text-fuji-300 hover:text-fuji-200';
@@ -127,7 +127,7 @@ function GoalsCard() {
         <ul className="divide-y divide-sumi-600/60">
           {goals.map((g) => (
             <li key={g.id} className="flex items-center justify-between gap-3 py-2.5 first:pt-0">
-              <span className="min-w-0 truncate text-washi-100 first-letter:uppercase">{idLabel(g.milestone_id).replace(/-/g, ' ')}</span>
+              <span className="min-w-0 truncate text-washi-100 first-letter:uppercase">{milestoneTitle(g.milestone_id)}</span>
               {g.target_date && <span className="shrink-0 text-xs text-washi-400">by {new Date(g.target_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>}
             </li>
           ))}

@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../services/db';
-import { defaultExerciseProvider, type ExerciseProvider } from './exercise-provider';
+import { unwiredExerciseProvider, type ExerciseProvider } from './exercise-provider';
 import { ReviewPage } from './ReviewPage';
 import { fixtureProvider, NOW, resetDb, seedReviewed } from './test-fixtures';
 
@@ -48,7 +48,7 @@ describe('ReviewPage overview', () => {
 
   it('is honest when the exercise generator is not wired', async () => {
     await seedReviewed('v:taberu', 'written_production', 30);
-    renderPage(defaultExerciseProvider);
+    renderPage(unwiredExerciseProvider);
     expect(await screen.findByRole('note')).toHaveTextContent(/isn't connected yet/);
     expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled();
   });

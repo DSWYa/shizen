@@ -4,21 +4,11 @@
  * The review UI depends only on the `Exercise` / `AnswerCheck` contract. The
  * builder and checker live in engine/src/exercises (workstream B).
  *
- * ── INTEGRATION POINT (lead) ────────────────────────────────────────────────
- * When engine/src/exercises lands, replace `defaultExerciseProvider` below with:
- *
- *   import { buildExercise, checkAnswer } from '@shizen/engine/exercises/index';
- *   export const defaultExerciseProvider: ExerciseProvider = {
- *     build: (task, ctx) => buildExercise(task, ctx),
- *     check: (exercise, input) => checkAnswer(exercise, input),
- *   };
- *
- * (Adjust `ctx` to whatever buildExercise expects: content, recent sentence
- * ids, script stage, ...). Nothing else in this feature needs to change.
- * ────────────────────────────────────────────────────────────────────────────
  */
 import { createContext, useContext, type ReactNode } from 'react';
-import type { AnswerCheck, Exercise, StudyTask } from '@shizen/engine';
+import { buildExercise, checkAnswer, type AnswerCheck, type Exercise, type StudyTask } from '@shizen/engine';
+import { content } from '@shizen/engine/content';
+import { db, getCurrentUserId } from '../../services/db';
 
 export interface ExerciseContext {
   /** Sentence ids used recently for this item, so reviews vary sentences. */
@@ -49,16 +39,26 @@ export function fallbackCheck(exercise: Exercise, input: string): AnswerCheck {
 }
 
 /**
- * Until the exercise builder is wired, no exercise can be built, and the page
- * says so honestly instead of showing a fake card.
+ * Engine-backed provider: exercises are built from bundled curriculum content
+ * and checked by the rule-based checker in engine/src/exercises.
  */
 export const defaultExerciseProvider: ExerciseProvider = {
-  build: () => null,
-  check: fallbackCheck,
+  async build(task, ctx) {
+    // The script stage (kana -> furigana -> kanji) follows the item's *reading* recalls.
+    const reading = task.skill === 'reading'
+      ? ctx.successfulRecalls
+      : (await db.review_schedule.where('[user_id+item_id+skill]').equals([getCurrentUserId(), task.itemId, 'reading']).first())
+          ?.successful_recalls ?? 0;
+    return buildExercise(task, { content, recentSentenceIds: ctx.recentSentenceIds, readingRecalls: reading });
+  },
+  check: (exercise, input) => checkAnswer(exercise, input),
 };
 
+/** Placeholder provider kept for tests that need an unwired provider. */
+export const unwiredExerciseProvider: ExerciseProvider = { build: () => null, check: fallbackCheck };
+
 /** True while the default (unwired) provider is in use; the page shows a notice. */
-export const isProviderWired = (p: ExerciseProvider) => p !== defaultExerciseProvider;
+export const isProviderWired = (p: ExerciseProvider) => p !== unwiredExerciseProvider;
 
 const Ctx = createContext<ExerciseProvider>(defaultExerciseProvider);
 

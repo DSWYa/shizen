@@ -1,11 +1,12 @@
 import type { VocabularyItem } from '@shizen/engine';
+import { content } from '@shizen/engine/content';
 
-/**
- * Curriculum lookup for vocabulary rows. Workstream B is building `content/`;
- * until it is wired in, this returns undefined and screens fall back to the
- * item id. Integration point: replace the body with a lookup into the bundled
- * vocabulary index (e.g. a Map<string, VocabularyItem> built once).
- */
-export function lookupVocabulary(_itemId: string): VocabularyItem | undefined {
-  return undefined;
+/** Curriculum lookup for vocabulary rows (bundled content/vocabulary.json). */
+export function lookupVocabulary(itemId: string): VocabularyItem | undefined {
+  return content.vocab.get(itemId);
+}
+
+/** Display name for a milestone id, falling back to the id. */
+export function milestoneTitle(milestoneId: string): string {
+  return content.milestones.get(milestoneId)?.title ?? milestoneId;
 }
