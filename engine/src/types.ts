@@ -395,3 +395,46 @@ export const SYNC_TABLES = [
   'learning_goals',
 ] as const;
 export type SyncTable = (typeof SYNC_TABLES)[number];
+
+// ---------------------------------------------------------------------------
+// Engine <-> UI exercise contract
+// ---------------------------------------------------------------------------
+
+/** A unit of work chosen by the scheduler (engine/src/reviews). */
+export interface StudyTask {
+  itemId: string;
+  skill: Skill;
+  reason: 'due' | 'new' | 'weakness' | 'lesson';
+  /** Higher = more urgent. */
+  priority: number;
+}
+
+/** A concrete exercise built for a task (engine/src/exercises). Rendered by the UI. */
+export interface Exercise {
+  id: string; //              deterministic: `${type}:${itemId}:${skill}:${sentenceId ?? ''}`
+  type: ExerciseType;
+  itemId: string;
+  skill: Skill;
+  /** Instruction for the learner, English (immersion may substitute Japanese). */
+  instruction: string;
+  /** What is shown. `ja` may contain the cloze gap marker "＿＿". */
+  prompt: { ja?: string; en?: string; audioText?: string; romaji?: string };
+  sentence: Sentence | null;
+  /** Expected answers (any is correct). Empty for self-graded exercises. */
+  answers: string[];
+  /** How the answer is judged. */
+  grading: 'auto' | 'self' | 'auto_then_self';
+  /** Script stage to display the target item in. */
+  scriptStage: ScriptStage;
+  hint?: string;
+}
+
+/** Result of checking a learner answer (engine/src/exercises/check.ts). */
+export interface AnswerCheck {
+  correct: boolean;
+  /** Suggested grade; the learner may override in self-graded flows. */
+  suggestedGrade: Grade;
+  errors: { category: ErrorCategory; span?: [number, number]; note: string }[];
+  /** Normalized form of the matched accepted answer, if any. */
+  matched?: string;
+}
