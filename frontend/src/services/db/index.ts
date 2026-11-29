@@ -5,17 +5,41 @@
  *   - `putRow(table, partialRow)` / `softDelete(table, id)` for ALL writes
  *     (they stamp timestamps/rev and enqueue the row for sync)
  *   - `LOCAL_USER_ID` until a user signs in
+ *
+ * Schema versions: never edit a published `version(n)` block. Add a new one.
+ *   v1: synced tables + outbox + meta
+ *   v2: `conflicts` (local versions kept after a sync conflict) and
+ *       `schedule_recompute` (review_schedule rows the SRS must rebuild)
  */
-import Dexie, { type EntityTable } from 'dexie';
+import Dexie, { type EntityTable, type Table } from 'dexie';
 import type {
   ConversationSessionRow, HandwritingAttemptRow, LearningGoalRow, LessonRow, MediaRow,
-  MediaSegmentRow, ReviewEventRow, ReviewScheduleRow, SyncRow, SyncTable, UserPreferencesRow,
+  MediaSegmentRow, ReviewEventRow, ReviewScheduleRow, Skill, SyncRow, SyncTable, UserPreferencesRow,
   UserVocabularyRow, WritingEntryRow,
 } from '@shizen/engine';
 
 export const LOCAL_USER_ID = 'local';
 
 export interface OutboxEntry { seq?: number; table: SyncTable; rowId: string; baseRev: number; queuedAt: string }
+
+/** A local row version that lost a sync conflict. Kept for the learner to review. */
+export interface ConflictEntry {
+  id: string;
+  table: SyncTable;
+  /** Id of the local row that conflicted. */
+  rowId: string;
+  /** rev_mismatch: edited elsewhere; duplicate: same natural key under another id; rejected: server refused it. */
+  reason: 'rev_mismatch' | 'duplicate' | 'rejected';
+  local: SyncRow;
+  server: SyncRow | null;
+  message: string | null;
+  detectedAt: string;
+  resolvedAt: string | null;
+  resolution: 'kept_server' | 'kept_local' | null;
+}
+
+/** A review_schedule (item, skill) whose cached state must be rebuilt from review_events. */
+export interface ScheduleRecomputeEntry { item_id: string; skill: Skill; queuedAt: string }
 
 export type TableRow = {
   user_preferences: UserPreferencesRow;
@@ -45,6 +69,8 @@ export class ShizenDB extends Dexie {
   learning_goals!: EntityTable<LearningGoalRow, 'id'>;
   outbox!: EntityTable<OutboxEntry, 'seq'>;
   meta!: EntityTable<{ key: string; value: unknown }, 'key'>;
+  conflicts!: EntityTable<ConflictEntry, 'id'>;
+  schedule_recompute!: Table<ScheduleRecomputeEntry, [string, Skill]>;
 
   constructor(name = 'shizen') {
     super(name);
@@ -62,6 +88,10 @@ export class ShizenDB extends Dexie {
       learning_goals: 'id, user_id, milestone_id, status',
       outbox: '++seq, table, rowId',
       meta: 'key',
+    });
+    this.version(2).stores({
+      conflicts: 'id, table, rowId, detectedAt',
+      schedule_recompute: '[item_id+skill], queuedAt',
     });
   }
 }
