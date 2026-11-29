@@ -1,0 +1,104 @@
+/** Parse an imported subtitle / transcript / bundle file and save it via putRow. */
+import {
+  buildLinker, computeMediaStats, importBundleSegments, parseBundle, parseSubtitles,
+  type LexiconEntry, type ParsedSegment,
+} from '@shizen/engine/media/index';
+import type { MediaRow, MediaType, SentenceToken } from '@shizen/engine';
+import { putRow } from '../../services/db';
+
+export type ImportedSegment = ParsedSegment & { tokens: SentenceToken[] };
+
+export interface PreparedImport {
+  fileName: string;
+  transcriptFormat: NonNullable<MediaRow['transcript_format']>;
+  segments: ImportedSegment[];
+  warnings: string[];
+  machineTranscript: boolean;
+  /** e.g. "SudachiPy (lemma-linked)" or "in-browser lexicon matcher (approximate)". */
+  linkedWith: string;
+}
+
+export const TRANSCRIPT_ACCEPT = '.srt,.vtt,.ass,.ssa,.txt,.json';
+
+export async function readFileText(file: Blob): Promise<string> {
+  if (typeof file.text === 'function') return file.text();
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result ?? ''));
+    r.onerror = () => reject(r.error);
+    r.readAsText(file);
+  });
+}
+
+export function prepareImport(text: string, fileName: string, lexicon: readonly LexiconEntry[]): PreparedImport | { error: string } {
+  if (/\.json$/i.test(fileName)) {
+    const parsed = parseBundle(text);
+    if (!parsed.ok) return { error: parsed.error };
+    const { segments, relinked } = importBundleSegments(parsed.bundle, lexicon);
+    const tokenized = parsed.bundle.tokenizer !== null;
+    return {
+      fileName: parsed.bundle.source.file,
+      transcriptFormat: parsed.bundle.source.format,
+      segments,
+      warnings: relinked && tokenized ? [`${relinked} line(s) had tokens that didn't match their text and were re-linked in the browser.`] : [],
+      machineTranscript: parsed.bundle.machine_transcript,
+      linkedWith: tokenized ? `${parsed.bundle.tokenizer} (linked by dictionary form)` : 'in-browser lexicon matcher (approximate)',
+    };
+  }
+  const result = parseSubtitles(text, fileName);
+  if (result.segments.length === 0) return { error: 'No subtitle lines found in this file.' };
+  const linker = buildLinker(lexicon);
+  return {
+    fileName,
+    transcriptFormat: result.format,
+    segments: result.segments.map((s) => ({ ...s, tokens: linker.link(s.text) })),
+    warnings: result.warnings,
+    machineTranscript: false,
+    linkedWith: 'in-browser lexicon matcher (approximate)',
+  };
+}
+
+export interface NewMediaInput {
+  title: string;
+  mediaType: MediaType;
+  partLabel: string | null;
+  artworkUrl: string | null;
+  status: MediaRow['status'];
+  localKey: string | null;
+}
+
+/** Store the MediaRow and its MediaSegmentRows. Returns the new media id. */
+export async function saveImport(
+  input: NewMediaInput,
+  prepared: PreparedImport | null,
+  lexicon: readonly LexiconEntry[],
+  known: ReadonlySet<string>,
+): Promise<string> {
+  const id = crypto.randomUUID();
+  const stats = prepared && lexicon.length > 0 ? computeMediaStats(prepared.segments, known) : null;
+  await putRow('media', {
+    id,
+    title: input.title.trim(),
+    media_type: input.mediaType,
+    part_label: input.partLabel?.trim() || null,
+    series_id: null,
+    artwork_url: input.artworkUrl?.trim() || null,
+    local_key: input.localKey,
+    transcript_format: prepared ? (prepared.machineTranscript ? 'whisper' : prepared.transcriptFormat) : null,
+    status: input.status,
+    stats,
+  });
+  for (const s of prepared?.segments ?? []) {
+    await putRow('media_segments', {
+      id: crypto.randomUUID(),
+      media_id: id,
+      idx: s.idx,
+      start_ms: s.start_ms,
+      end_ms: s.end_ms,
+      text: s.text,
+      tokens: s.tokens,
+      speaker: s.speaker,
+    });
+  }
+  return id;
+}
