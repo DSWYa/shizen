@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { importBundleSegments, parseBundle } from './bundle';
+import { LEXICON_FIXTURE } from './fixtures/subtitles';
+
+const bundle = {
+  kind: 'shizen-media-bundle',
+  version: 1,
+  generator: 'shizen-media 0.1.0',
+  tokenizer: 'sudachipy/core/C',
+  source: { file: 'C:\\media\\ep01.ja.srt', format: 'srt' },
+  machine_transcript: false,
+  segments: [
+    {
+      idx: 0, start_ms: 1000, end_ms: 3000, text: 'ラーメンを食べました', speaker: null,
+      tokens: [
+        { surface: 'ラーメン', reading: 'ラーメン', lemma: 'ラーメン', pos: '名詞' },
+        { surface: 'を', reading: 'ヲ', lemma: 'を', pos: '助詞' },
+        { surface: '食べ', reading: 'タベ', lemma: '食べる', lemma_reading: 'タベル', pos: '動詞' },
+        { surface: 'まし', reading: 'マシ', lemma: 'ます', pos: '助動詞' },
+        { surface: 'た', reading: 'タ', lemma: 'た', pos: '助動詞' },
+      ],
+    },
+    { idx: 1, start_ms: 0, end_ms: 900, text: 'えきはどこ', speaker: '太郎', tokens: [{ surface: 'ずれ' }] },
+  ],
+};
+
+describe('parseBundle', () => {
+  it('accepts a valid bundle (object or JSON string) and keeps only the file name', () => {
+    const r = parseBundle(JSON.stringify(bundle));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.bundle.source.file).toBe('ep01.ja.srt');
+      expect(r.bundle.segments).toHaveLength(2);
+    }
+  });
+  it('rejects wrong kinds, versions and malformed segments', () => {
+    expect(parseBundle('{').ok).toBe(false);
+    expect(parseBundle({ ...bundle, kind: 'x' }).ok).toBe(false);
+    expect(parseBundle({ ...bundle, version: 2 }).ok).toBe(false);
+    expect(parseBundle({ ...bundle, segments: [{ text: 1 }] }).ok).toBe(false);
+  });
+  it('marks whisper output as a machine transcript', () => {
+    const r = parseBundle({ ...bundle, machine_transcript: undefined, source: { file: 'a.mp4', format: 'whisper' } });
+    expect(r.ok && r.bundle.machine_transcript).toBe(true);
+  });
+});
+
+describe('importBundleSegments', () => {
+  it('links Sudachi tokens by lemma and re-links segments whose tokens do not match the text', () => {
+    const r = parseBundle(bundle);
+    if (!r.ok) throw new Error(r.error);
+    const { segments, relinked } = importBundleSegments(r.bundle, LEXICON_FIXTURE);
+    expect(relinked).toBe(1);
+    expect(segments.map((s) => s.idx)).toEqual([0, 1]);
+    expect(segments[0]!.text).toBe('えきはどこ'); // sorted by start time
+    expect(segments[0]!.tokens.filter((t) => t.vocabId).map((t) => t.vocabId)).toEqual(['v:eki', 'v:doko']);
+    const linked = segments[1]!.tokens;
+    expect(linked.find((t) => t.vocabId === 'v:taberu')).toEqual({ surface: '食べました', reading: 'たべました', vocabId: 'v:taberu' });
+    expect(linked.map((t) => t.surface)).toEqual(['ラーメン', 'を', '食べました']);
+    expect(linked.find((t) => t.surface === 'ラーメン')!.vocabId).toBe('v:ramen');
+  });
+});
