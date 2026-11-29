@@ -3,7 +3,7 @@
 _Last updated: 2026-11-29 by the lead (Claude)_
 
 ## Current phase
-**Phase 3 (daily learning) is built.** Learn runs the full lesson loop in three modes. Items it introduces enter the review schedule. Next: kana handwriting and conversation scenarios.
+**Phase 3 (daily learning) is built.** Learn runs the full lesson loop in three modes. Items it introduces enter the review schedule. Kana handwriting practice is live at /learn/kana. Next: conversation scenarios.
 
 ## Done
 - Environment checked: Git 2.55, gh (logged in as DSWYa), Node 24.21, pnpm
@@ -47,6 +47,7 @@ _Last updated: 2026-11-29 by the lead (Claude)_
 
 ## Known gaps (2026-11-29)
 - The encounter step uses generated content sentences with device text-to-speech. Authentic clips from the user's media aren't folded into lessons yet (Phase 5 link-up).
+- Kana handwriting is self-graded. Stroke order isn't checked (it would need KanjiVG stroke data, which is CC BY-SA).
 - The produce step is self-checked: free sentences aren't auto-corrected.
 - Content covers milestones 1–2 (110 words, 212 generated sentences, 5 scenarios, 208 kana). No native speaker has reviewed it yet.
 - The main JS chunk is about 770 KB raw. Code-splitting supabase/ts-fsrs is a later optimisation.
@@ -54,7 +55,6 @@ _Last updated: 2026-11-29 by the lead (Claude)_
 - Contract requests from B are still open: document the `AnswerCheck` span offsets, `autoChecked`, `KanjiInfo.notes` and `Sentence` source.
 
 ## Next priorities
-1. Kana handwriting canvas (Phase 6, pulled forward because the learner needs it): `handwriting` skill, self-check.
-2. Conversation scenarios UI, using `checkScenarioResponse`.
-3. Use media clips as lesson encounters when the user has imported subtitles.
-4. Native-speaker review of the content, and expanding it to milestones 3–4.
+1. Conversation scenarios UI, using `checkScenarioResponse`.
+2. Use media clips as lesson encounters when the user has imported subtitles.
+3. Native-speaker review of the content, and expanding it to milestones 3–4.
