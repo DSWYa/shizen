@@ -1144,7 +1144,8 @@
     "pos": "expression",
     "milestones": [
       "m:introduce-self",
-      "m:order-food"
+      "m:order-food",
+      "m:navigate"
     ],
     "topics": [
       "communication",
@@ -1437,7 +1438,8 @@
     ],
     "pos": "pronoun",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:navigate"
     ],
     "topics": [
       "question-words"
@@ -1500,7 +1502,8 @@
     "pos": "adjective-na",
     "milestones": [
       "m:introduce-self",
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "communication",
@@ -1838,7 +1841,8 @@
     ],
     "pos": "pronoun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "restaurant",
@@ -1868,7 +1872,8 @@
     ],
     "pos": "pronoun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "restaurant",
@@ -1897,7 +1902,8 @@
     ],
     "pos": "pronoun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "restaurant",
@@ -2453,7 +2459,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "drinks",
@@ -2758,7 +2765,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "payment"
@@ -2786,7 +2794,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "payment"
@@ -2849,7 +2858,8 @@
     ],
     "pos": "counter",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "payment",
@@ -3245,7 +3255,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "konbini",
@@ -3280,7 +3291,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "konbini",
@@ -3310,7 +3322,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "konbini"
@@ -3464,7 +3477,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:navigate"
     ],
     "topics": [
       "konbini",
@@ -3529,7 +3543,8 @@
     ],
     "pos": "pronoun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:shop"
     ],
     "topics": [
       "payment",
@@ -3547,6 +3562,3648 @@
     "hearWhen": "Rarely; staff tell you the price.",
     "sayWhen": "これはいくらですか (how much is this?).",
     "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ichi",
+    "written": "一",
+    "reading": "いち",
+    "meanings": [
+      "one"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 一万円 (10,000 yen).",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "百 and 千 on their own already mean 100 and 1,000 (百円, 千円), but 万 always takes 一: 一万円. For one item, use 一つ.",
+    "kanji": [
+      "k:一"
+    ],
+    "alternates": [
+      "1"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ni",
+    "written": "二",
+    "reading": "に",
+    "meanings": [
+      "two"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 二千円 (2,000 yen).",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "For two items, use 二つ.",
+    "kanji": [
+      "k:二"
+    ],
+    "alternates": [
+      "2"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:san-number",
+    "written": "三",
+    "reading": "さん",
+    "meanings": [
+      "three"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 三百円 (300 yen).",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "The next sound changes: 三百 さんびゃく, 三千 さんぜん. For three items, use 三つ.",
+    "kanji": [
+      "k:三"
+    ],
+    "alternates": [
+      "3"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yon",
+    "written": "四",
+    "reading": "よん",
+    "meanings": [
+      "four"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 四百円 (400 yen), 四千円.",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Also read し, but prices use よん: 四百 よんひゃく, 四千 よんせん. 四円 is よえん.",
+    "kanji": [
+      "k:四"
+    ],
+    "alternates": [
+      "4"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:go",
+    "written": "五",
+    "reading": "ご",
+    "meanings": [
+      "five"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 五百円 (500 yen), the 500-yen coin.",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "kanji": [
+      "k:五"
+    ],
+    "alternates": [
+      "5"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:roku",
+    "written": "六",
+    "reading": "ろく",
+    "meanings": [
+      "six"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 六百円 (600 yen).",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Sound change before 百: 六百 ろっぴゃく.",
+    "kanji": [
+      "k:六"
+    ],
+    "alternates": [
+      "6"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nana",
+    "written": "七",
+    "reading": "なな",
+    "meanings": [
+      "seven"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 七百円 (700 yen).",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Also read しち, but prices use なな: 七百 ななひゃく, 七千 ななせん.",
+    "kanji": [
+      "k:七"
+    ],
+    "alternates": [
+      "7"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hachi",
+    "written": "八",
+    "reading": "はち",
+    "meanings": [
+      "eight"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 八百円 (800 yen).",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Sound changes: 八百 はっぴゃく, 八千 はっせん.",
+    "kanji": [
+      "k:八"
+    ],
+    "alternates": [
+      "8"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kyuu",
+    "written": "九",
+    "reading": "きゅう",
+    "meanings": [
+      "nine"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 九百八十円 (980 yen). Prices ending in 80 or 98 are everywhere.",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Also read く, but prices use きゅう: 九百 きゅうひゃく, 九千 きゅうせん.",
+    "kanji": [
+      "k:九"
+    ],
+    "alternates": [
+      "9"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:juu",
+    "written": "十",
+    "reading": "じゅう",
+    "meanings": [
+      "ten"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "In prices: 九百八十円, 三百五十円.",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Tens are digit + 十: 二十 にじゅう, 八十 はちじゅう. Ten on its own is 十 (no 一).",
+    "kanji": [
+      "k:十"
+    ],
+    "alternates": [
+      "10"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hyaku",
+    "written": "百",
+    "reading": "ひゃく",
+    "meanings": [
+      "hundred"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Prices under 1,000: 五百円, 九百八十円. 百円ショップ is the 100-yen shop.",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Sound changes: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく. The 100-yen shop is often shortened to 百均.",
+    "kanji": [
+      "k:百"
+    ],
+    "alternates": [
+      "100"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sen",
+    "written": "千",
+    "reading": "せん",
+    "meanings": [
+      "thousand"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Prices from 1,000 up: 千五百円, 三千九百八十円. 千円札 is the 1,000-yen note.",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Sound changes: 三千 さんぜん, 八千 はっせん.",
+    "kanji": [
+      "k:千"
+    ],
+    "alternates": [
+      "1000",
+      "1,000"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:man",
+    "written": "万",
+    "reading": "まん",
+    "meanings": [
+      "ten thousand"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "numbers",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Bigger prices: 一万二千円 (12,000 yen). 一万円札 is the 10,000-yen note.",
+    "sayWhen": "Saying and checking prices, sizes and amounts.",
+    "notes": "Japanese groups large numbers by 万 (10,000), not by thousands: 15,000 is 一万五千 (\"one 万, five 千\"), 99,999 is 九万九千九百九十九. 一万 always keeps the 一.",
+    "kanji": [
+      "k:万"
+    ],
+    "alternates": [
+      "10000",
+      "1万"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kono",
+    "written": "この",
+    "reading": "この",
+    "meanings": [
+      "this (+ noun)"
+    ],
+    "pos": "prenominal",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff checking which item: このシャツですか.",
+    "sayWhen": "このシャツ, この色: pointing at something near you. Always followed by a noun.",
+    "notes": "これ stands alone; この needs a noun after it: これください / このシャツください.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sono",
+    "written": "その",
+    "reading": "その",
+    "meanings": [
+      "that (+ noun, near you)",
+      "that (+ noun, just mentioned)"
+    ],
+    "pos": "prenominal",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "その色もございます (we have that colour too).",
+    "sayWhen": "その靴: something the other person is holding or near.",
+    "notes": "Pairs with それ, which stands alone.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ano",
+    "written": "あの",
+    "reading": "あの",
+    "meanings": [
+      "that (+ noun, over there)",
+      "um, excuse me (hesitation filler)"
+    ],
+    "pos": "prenominal",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "As a filler constantly: あの、すみません…",
+    "sayWhen": "あのシャツ: something away from both of you. Also あの、すみません to start talking to a clerk.",
+    "notes": "Pairs with あれ, which stands alone. As a filler (あの…) it softens what follows.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:iro",
+    "written": "色",
+    "reading": "いろ",
+    "meanings": [
+      "colour"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "clothes"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "他の色もございます (we have other colours too).",
+    "sayWhen": "他の色はありますか / この色がいいです.",
+    "notes": "What colour? is 何色 (なにいろ).",
+    "kanji": [
+      "k:色"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:aka",
+    "written": "赤",
+    "reading": "あか",
+    "meanings": [
+      "red"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "colours",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Colour options: 赤と黒がございます.",
+    "sayWhen": "赤はありますか (do you have it in red?).",
+    "notes": "Adjective form 赤い: 赤いシャツ. 赤はありますか and 赤いのはありますか are both natural.",
+    "kanji": [
+      "k:赤"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ao",
+    "written": "青",
+    "reading": "あお",
+    "meanings": [
+      "blue"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "colours",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Colour options: 青もございます.",
+    "sayWhen": "青がいいです (I'd like blue).",
+    "notes": "Adjective form 青い. 青 also covers some greens (traffic lights). Navy is usually ネイビー or 紺.",
+    "kanji": [
+      "k:青"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shiro",
+    "written": "白",
+    "reading": "しろ",
+    "meanings": [
+      "white"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "colours",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Colour options: 白でしたらございます.",
+    "sayWhen": "白はありますか / 白いのがいいです.",
+    "notes": "Adjective form 白い: 白いシャツ.",
+    "kanji": [
+      "k:白"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kuro",
+    "written": "黒",
+    "reading": "くろ",
+    "meanings": [
+      "black"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "colours",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Colour options: 黒は品切れです (black is sold out).",
+    "sayWhen": "黒はありますか / 黒にします.",
+    "notes": "Adjective form 黒い: 黒い靴.",
+    "kanji": [
+      "k:黒"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ookii",
+    "written": "大きい",
+    "reading": "おおきい",
+    "meanings": [
+      "big, large"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "clothes"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "After trying on: 大きいですか (is it big on you?).",
+    "sayWhen": "ちょっと大きいです (it's a bit big).",
+    "notes": "Before a noun: 大きいサイズ. A bigger one: もう少し大きいの.",
+    "kanji": [
+      "k:大"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:chiisai",
+    "written": "小さい",
+    "reading": "ちいさい",
+    "meanings": [
+      "small, little"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "clothes"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Sizing: 小さめです (it runs small).",
+    "sayWhen": "ちょっと小さいです / もう少し小さいのはありますか.",
+    "kanji": [
+      "k:小"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yasui",
+    "written": "安い",
+    "reading": "やすい",
+    "meanings": [
+      "cheap, inexpensive"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Friends comparing shops: ドラッグストアのほうが安いよ.",
+    "sayWhen": "安い！ (that's cheap!) or もう少し安いのはありますか.",
+    "notes": "Fine to say about prices; it is not rude. Staff avoid it and say お手頃 (reasonably priced).",
+    "kanji": [
+      "k:安"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:takai",
+    "written": "高い",
+    "reading": "たかい",
+    "meanings": [
+      "expensive",
+      "tall, high"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Friends reacting to a price: 高っ！ (so expensive!).",
+    "sayWhen": "ちょっと高いですね: a soft way to say it costs more than you want.",
+    "notes": "Also means tall or high. Negative: 高くないです.",
+    "kanji": [
+      "k:高"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kirei",
+    "written": "きれい",
+    "reading": "きれい",
+    "meanings": [
+      "pretty, beautiful",
+      "clean"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Staff: きれいな色ですよね (lovely colour, isn't it?).",
+    "sayWhen": "きれいな色ですね, about a colour or design you like.",
+    "notes": "Ends in い but is a な-adjective: きれいな色, not きれい色.",
+    "kanji": [],
+    "alternates": [
+      "綺麗",
+      "キレイ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kawaii",
+    "written": "かわいい",
+    "reading": "かわいい",
+    "meanings": [
+      "cute"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "anime-manga"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.6,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "Everywhere: about clothes, goods, characters, pets.",
+    "sayWhen": "かわいい！ on its own, or このシャツ、かわいいですね.",
+    "notes": "Said by everyone, all the time. On its own it is a full exclamation.",
+    "kanji": [],
+    "alternates": [
+      "可愛い",
+      "カワイイ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ii",
+    "written": "いい",
+    "reading": "いい",
+    "meanings": [
+      "good, nice",
+      "fine, OK"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff: こちらはいかがですか… いいですよ (this one is nice).",
+    "sayWhen": "これがいいです (I'd like this one), 試着してもいいですか.",
+    "notes": "Irregular: the other forms come from よい: よくないです, よかったです.",
+    "kanji": [],
+    "alternates": [
+      "良い",
+      "よい"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mou-sukoshi",
+    "written": "もう少し",
+    "reading": "もうすこし",
+    "meanings": [
+      "a little more",
+      "a bit (more) ADJ"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff: もう少々お待ちください (please wait a little longer).",
+    "sayWhen": "もう少し小さいのはありますか (do you have a slightly smaller one?).",
+    "notes": "Everyday casual version: もうちょっと.",
+    "kanji": [
+      "k:少"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hoka",
+    "written": "他",
+    "reading": "ほか",
+    "meanings": [
+      "other, another, else"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "他にご用はございますか (anything else?). 他のサイズもございます.",
+    "sayWhen": "他の色はありますか / 他のサイズもありますか.",
+    "notes": "Written 他 or ほか; both are common.",
+    "kanji": [
+      "k:他"
+    ],
+    "alternates": [
+      "ほか"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shichaku",
+    "written": "試着",
+    "reading": "しちゃく",
+    "meanings": [
+      "trying on (clothes)"
+    ],
+    "pos": "noun-suru",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "clothes"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "ご試着されますか (would you like to try it on?). Signs: 試着は三点まで.",
+    "sayWhen": "試着してもいいですか (may I try this on?).",
+    "notes": "For clothes. For shoes, people say 履いてみてもいいですか (may I try them on?).",
+    "kanji": [
+      "k:試",
+      "k:着"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shichakushitsu",
+    "written": "試着室",
+    "reading": "しちゃくしつ",
+    "meanings": [
+      "fitting room"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "clothes"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "試着室はこちらです (the fitting room is this way).",
+    "sayWhen": "If you need it: 試着室はどこですか.",
+    "kanji": [
+      "k:試",
+      "k:着",
+      "k:室"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:miru",
+    "written": "見る",
+    "reading": "みる",
+    "meanings": [
+      "to look, to see, to watch"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Staff keigo: どうぞご覧ください (please have a look).",
+    "sayWhen": "見てもいいですか (may I look at it?). Polite: 見ます.",
+    "notes": "Te-form 見て. The spoken 見てる comes from 見ている.",
+    "kanji": [
+      "k:見"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:miteru-dake-desu",
+    "written": "見てるだけです",
+    "reading": "みてるだけです",
+    "meanings": [
+      "I'm just looking"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Rarely; you say it.",
+    "sayWhen": "When staff ask 何かお探しですか and you are only browsing.",
+    "notes": "見てる is the spoken contraction of 見ている. Adding ありがとうございます keeps it friendly.",
+    "kanji": [
+      "k:見"
+    ],
+    "alternates": [
+      "見ているだけです"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kore-ni-shimasu",
+    "written": "これにします",
+    "reading": "これにします",
+    "meanings": [
+      "I'll take this one",
+      "I'll go with this"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff: どれになさいますか (which one will you have?).",
+    "sayWhen": "When you have decided. じゃあ、これにします sounds natural.",
+    "notes": "The pattern N にします works with anything: 黒にします, Mサイズにします.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mata-kimasu",
+    "written": "また来ます",
+    "reading": "またきます",
+    "meanings": [
+      "I'll come back (another time)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff saying goodbye: またお越しください (please come again).",
+    "sayWhen": "Leaving without buying: そうですか、また来ます.",
+    "notes": "A soft, normal way to walk away. Nobody will push you.",
+    "kanji": [
+      "k:来"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kekkou-desu",
+    "written": "けっこうです",
+    "reading": "けっこうです",
+    "meanings": [
+      "no, thank you (firm)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff: それでけっこうです (that's fine).",
+    "sayWhen": "Declining something you clearly do not want: a point card, a flyer, a pushy offer.",
+    "notes": "Firmer and more formal than 大丈夫です. With a friendly clerk it can sound cold; いえ、けっこうです softens it. 結構 also means \"fine\" or \"quite\".",
+    "kanji": [],
+    "alternates": [
+      "結構です"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:irimasen",
+    "written": "いりません",
+    "reading": "いりません",
+    "meanings": [
+      "I don't need it",
+      "no, thanks (direct)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "konbini"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Friends: いらない？ (don't you want it?).",
+    "sayWhen": "袋はいりません (I don't need a bag).",
+    "notes": "Direct but fine. 大丈夫です is softer. Spoken polite: いらないです. Casual: いらない.",
+    "kanji": [],
+    "alternates": [
+      "要りません",
+      "いらないです"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ryoushuusho",
+    "written": "領収書",
+    "reading": "りょうしゅうしょ",
+    "meanings": [
+      "receipt (formal, for expenses)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "payment",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "領収書の宛名はどうなさいますか (whose name goes on the receipt?).",
+    "sayWhen": "領収書お願いします, when you need it for business expenses.",
+    "notes": "A レシート is the till slip. A 領収書 is a formal receipt, often with a name (宛名) written on it.",
+    "kanji": [
+      "k:領",
+      "k:収",
+      "k:書"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:menzei",
+    "written": "免税",
+    "reading": "めんぜい",
+    "meanings": [
+      "tax-free (for visitors)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "payment",
+      "travel"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Signs: Tax Free / 免税. 免税の手続き (the tax-free procedure).",
+    "sayWhen": "免税できますか (can I buy this tax-free?).",
+    "notes": "Visitors need their passport. Minimum amounts and the procedure differ by shop and have changed over time, so follow what staff say.",
+    "kanji": [
+      "k:免",
+      "k:税"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:pasupooto",
+    "written": "パスポート",
+    "reading": "パスポート",
+    "meanings": [
+      "passport"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "travel",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Tax-free and hotels: パスポートをお願いします.",
+    "sayWhen": "Handing it over: はい、パスポートです.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kyuuaaru-kessai",
+    "written": "QR決済",
+    "reading": "キューアールけっさい",
+    "meanings": [
+      "QR-code payment (phone app)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Signs at the register, or お支払いは？ followed by a list of options.",
+    "sayWhen": "QR決済で (by QR payment), or QR決済は使えますか.",
+    "notes": "In speech many people just name the app (for example PayPayで) or say スマホ決済 / コード決済. Staff may say バーコード決済 too.",
+    "kanji": [
+      "k:決",
+      "k:済"
+    ],
+    "alternates": [
+      "QRコード決済",
+      "コード決済"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:zeikomi",
+    "written": "税込",
+    "reading": "ぜいこみ",
+    "meanings": [
+      "tax included"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "税込で三千三百円です. Price tags show 税込 and 税抜 (before tax) side by side.",
+    "sayWhen": "これは税込ですか (does this include tax?).",
+    "notes": "Opposite: 税抜 (ぜいぬき), the price before tax.",
+    "kanji": [
+      "k:税",
+      "k:込"
+    ],
+    "alternates": [
+      "税込み"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:zenbu",
+    "written": "全部",
+    "reading": "ぜんぶ",
+    "meanings": [
+      "all, everything",
+      "altogether"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Totals: 全部で千二百円です.",
+    "sayWhen": "全部でいくらですか (how much altogether?).",
+    "notes": "全部で = in total.",
+    "kanji": [
+      "k:全",
+      "k:部"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kau",
+    "written": "買う",
+    "reading": "かう",
+    "meanings": [
+      "to buy"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff: お買い上げありがとうございます (thank you for your purchase).",
+    "sayWhen": "これ、買います (I'll buy this). Past: 買いました.",
+    "notes": "Polite 買います, want to buy 買いたいです, can buy 買えます.",
+    "kanji": [
+      "k:買"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shatsu",
+    "written": "シャツ",
+    "reading": "シャツ",
+    "meanings": [
+      "shirt"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "clothes",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Clothing shops.",
+    "sayWhen": "このシャツ、いくらですか.",
+    "notes": "A T-shirt is Tシャツ (ティーシャツ).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kutsu",
+    "written": "靴",
+    "reading": "くつ",
+    "meanings": [
+      "shoes"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "clothes",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Shoe shops; also 靴を脱いでください (please take off your shoes).",
+    "sayWhen": "この靴、二十五センチはありますか.",
+    "notes": "Shoe sizes are in centimetres: 二十六センチ (26 cm).",
+    "kanji": [
+      "k:靴"
+    ],
+    "alternates": [
+      "くつ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:omiyage",
+    "written": "お土産",
+    "reading": "おみやげ",
+    "meanings": [
+      "souvenir",
+      "gift brought back from a trip"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "travel"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Shops near stations and sights: お土産にどうぞ.",
+    "sayWhen": "お土産を探しています (I'm looking for souvenirs).",
+    "notes": "Bringing お土産 back for coworkers and friends is a strong custom in Japan.",
+    "kanji": [
+      "k:土",
+      "k:産"
+    ],
+    "alternates": [
+      "おみやげ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kusuri",
+    "written": "薬",
+    "reading": "くすり",
+    "meanings": [
+      "medicine"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "health"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Drugstores (ドラッグストア) and pharmacies (薬局).",
+    "sayWhen": "この薬はありますか / 頭痛の薬はどこですか.",
+    "notes": "Taking medicine is 薬を飲む (\"drink\" medicine), even for pills.",
+    "kanji": [
+      "k:薬"
+    ],
+    "alternates": [
+      "くすり"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:iyahon",
+    "written": "イヤホン",
+    "reading": "イヤホン",
+    "meanings": [
+      "earphones, earbuds"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "tech",
+      "music"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.5,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Electronics shops: ワイヤレスイヤホン (wireless earbuds).",
+    "sayWhen": "イヤホンを探しています.",
+    "notes": "Over-ear headphones are ヘッドホン.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:fukuro-wa-goriyou-desu-ka",
+    "written": "袋はご利用ですか",
+    "reading": "ふくろはごりようですか",
+    "meanings": [
+      "do you need a bag?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "At almost every checkout. Bags cost a few yen.",
+    "sayWhen": "Never: it is staff-only. Answer 大丈夫です (no thanks) or お願いします.",
+    "notes": "Other versions: 袋はおつけしますか, レジ袋はご利用ですか, 袋はいりますか.",
+    "kanji": [
+      "k:袋",
+      "k:利",
+      "k:用"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:pointo-kaado-wa-omochi-desu-ka",
+    "written": "ポイントカードはお持ちですか",
+    "reading": "ポイントカードはおもちですか",
+    "meanings": [
+      "do you have a point card?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "At chain stores, drugstores and electronics shops.",
+    "sayWhen": "Never: it is staff-only. Answer ないです or 大丈夫です.",
+    "notes": "Often followed by お作りしましょうか (shall I make you one?). Some shops ask about their app instead: アプリはお持ちですか.",
+    "kanji": [
+      "k:持"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:de-gozaimasu",
+    "written": "でございます",
+    "reading": "でございます",
+    "meanings": [
+      "is, are (very polite です)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "humble"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Clerks giving prices and handing over items: 三千円でございます, こちら、Mサイズでございます.",
+    "sayWhen": "Never: answer in plain です/ます.",
+    "notes": "Means exactly the same as です. It is the extra-polite style staff use with customers.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:oazukari-shimasu",
+    "written": "お預かりします",
+    "reading": "おあずかりします",
+    "meanings": [
+      "(I) will take (your money / card / item)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "humble"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "When you hand over cash or a card: 一万円お預かりします, カードお預かりします.",
+    "sayWhen": "Never: it is staff-only. No reply needed.",
+    "notes": "With cash it means \"out of 10,000 yen\"; the change follows.",
+    "kanji": [
+      "k:預"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:okaeshi-desu",
+    "written": "お返しです",
+    "reading": "おかえしです",
+    "meanings": [
+      "here is your change (of N yen)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "With your change: 三百円のお返しです.",
+    "sayWhen": "Never: it is staff-only. ありがとうございます or a nod is enough.",
+    "notes": "The change itself is おつり.",
+    "kanji": [
+      "k:返"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:goukei",
+    "written": "合計",
+    "reading": "ごうけい",
+    "meanings": [
+      "total"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "payment",
+      "shopping"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Totals: 合計で三千九百八十円です. Also printed on receipts.",
+    "sayWhen": "Rarely: 全部でいくらですか is the usual question.",
+    "kanji": [
+      "k:合",
+      "k:計"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nanika-osagashi-desu-ka",
+    "written": "何かお探しですか",
+    "reading": "なにかおさがしですか",
+    "meanings": [
+      "are you looking for anything (in particular)?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Soon after you walk into a clothing or electronics shop.",
+    "sayWhen": "Never: it is staff-only. Answer 見てるだけです, or name what you want: シャツを探しています.",
+    "notes": "Also heard: 何かございましたらお声がけください (let me know if you need anything).",
+    "kanji": [
+      "k:何",
+      "k:探"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ikaga-desu-ka",
+    "written": "いかがですか",
+    "reading": "いかがですか",
+    "meanings": [
+      "how about…?",
+      "how is it?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Offering something (こちらはいかがですか) or checking after you try it on (サイズはいかがですか).",
+    "sayWhen": "Staff-only in shops; customers say どうですか among friends.",
+    "notes": "いかが is the polite form of どう.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:oshiharai-wa-dou-nasaimasu-ka",
+    "written": "お支払いはどうなさいますか",
+    "reading": "おしはらいはどうなさいますか",
+    "meanings": [
+      "how would you like to pay?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:shop"
+    ],
+    "topics": [
+      "shopping",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "At the register, before you pay.",
+    "sayWhen": "Never: it is staff-only. Answer with N で: カードで, 現金で, QR決済で.",
+    "notes": "Shorter versions: お支払い方法は？ / お支払いは？",
+    "kanji": [
+      "k:支",
+      "k:払"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:koko",
+    "written": "ここ",
+    "reading": "ここ",
+    "meanings": [
+      "here",
+      "this place"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Directions and maps: ここです (it's here).",
+    "sayWhen": "Pointing at a map or saying where to stop: ここで大丈夫です.",
+    "notes": "ここ／そこ／あそこ／どこ work like これ／それ／あれ／どれ, but for places.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:soko",
+    "written": "そこ",
+    "reading": "そこ",
+    "meanings": [
+      "there (near you)",
+      "that place"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.75,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Directions: そこの角を左です (left at that corner there).",
+    "sayWhen": "Pointing at a place near the person you are talking to.",
+    "notes": "Also used for a place just mentioned: そこに行きたいです.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:asoko",
+    "written": "あそこ",
+    "reading": "あそこ",
+    "meanings": [
+      "over there"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "The most common answer to どこですか, with a point: あそこです.",
+    "sayWhen": "Pointing at something away from both of you.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:eki",
+    "written": "駅",
+    "reading": "えき",
+    "meanings": [
+      "station"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "places"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Everywhere: 駅の近く, 東京駅, 駅まで.",
+    "sayWhen": "Asking the way: すみません、駅はどこですか.",
+    "notes": "Station names take 駅 when you need to be clear: 新宿駅. In context people often drop it: 新宿まで.",
+    "kanji": [
+      "k:駅"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:densha",
+    "written": "電車",
+    "reading": "でんしゃ",
+    "meanings": [
+      "train"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "At stations and when people talk about getting somewhere.",
+    "sayWhen": "Saying how you will travel: 電車で行きます.",
+    "notes": "Covers ordinary trains and subways. The bullet train is 新幹線 (しんかんせん).",
+    "kanji": [
+      "k:電",
+      "k:車"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:chikatetsu",
+    "written": "地下鉄",
+    "reading": "ちかてつ",
+    "meanings": [
+      "subway",
+      "metro"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Directions in big cities: 地下鉄が便利ですよ.",
+    "sayWhen": "Asking for the subway entrance: 地下鉄の駅はどこですか.",
+    "notes": "Signs in Tokyo often say メトロ (Tokyo Metro) or the line name instead.",
+    "kanji": [
+      "k:地",
+      "k:下",
+      "k:鉄"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:basu",
+    "written": "バス",
+    "reading": "バス",
+    "meanings": [
+      "bus"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Airport transfers, towns without trains.",
+    "sayWhen": "Asking whether a bus goes somewhere: このバスは駅に行きますか.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:takushii",
+    "written": "タクシー",
+    "reading": "タクシー",
+    "meanings": [
+      "taxi"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "When something is too far to walk.",
+    "sayWhen": "Suggesting a taxi, or finding the taxi rank: タクシー乗り場はどこですか.",
+    "notes": "Taxi doors open and close automatically. Tell the driver the place plus まで（お願いします）.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kippu",
+    "written": "切符",
+    "reading": "きっぷ",
+    "meanings": [
+      "ticket (train, bus)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "station"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Ticket machines and gates.",
+    "sayWhen": "Asking where to buy one: 切符はどこで買えますか.",
+    "notes": "Most people tap an IC card instead, but you still need a 切符 (or a separate express ticket) for some trains. Machines often write it きっぷ.",
+    "kanji": [
+      "k:切",
+      "k:符"
+    ],
+    "alternates": [
+      "きっぷ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:aishii-kaado",
+    "written": "ICカード",
+    "reading": "アイシーカード",
+    "meanings": [
+      "IC transit card (Suica, PASMO, ICOCA…)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "station",
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "On machines and signs (ICカード専用: IC card only). In speech people usually say the brand.",
+    "sayWhen": "Asking whether you can pay by card: ICカードは使えますか. With friends: Suica持ってる？",
+    "notes": "In real speech, people say the brand: Suica (スイカ) around Tokyo, PASMO (パスモ), ICOCA (イコカ) in Kansai. A card on your phone counts too (モバイルSuica). ICカード is the generic word you read on machines.",
+    "kanji": [],
+    "alternates": [
+      "アイシーカード",
+      "Suica",
+      "スイカ",
+      "PASMO",
+      "パスモ",
+      "ICOCA",
+      "イコカ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:chaaji",
+    "written": "チャージ",
+    "reading": "チャージ",
+    "meanings": [
+      "top-up (adding money to an IC card)"
+    ],
+    "pos": "noun-suru",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "station",
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Ticket machines: チャージ button. Gates beep when your balance is too low.",
+    "sayWhen": "Asking for help: チャージしたいんですが.",
+    "notes": "チャージする = to top up. You can also top up at most convenience-store registers.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:norikae",
+    "written": "乗り換え",
+    "reading": "のりかえ",
+    "meanings": [
+      "transfer",
+      "change (of trains)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "station"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Signs (のりかえ in yellow on JR), announcements: 〜線はお乗り換えです.",
+    "sayWhen": "Asking whether you have to change: 乗り換えはありますか.",
+    "notes": "The verb is 乗り換える (のりかえる): 新宿で乗り換えます. Announcements add the honorific お: お乗り換え.",
+    "kanji": [
+      "k:乗",
+      "k:換"
+    ],
+    "alternates": [
+      "乗換え",
+      "乗換",
+      "のりかえ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:deguchi",
+    "written": "出口",
+    "reading": "でぐち",
+    "meanings": [
+      "exit"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station",
+      "places"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Station signs (A3出口, 東口: east exit) and announcements: お出口は右側です.",
+    "sayWhen": "Asking for an exit: A3出口はどこですか.",
+    "notes": "Big stations have dozens of exits. Meeting points are usually given as an exit: 東口の改札.",
+    "kanji": [
+      "k:出",
+      "k:口"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:iriguchi",
+    "written": "入口",
+    "reading": "いりぐち",
+    "meanings": [
+      "entrance"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station",
+      "places"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral",
+      "written"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Signs on buildings and subway stairs.",
+    "sayWhen": "Rarely needed; you will mostly read it.",
+    "notes": "Also written 入り口.",
+    "kanji": [
+      "k:入",
+      "k:口"
+    ],
+    "alternates": [
+      "入り口"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kaisatsu",
+    "written": "改札",
+    "reading": "かいさつ",
+    "meanings": [
+      "ticket gate(s)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions inside stations: 改札を出て右です. Meeting points: 改札の前で.",
+    "sayWhen": "Arranging to meet, or asking where the gates are.",
+    "notes": "Also 改札口. 中央改札 is the central gate; 南改札 the south gate.",
+    "kanji": [
+      "k:改",
+      "k:札"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:bansen",
+    "written": "番線",
+    "reading": "ばんせん",
+    "meanings": [
+      "platform / track number (〜番線)"
+    ],
+    "pos": "suffix",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Platform signs and announcements: 2番線に電車が参ります.",
+    "sayWhen": "Asking which platform: 何番線ですか.",
+    "notes": "Number + 番線: 1番線 いちばんせん, 3番線 さんばんせん, 何番線 なんばんせん.",
+    "kanji": [
+      "k:番",
+      "k:線"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hoomu",
+    "written": "ホーム",
+    "reading": "ホーム",
+    "meanings": [
+      "platform"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Inside stations: 反対のホーム (the opposite platform).",
+    "sayWhen": "Saying where you are or where to wait.",
+    "notes": "From プラットホーム. 3番線 is the track number; ホーム is where you stand.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yuki",
+    "written": "行き",
+    "reading": "ゆき",
+    "meanings": [
+      "bound for (〜行き)"
+    ],
+    "pos": "suffix",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station",
+      "announcements"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral",
+      "written"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Departure boards and announcements: 東京行き (for Tokyo).",
+    "sayWhen": "You can use it in questions: 東京行きはこれですか.",
+    "notes": "Read ゆき in railway use. Many people say いき in everyday speech; both are fine.",
+    "kanji": [
+      "k:行"
+    ],
+    "alternates": [
+      "ゆき",
+      "いき"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kakuekiteisha",
+    "written": "各駅停車",
+    "reading": "かくえきていしゃ",
+    "meanings": [
+      "local train (stops at every station)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station",
+      "announcements"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral",
+      "written"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Departure boards and announcements. People usually shorten it: 各駅, 各停 (かくてい).",
+    "sayWhen": "Not needed, but 各駅ですか？ is a fine way to check.",
+    "notes": "The safest choice when unsure: it stops everywhere. Train types rank roughly 各駅停車 < 快速 / 急行 < 特急 (limited express, often needs an extra ticket).",
+    "kanji": [
+      "k:各",
+      "k:駅",
+      "k:停",
+      "k:車"
+    ],
+    "alternates": [
+      "各駅",
+      "各停",
+      "かくえき"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kaisoku",
+    "written": "快速",
+    "reading": "かいそく",
+    "meanings": [
+      "rapid (skips some stations)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station",
+      "announcements"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral",
+      "written"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Departure boards and announcements, mostly on JR lines.",
+    "sayWhen": "Not needed to speak; check whether it stops where you need.",
+    "notes": "On JR it costs the same as a local train. 特別快速 (special rapid) skips even more.",
+    "kanji": [
+      "k:快",
+      "k:速"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kyuukou",
+    "written": "急行",
+    "reading": "きゅうこう",
+    "meanings": [
+      "express (skips stations)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "station",
+      "announcements"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral",
+      "written"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Departure boards and announcements, mostly on private lines.",
+    "sayWhen": "Not needed to speak; check whether it stops where you need.",
+    "notes": "Ordinary 急行 needs no extra ticket on most private lines. 特急 (limited express) often does.",
+    "kanji": [
+      "k:急",
+      "k:行"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shuuten",
+    "written": "終点",
+    "reading": "しゅうてん",
+    "meanings": [
+      "last stop",
+      "terminus"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "announcements"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Announcements: まもなく終点です (we will soon reach the last stop).",
+    "sayWhen": "Saying you are riding to the end: 終点まで乗ります.",
+    "kanji": [
+      "k:終",
+      "k:点"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:migi",
+    "written": "右",
+    "reading": "みぎ",
+    "meanings": [
+      "right"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 右に曲がって. Announcements: お出口は右側です.",
+    "sayWhen": "Repeating directions back: 右ですね.",
+    "notes": "右側 (みぎがわ) = the right-hand side.",
+    "kanji": [
+      "k:右"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hidari",
+    "written": "左",
+    "reading": "ひだり",
+    "meanings": [
+      "left"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 左に曲がって. Announcements: お出口は左側です.",
+    "sayWhen": "Repeating directions back: 左ですね.",
+    "notes": "左側 (ひだりがわ) = the left-hand side.",
+    "kanji": [
+      "k:左"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:massugu",
+    "written": "まっすぐ",
+    "reading": "まっすぐ",
+    "meanings": [
+      "straight (ahead)"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Almost every set of directions: まっすぐ行って….",
+    "sayWhen": "Repeating directions back: まっすぐですね.",
+    "kanji": [],
+    "alternates": [
+      "真っ直ぐ",
+      "真っすぐ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:magaru",
+    "written": "曲がる",
+    "reading": "まがる",
+    "meanings": [
+      "to turn (a corner)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 角を右に曲がってください.",
+    "sayWhen": "Checking: ここを曲がりますか.",
+    "notes": "The place you turn at takes を, the direction takes に: 信号を左に曲がります. て form: 曲がって.",
+    "kanji": [
+      "k:曲"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:iku",
+    "written": "行く",
+    "reading": "いく",
+    "meanings": [
+      "to go"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions",
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.95,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Constantly.",
+    "sayWhen": "Saying where you are going: 浅草に行きます. Asking for help: 〜に行きたいんですが.",
+    "notes": "ます form 行きます, て form 行って (irregular: not 行いて). Casual speech often drops に: コンビニ行ってくる.",
+    "kanji": [
+      "k:行"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:noru",
+    "written": "乗る",
+    "reading": "のる",
+    "meanings": [
+      "to get on",
+      "to ride (a vehicle)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 3番線の電車に乗ってください.",
+    "sayWhen": "Saying which train you are taking: 各駅に乗ります.",
+    "notes": "The vehicle takes に: 電車に乗ります, not 電車を乗ります. て form: 乗って.",
+    "kanji": [
+      "k:乗"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:oriru",
+    "written": "降りる",
+    "reading": "おりる",
+    "meanings": [
+      "to get off (a vehicle)"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 次の駅で降りてください.",
+    "sayWhen": "Squeezing out of a crowded train: すみません、降ります！",
+    "notes": "The vehicle takes を (バスを降ります); the stop takes で (次で降ります). て form: 降りて.",
+    "kanji": [
+      "k:降"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tomaru",
+    "written": "止まる",
+    "reading": "とまる",
+    "meanings": [
+      "to stop (at)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff and announcements: この駅には止まりません.",
+    "sayWhen": "Checking a train: この電車は渋谷に止まりますか.",
+    "notes": "For trains it is also written 停まる. Do not confuse with 泊まる (to stay the night), which sounds the same.",
+    "kanji": [
+      "k:止"
+    ],
+    "alternates": [
+      "停まる"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kakaru",
+    "written": "かかる",
+    "reading": "かかる",
+    "meanings": [
+      "to take (time)",
+      "to cost (money)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Answers about time: 30分くらいかかります.",
+    "sayWhen": "Asking how long: どのくらいかかりますか.",
+    "notes": "Also written 掛かる.",
+    "kanji": [],
+    "alternates": [
+      "掛かる"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:aruku",
+    "written": "歩く",
+    "reading": "あるく",
+    "meanings": [
+      "to walk"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 歩いて5分です (five minutes on foot).",
+    "sayWhen": "Asking if you can walk: 歩いて行けますか.",
+    "notes": "て form 歩いて. 歩いて is the usual way to say \"on foot\".",
+    "kanji": [
+      "k:歩"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:dono-kurai",
+    "written": "どのくらい",
+    "reading": "どのくらい",
+    "meanings": [
+      "how long",
+      "how far",
+      "how much (amount)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "question-words",
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "People asking about time and distance.",
+    "sayWhen": "Asking how long something takes: どのくらいかかりますか.",
+    "notes": "どのぐらい, どれくらい and どれぐらい mean the same and are all common.",
+    "kanji": [],
+    "alternates": [
+      "どのぐらい",
+      "どれくらい",
+      "どれぐらい"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:fun",
+    "written": "分",
+    "reading": "ふん",
+    "meanings": [
+      "minute(s) (〜分)"
+    ],
+    "pos": "counter",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "numbers",
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Times and durations: 5分 (ごふん), 10分 (じゅっぷん).",
+    "sayWhen": "Asking and answering how long: 何分くらいですか.",
+    "notes": "Sound changes: 1分 いっぷん, 3分 さんぷん, 4分 よんぷん, 6分 ろっぷん, 8分 はっぷん, 10分 じゅっぷん, 何分 なんぷん; 2分 にふん, 5分 ごふん, 7分 ななふん, 9分 きゅうふん.",
+    "kanji": [
+      "k:分"
+    ],
+    "alternates": [
+      "ぷん"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:jikan",
+    "written": "時間",
+    "reading": "じかん",
+    "meanings": [
+      "hour(s) (〜時間)",
+      "time"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "numbers",
+      "transport"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Longer trips: 2時間かかります. Also \"time\" in general: 時間がかかる.",
+    "sayWhen": "Saying how many hours: 1時間くらいです.",
+    "notes": "1時間 (いちじかん) is a length of time; 1時 (いちじ) is one o'clock.",
+    "kanji": [
+      "k:時",
+      "k:間"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:chikai",
+    "written": "近い",
+    "reading": "ちかい",
+    "meanings": [
+      "near",
+      "close"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 4番出口が一番近いです.",
+    "sayWhen": "Asking if a place is close: 駅は近いですか.",
+    "notes": "For \"near X\", use the noun 近く: 駅の近く.",
+    "kanji": [
+      "k:近"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tooi",
+    "written": "遠い",
+    "reading": "とおい",
+    "meanings": [
+      "far"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: そんなに遠くないですよ (it's not that far).",
+    "sayWhen": "Asking if a place is far: 遠いですか.",
+    "notes": "Negative: 遠くない. Note the long vowel: とおい.",
+    "kanji": [
+      "k:遠"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:chikaku",
+    "written": "近く",
+    "reading": "ちかく",
+    "meanings": [
+      "nearby",
+      "the area near"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 駅の近くにあります.",
+    "sayWhen": "Asking what is around: この近くにトイレはありますか.",
+    "notes": "Noun form of 近い. この近く = around here.",
+    "kanji": [
+      "k:近"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mae",
+    "written": "前",
+    "reading": "まえ",
+    "meanings": [
+      "in front of",
+      "before"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions and meeting points: 改札の前, 駅の前 (also 駅前, えきまえ).",
+    "sayWhen": "Saying where to meet: 改札の前で待ってます.",
+    "notes": "Also \"before\" in time: 乗る前に (before getting on).",
+    "kanji": [
+      "k:前"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kado",
+    "written": "角",
+    "reading": "かど",
+    "meanings": [
+      "corner (of a street)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 次の角を左です.",
+    "sayWhen": "Repeating directions back.",
+    "notes": "The corner you turn at takes を: 角を曲がる.",
+    "kanji": [
+      "k:角"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shingou",
+    "written": "信号",
+    "reading": "しんごう",
+    "meanings": [
+      "traffic light"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Directions: 二つ目の信号を右です (right at the second light).",
+    "sayWhen": "Repeating directions back.",
+    "notes": "Japanese directions count traffic lights more than street names, which most small streets do not have.",
+    "kanji": [
+      "k:信",
+      "k:号"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:noriba",
+    "written": "乗り場",
+    "reading": "のりば",
+    "meanings": [
+      "boarding point (taxi rank, bus stop area)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "places"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Signs at stations and airports: タクシー乗り場, バス乗り場, 3番乗り場.",
+    "sayWhen": "Asking where to wait: タクシー乗り場はどこですか.",
+    "kanji": [
+      "k:乗",
+      "k:場"
+    ],
+    "alternates": [
+      "乗場",
+      "のりば"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:toire",
+    "written": "トイレ",
+    "reading": "トイレ",
+    "meanings": [
+      "toilet",
+      "restroom"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "places",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Everywhere.",
+    "sayWhen": "Asking where it is: トイレはどこですか.",
+    "notes": "お手洗い (おてあらい) is the politer word you will see on signs and hear from staff. Both are fine to say.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tsugi",
+    "written": "次",
+    "reading": "つぎ",
+    "meanings": [
+      "next"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "announcements",
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Every train announcement: 次は新宿です (the next stop is Shinjuku). Directions: 次の角.",
+    "sayWhen": "Saying where you get off: 次で降ります.",
+    "kanji": [
+      "k:次"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:wasuremono",
+    "written": "忘れ物",
+    "reading": "わすれもの",
+    "meanings": [
+      "something left behind",
+      "lost property"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "transport",
+      "announcements"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Announcements at the last stop: お忘れ物のないようご注意ください.",
+    "sayWhen": "Telling staff you left something: 電車に忘れ物をしました.",
+    "notes": "Announcements and staff add the honorific お: お忘れ物.",
+    "kanji": [
+      "k:忘",
+      "k:物"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tasukarimashita",
+    "written": "助かりました",
+    "reading": "たすかりました",
+    "meanings": [
+      "that really helped",
+      "you saved me"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "communication",
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "People thanking each other for help.",
+    "sayWhen": "After someone gives you directions: ありがとうございました、助かりました.",
+    "notes": "Past polite of 助かる (to be helped). Casual: 助かった！",
+    "kanji": [
+      "k:助"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:michi-ni-mayoimashita",
+    "written": "道に迷いました",
+    "reading": "みちにまよいました",
+    "meanings": [
+      "I'm lost",
+      "I got lost"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "communication",
+      "directions"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Rarely heard; it is your line.",
+    "sayWhen": "Explaining why you are stopping someone: すみません、道に迷ってしまって….",
+    "notes": "Softer and very natural: 道に迷ってしまって… (trailing off). Casual: 道に迷っちゃった.",
+    "kanji": [
+      "k:道",
+      "k:迷"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mamonaku",
+    "written": "まもなく",
+    "reading": "まもなく",
+    "meanings": [
+      "shortly",
+      "in a moment"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "announcements"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.1
+    },
+    "hearWhen": "Opens almost every station announcement: まもなく、2番線に電車が参ります.",
+    "sayWhen": "Not needed: in conversation you would say もうすぐ.",
+    "notes": "Formal word for もうすぐ. Also written 間もなく.",
+    "kanji": [],
+    "alternates": [
+      "間もなく"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mairimasu",
+    "written": "参ります",
+    "reading": "まいります",
+    "meanings": [
+      "is coming / arriving (humble)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "announcements",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "humble"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.75,
+      "personalInterest": 0.1
+    },
+    "hearWhen": "Platform announcements: 電車が参ります (a train is arriving).",
+    "sayWhen": "Never in this setting: it is staff and announcement language. You would say 来ます.",
+    "notes": "Humble form of 来ます／行きます.",
+    "kanji": [
+      "k:参"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:doa-ga-shimarimasu",
+    "written": "ドアが閉まります",
+    "reading": "ドアがしまります",
+    "meanings": [
+      "the doors are closing"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "announcements"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.1
+    },
+    "hearWhen": "Every departure, often followed by ご注意ください.",
+    "sayWhen": "Never: it is an announcement. Step back from the door.",
+    "kanji": [
+      "k:閉"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gochuui-kudasai",
+    "written": "ご注意ください",
+    "reading": "ごちゅういください",
+    "meanings": [
+      "please be careful",
+      "please watch out"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:navigate"
+    ],
+    "topics": [
+      "announcements",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.75,
+      "personalInterest": 0.1
+    },
+    "hearWhen": "Announcements and signs: 足元にご注意ください (watch your step).",
+    "sayWhen": "Never: it is staff and sign language. With friends: 気をつけて.",
+    "kanji": [
+      "k:注",
+      "k:意"
+    ],
     "source": "shizen-editorial"
   }
 ]

@@ -1195,5 +1195,1389 @@
       "あ.てる"
     ],
     "strokeCount": 6
+  },
+  {
+    "id": "k:六",
+    "char": "六",
+    "meanings": [
+      "six"
+    ],
+    "onyomi": [
+      "ロク",
+      "リク"
+    ],
+    "kunyomi": [
+      "む",
+      "む.つ",
+      "むっ.つ",
+      "むい"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:七",
+    "char": "七",
+    "meanings": [
+      "seven"
+    ],
+    "onyomi": [
+      "シチ"
+    ],
+    "kunyomi": [
+      "なな",
+      "なな.つ",
+      "なの"
+    ],
+    "strokeCount": 2
+  },
+  {
+    "id": "k:八",
+    "char": "八",
+    "meanings": [
+      "eight"
+    ],
+    "onyomi": [
+      "ハチ"
+    ],
+    "kunyomi": [
+      "や",
+      "や.つ",
+      "やっ.つ",
+      "よう"
+    ],
+    "strokeCount": 2
+  },
+  {
+    "id": "k:九",
+    "char": "九",
+    "meanings": [
+      "nine"
+    ],
+    "onyomi": [
+      "キュウ",
+      "ク"
+    ],
+    "kunyomi": [
+      "ここの",
+      "ここの.つ"
+    ],
+    "strokeCount": 2
+  },
+  {
+    "id": "k:十",
+    "char": "十",
+    "meanings": [
+      "ten"
+    ],
+    "onyomi": [
+      "ジュウ",
+      "ジッ"
+    ],
+    "kunyomi": [
+      "とお",
+      "と"
+    ],
+    "strokeCount": 2
+  },
+  {
+    "id": "k:百",
+    "char": "百",
+    "meanings": [
+      "hundred"
+    ],
+    "onyomi": [
+      "ヒャク",
+      "ビャク"
+    ],
+    "kunyomi": [
+      "もも"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:千",
+    "char": "千",
+    "meanings": [
+      "thousand"
+    ],
+    "onyomi": [
+      "セン"
+    ],
+    "kunyomi": [
+      "ち"
+    ],
+    "strokeCount": 3
+  },
+  {
+    "id": "k:万",
+    "char": "万",
+    "meanings": [
+      "ten thousand",
+      "many"
+    ],
+    "onyomi": [
+      "マン",
+      "バン"
+    ],
+    "kunyomi": [
+      "よろず"
+    ],
+    "strokeCount": 3
+  },
+  {
+    "id": "k:色",
+    "char": "色",
+    "meanings": [
+      "colour"
+    ],
+    "onyomi": [
+      "ショク",
+      "シキ"
+    ],
+    "kunyomi": [
+      "いろ"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:赤",
+    "char": "赤",
+    "meanings": [
+      "red"
+    ],
+    "onyomi": [
+      "セキ",
+      "シャク"
+    ],
+    "kunyomi": [
+      "あか",
+      "あか.い"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:青",
+    "char": "青",
+    "meanings": [
+      "blue",
+      "green"
+    ],
+    "onyomi": [
+      "セイ",
+      "ショウ"
+    ],
+    "kunyomi": [
+      "あお",
+      "あお.い"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:白",
+    "char": "白",
+    "meanings": [
+      "white"
+    ],
+    "onyomi": [
+      "ハク",
+      "ビャク"
+    ],
+    "kunyomi": [
+      "しろ",
+      "しら",
+      "しろ.い"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:黒",
+    "char": "黒",
+    "meanings": [
+      "black"
+    ],
+    "onyomi": [
+      "コク"
+    ],
+    "kunyomi": [
+      "くろ",
+      "くろ.い"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:小",
+    "char": "小",
+    "meanings": [
+      "small",
+      "little"
+    ],
+    "onyomi": [
+      "ショウ"
+    ],
+    "kunyomi": [
+      "ちい.さい",
+      "こ",
+      "お"
+    ],
+    "strokeCount": 3
+  },
+  {
+    "id": "k:安",
+    "char": "安",
+    "meanings": [
+      "cheap",
+      "peaceful"
+    ],
+    "onyomi": [
+      "アン"
+    ],
+    "kunyomi": [
+      "やす.い"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:高",
+    "char": "高",
+    "meanings": [
+      "high, tall",
+      "expensive"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "たか.い",
+      "たか"
+    ],
+    "strokeCount": 10
+  },
+  {
+    "id": "k:他",
+    "char": "他",
+    "meanings": [
+      "other"
+    ],
+    "onyomi": [
+      "タ"
+    ],
+    "kunyomi": [
+      "ほか"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:試",
+    "char": "試",
+    "meanings": [
+      "try",
+      "test"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "こころ.みる",
+      "ため.す"
+    ],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:着",
+    "char": "着",
+    "meanings": [
+      "wear",
+      "arrive"
+    ],
+    "onyomi": [
+      "チャク",
+      "ジャク"
+    ],
+    "kunyomi": [
+      "き.る",
+      "き.せる",
+      "つ.く"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:室",
+    "char": "室",
+    "meanings": [
+      "room"
+    ],
+    "onyomi": [
+      "シツ"
+    ],
+    "kunyomi": [
+      "むろ"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:見",
+    "char": "見",
+    "meanings": [
+      "see, look"
+    ],
+    "onyomi": [
+      "ケン"
+    ],
+    "kunyomi": [
+      "み.る",
+      "み.える",
+      "み.せる"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:来",
+    "char": "来",
+    "meanings": [
+      "come"
+    ],
+    "onyomi": [
+      "ライ"
+    ],
+    "kunyomi": [
+      "く.る",
+      "きた.る"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:領",
+    "char": "領",
+    "meanings": [
+      "territory",
+      "receive"
+    ],
+    "onyomi": [
+      "リョウ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 14
+  },
+  {
+    "id": "k:収",
+    "char": "収",
+    "meanings": [
+      "obtain",
+      "collect"
+    ],
+    "onyomi": [
+      "シュウ"
+    ],
+    "kunyomi": [
+      "おさ.める",
+      "おさ.まる"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:書",
+    "char": "書",
+    "meanings": [
+      "write",
+      "document"
+    ],
+    "onyomi": [
+      "ショ"
+    ],
+    "kunyomi": [
+      "か.く"
+    ],
+    "strokeCount": 10
+  },
+  {
+    "id": "k:免",
+    "char": "免",
+    "meanings": [
+      "exemption",
+      "excuse"
+    ],
+    "onyomi": [
+      "メン"
+    ],
+    "kunyomi": [
+      "まぬか.れる"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:税",
+    "char": "税",
+    "meanings": [
+      "tax"
+    ],
+    "onyomi": [
+      "ゼイ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:済",
+    "char": "済",
+    "meanings": [
+      "settle (a payment)",
+      "finish"
+    ],
+    "onyomi": [
+      "サイ",
+      "セイ"
+    ],
+    "kunyomi": [
+      "す.む",
+      "す.ます"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:全",
+    "char": "全",
+    "meanings": [
+      "all, whole"
+    ],
+    "onyomi": [
+      "ゼン"
+    ],
+    "kunyomi": [
+      "まった.く",
+      "すべ.て"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:部",
+    "char": "部",
+    "meanings": [
+      "part",
+      "section"
+    ],
+    "onyomi": [
+      "ブ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:買",
+    "char": "買",
+    "meanings": [
+      "buy"
+    ],
+    "onyomi": [
+      "バイ"
+    ],
+    "kunyomi": [
+      "か.う"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:靴",
+    "char": "靴",
+    "meanings": [
+      "shoes"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "くつ"
+    ],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:土",
+    "char": "土",
+    "meanings": [
+      "earth, soil"
+    ],
+    "onyomi": [
+      "ド",
+      "ト"
+    ],
+    "kunyomi": [
+      "つち"
+    ],
+    "strokeCount": 3
+  },
+  {
+    "id": "k:産",
+    "char": "産",
+    "meanings": [
+      "produce",
+      "give birth"
+    ],
+    "onyomi": [
+      "サン"
+    ],
+    "kunyomi": [
+      "う.む",
+      "う.まれる"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:薬",
+    "char": "薬",
+    "meanings": [
+      "medicine"
+    ],
+    "onyomi": [
+      "ヤク"
+    ],
+    "kunyomi": [
+      "くすり"
+    ],
+    "strokeCount": 16
+  },
+  {
+    "id": "k:利",
+    "char": "利",
+    "meanings": [
+      "benefit",
+      "use"
+    ],
+    "onyomi": [
+      "リ"
+    ],
+    "kunyomi": [
+      "き.く"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:用",
+    "char": "用",
+    "meanings": [
+      "use",
+      "business"
+    ],
+    "onyomi": [
+      "ヨウ"
+    ],
+    "kunyomi": [
+      "もち.いる"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:預",
+    "char": "預",
+    "meanings": [
+      "deposit",
+      "entrust"
+    ],
+    "onyomi": [
+      "ヨ"
+    ],
+    "kunyomi": [
+      "あず.ける",
+      "あず.かる"
+    ],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:返",
+    "char": "返",
+    "meanings": [
+      "return"
+    ],
+    "onyomi": [
+      "ヘン"
+    ],
+    "kunyomi": [
+      "かえ.す",
+      "かえ.る"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:合",
+    "char": "合",
+    "meanings": [
+      "fit",
+      "combine"
+    ],
+    "onyomi": [
+      "ゴウ",
+      "ガッ",
+      "カッ"
+    ],
+    "kunyomi": [
+      "あ.う",
+      "あ.わせる"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:探",
+    "char": "探",
+    "meanings": [
+      "search, look for"
+    ],
+    "onyomi": [
+      "タン"
+    ],
+    "kunyomi": [
+      "さが.す",
+      "さぐ.る"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:支",
+    "char": "支",
+    "meanings": [
+      "support",
+      "branch"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "ささ.える"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:払",
+    "char": "払",
+    "meanings": [
+      "pay"
+    ],
+    "onyomi": [
+      "フツ"
+    ],
+    "kunyomi": [
+      "はら.う"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:込",
+    "char": "込",
+    "meanings": [
+      "include",
+      "crowded"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こ.む",
+      "こ.める"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:駅",
+    "char": "駅",
+    "meanings": [
+      "station"
+    ],
+    "onyomi": [
+      "エキ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 14
+  },
+  {
+    "id": "k:電",
+    "char": "電",
+    "meanings": [
+      "electricity"
+    ],
+    "onyomi": [
+      "デン"
+    ],
+    "kunyomi": [],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:車",
+    "char": "車",
+    "meanings": [
+      "vehicle",
+      "car",
+      "wheel"
+    ],
+    "onyomi": [
+      "シャ"
+    ],
+    "kunyomi": [
+      "くるま"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:地",
+    "char": "地",
+    "meanings": [
+      "ground",
+      "earth"
+    ],
+    "onyomi": [
+      "チ",
+      "ジ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:下",
+    "char": "下",
+    "meanings": [
+      "below",
+      "down"
+    ],
+    "onyomi": [
+      "カ",
+      "ゲ"
+    ],
+    "kunyomi": [
+      "した",
+      "さ.がる",
+      "くだ.る",
+      "お.りる"
+    ],
+    "strokeCount": 3
+  },
+  {
+    "id": "k:鉄",
+    "char": "鉄",
+    "meanings": [
+      "iron"
+    ],
+    "onyomi": [
+      "テツ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:切",
+    "char": "切",
+    "meanings": [
+      "cut"
+    ],
+    "onyomi": [
+      "セツ",
+      "サイ"
+    ],
+    "kunyomi": [
+      "き.る",
+      "き.れる"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:符",
+    "char": "符",
+    "meanings": [
+      "token",
+      "ticket",
+      "sign"
+    ],
+    "onyomi": [
+      "フ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:乗",
+    "char": "乗",
+    "meanings": [
+      "ride",
+      "get on"
+    ],
+    "onyomi": [
+      "ジョウ"
+    ],
+    "kunyomi": [
+      "の.る",
+      "の.せる"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:換",
+    "char": "換",
+    "meanings": [
+      "exchange",
+      "replace"
+    ],
+    "onyomi": [
+      "カン"
+    ],
+    "kunyomi": [
+      "か.える",
+      "か.わる"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:口",
+    "char": "口",
+    "meanings": [
+      "mouth",
+      "opening"
+    ],
+    "onyomi": [
+      "コウ",
+      "ク"
+    ],
+    "kunyomi": [
+      "くち"
+    ],
+    "strokeCount": 3
+  },
+  {
+    "id": "k:入",
+    "char": "入",
+    "meanings": [
+      "enter",
+      "put in"
+    ],
+    "onyomi": [
+      "ニュウ"
+    ],
+    "kunyomi": [
+      "い.る",
+      "はい.る",
+      "い.れる"
+    ],
+    "strokeCount": 2
+  },
+  {
+    "id": "k:改",
+    "char": "改",
+    "meanings": [
+      "reform",
+      "inspect"
+    ],
+    "onyomi": [
+      "カイ"
+    ],
+    "kunyomi": [
+      "あらた.める"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:札",
+    "char": "札",
+    "meanings": [
+      "tag",
+      "paper money",
+      "ticket"
+    ],
+    "onyomi": [
+      "サツ"
+    ],
+    "kunyomi": [
+      "ふだ"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:線",
+    "char": "線",
+    "meanings": [
+      "line",
+      "track"
+    ],
+    "onyomi": [
+      "セン"
+    ],
+    "kunyomi": [],
+    "strokeCount": 15
+  },
+  {
+    "id": "k:行",
+    "char": "行",
+    "meanings": [
+      "go"
+    ],
+    "onyomi": [
+      "コウ",
+      "ギョウ"
+    ],
+    "kunyomi": [
+      "い.く",
+      "ゆ.く",
+      "おこな.う"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:各",
+    "char": "各",
+    "meanings": [
+      "each",
+      "every"
+    ],
+    "onyomi": [
+      "カク"
+    ],
+    "kunyomi": [
+      "おのおの"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:停",
+    "char": "停",
+    "meanings": [
+      "stop",
+      "halt"
+    ],
+    "onyomi": [
+      "テイ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:快",
+    "char": "快",
+    "meanings": [
+      "pleasant",
+      "swift"
+    ],
+    "onyomi": [
+      "カイ"
+    ],
+    "kunyomi": [
+      "こころよ.い"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:速",
+    "char": "速",
+    "meanings": [
+      "fast"
+    ],
+    "onyomi": [
+      "ソク"
+    ],
+    "kunyomi": [
+      "はや.い"
+    ],
+    "strokeCount": 10
+  },
+  {
+    "id": "k:急",
+    "char": "急",
+    "meanings": [
+      "hurry",
+      "sudden"
+    ],
+    "onyomi": [
+      "キュウ"
+    ],
+    "kunyomi": [
+      "いそ.ぐ"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:終",
+    "char": "終",
+    "meanings": [
+      "end",
+      "finish"
+    ],
+    "onyomi": [
+      "シュウ"
+    ],
+    "kunyomi": [
+      "お.わる",
+      "お.える"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:点",
+    "char": "点",
+    "meanings": [
+      "point",
+      "dot"
+    ],
+    "onyomi": [
+      "テン"
+    ],
+    "kunyomi": [],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:右",
+    "char": "右",
+    "meanings": [
+      "right"
+    ],
+    "onyomi": [
+      "ウ",
+      "ユウ"
+    ],
+    "kunyomi": [
+      "みぎ"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:左",
+    "char": "左",
+    "meanings": [
+      "left"
+    ],
+    "onyomi": [
+      "サ"
+    ],
+    "kunyomi": [
+      "ひだり"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:曲",
+    "char": "曲",
+    "meanings": [
+      "bend",
+      "tune"
+    ],
+    "onyomi": [
+      "キョク"
+    ],
+    "kunyomi": [
+      "ま.がる",
+      "ま.げる"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:降",
+    "char": "降",
+    "meanings": [
+      "descend",
+      "get off",
+      "fall (rain)"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "お.りる",
+      "お.ろす",
+      "ふ.る"
+    ],
+    "strokeCount": 10
+  },
+  {
+    "id": "k:止",
+    "char": "止",
+    "meanings": [
+      "stop"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "と.まる",
+      "と.める"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:歩",
+    "char": "歩",
+    "meanings": [
+      "walk"
+    ],
+    "onyomi": [
+      "ホ",
+      "ブ"
+    ],
+    "kunyomi": [
+      "ある.く",
+      "あゆ.む"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:分",
+    "char": "分",
+    "meanings": [
+      "minute",
+      "part",
+      "understand"
+    ],
+    "onyomi": [
+      "ブン",
+      "フン",
+      "ブ"
+    ],
+    "kunyomi": [
+      "わ.ける",
+      "わ.かる"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:時",
+    "char": "時",
+    "meanings": [
+      "time",
+      "hour"
+    ],
+    "onyomi": [
+      "ジ"
+    ],
+    "kunyomi": [
+      "とき"
+    ],
+    "strokeCount": 10
+  },
+  {
+    "id": "k:間",
+    "char": "間",
+    "meanings": [
+      "interval",
+      "between"
+    ],
+    "onyomi": [
+      "カン",
+      "ケン"
+    ],
+    "kunyomi": [
+      "あいだ",
+      "ま"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:近",
+    "char": "近",
+    "meanings": [
+      "near"
+    ],
+    "onyomi": [
+      "キン"
+    ],
+    "kunyomi": [
+      "ちか.い"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:遠",
+    "char": "遠",
+    "meanings": [
+      "far"
+    ],
+    "onyomi": [
+      "エン",
+      "オン"
+    ],
+    "kunyomi": [
+      "とお.い"
+    ],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:角",
+    "char": "角",
+    "meanings": [
+      "corner",
+      "angle",
+      "horn"
+    ],
+    "onyomi": [
+      "カク"
+    ],
+    "kunyomi": [
+      "かど",
+      "つの"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:信",
+    "char": "信",
+    "meanings": [
+      "trust",
+      "signal"
+    ],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:号",
+    "char": "号",
+    "meanings": [
+      "number",
+      "sign"
+    ],
+    "onyomi": [
+      "ゴウ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:場",
+    "char": "場",
+    "meanings": [
+      "place"
+    ],
+    "onyomi": [
+      "ジョウ"
+    ],
+    "kunyomi": [
+      "ば"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:次",
+    "char": "次",
+    "meanings": [
+      "next"
+    ],
+    "onyomi": [
+      "ジ",
+      "シ"
+    ],
+    "kunyomi": [
+      "つぎ",
+      "つ.ぐ"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:忘",
+    "char": "忘",
+    "meanings": [
+      "forget"
+    ],
+    "onyomi": [
+      "ボウ"
+    ],
+    "kunyomi": [
+      "わす.れる"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:物",
+    "char": "物",
+    "meanings": [
+      "thing"
+    ],
+    "onyomi": [
+      "ブツ",
+      "モツ"
+    ],
+    "kunyomi": [
+      "もの"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:助",
+    "char": "助",
+    "meanings": [
+      "help"
+    ],
+    "onyomi": [
+      "ジョ"
+    ],
+    "kunyomi": [
+      "たす.ける",
+      "たす.かる"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:道",
+    "char": "道",
+    "meanings": [
+      "road",
+      "way"
+    ],
+    "onyomi": [
+      "ドウ"
+    ],
+    "kunyomi": [
+      "みち"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:迷",
+    "char": "迷",
+    "meanings": [
+      "lost",
+      "astray"
+    ],
+    "onyomi": [
+      "メイ"
+    ],
+    "kunyomi": [
+      "まよ.う"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:参",
+    "char": "参",
+    "meanings": [
+      "go (humble)",
+      "visit",
+      "participate"
+    ],
+    "onyomi": [
+      "サン"
+    ],
+    "kunyomi": [
+      "まい.る"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:閉",
+    "char": "閉",
+    "meanings": [
+      "close",
+      "shut"
+    ],
+    "onyomi": [
+      "ヘイ"
+    ],
+    "kunyomi": [
+      "し.まる",
+      "し.める",
+      "と.じる"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:意",
+    "char": "意",
+    "meanings": [
+      "mind",
+      "meaning"
+    ],
+    "onyomi": [
+      "イ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 13
   }
 ]

@@ -27,6 +27,21 @@ apply. Update it whenever you import data from anywhere new.
   `docs/research/curriculum.md` section (f), plus items from its backlog
   (おいしい, 袋, レシート, ポイントカード, お箸, 辛い, 別々, 大盛り) and a few
   scenario needs (ラーメン, 餃子, 食券, とりあえず, おすすめ helpers).
+  - Milestone 3 (`m:shop`) follows the research doc's milestone 3
+    specification: can-dos, grammar order, scenario phrases and register
+    notes. It reuses twelve milestone 1–2 items (いくら, これ／それ／あれ,
+    サイズ, 袋, レシート, ポイントカード, 現金, カード, 円, 大丈夫) and adds
+    the Sino-Japanese numbers 一〜十, 百, 千 and 万 for prices. Priorities are
+    editorial judgments, as above.
+  - Milestone 4 (Navigate Japan) follows the milestone 4 section of the
+    research doc: can-dos, grammar order, scenario phrases and register
+    notes. It adds a few direction and station words the scenarios need
+    (角, 信号, 近く, 前, 乗り場, ホーム, 終点, 入口, 忘れ物). The IC card entry
+    is ICカード, with the brand names people actually say (Suica, PASMO,
+    ICOCA) as alternates. Announcement phrases (まもなく, 参ります,
+    ドアが閉まります, ご注意ください) are `passive` and labelled `service`.
+    Station names in sentences (新宿, 渋谷, 上野…) are real places but carry
+    no vocabulary entry.
   - `priority.spokenFrequency` and `priority.usefulness` are **editorial
     judgments**, mapped from the research doc's qualitative bands
     ("core-spoken", "high", "medium", "service-script"). They are not corpus
@@ -40,11 +55,15 @@ apply. Update it whenever you import data from anywhere new.
   The learning order follows the research doc's milestone specifications.
 - **milestones.json**: titles and can-do statements are SHIZEN's own wording
   (the research doc deliberately avoids copying JF Can-do or IRODORI text).
-  Can-dos for milestones 3–10 have no evidence yet and are not measurable.
+  Milestones 1–4 can-dos have evidence. Can-dos for milestones 5–10 have no
+  evidence yet and are not measurable.
 - **sentences.json**: every sentence has `provenance: "generated"`. They are
   example sentences written by an AI model for SHIZEN. None are quotes from
   media, and none come from Tatoeba or any other corpus. The app must label
   them as generated practice sentences.
+  Milestone 4 sentences (`s:nav-*`) include announcement-style lines;
+  these are generated imitations of typical wording, not transcripts of
+  real station announcements.
 - **scenarios.json**: dialogues written for SHIZEN. Partner lines are typical
   service and first-meeting phrasing, not transcripts of real recordings.
 

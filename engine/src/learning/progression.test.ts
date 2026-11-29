@@ -151,7 +151,7 @@ describe('milestone evaluation', () => {
   });
 
   it('treats milestones without evidence as not measurable and not achieved', () => {
-    const s = evaluateMilestone(content.milestones.get('m:shop')!, []);
+    const s = evaluateMilestone(content.milestones.get('m:casual-conversation')!, []);
     expect(s.canDos.every((c) => !c.measurable)).toBe(true);
     expect(s.achieved).toBe(false);
   });

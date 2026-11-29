@@ -657,5 +657,610 @@
       "service",
       "honorific"
     ]
+  },
+  {
+    "id": "g:numbers-en",
+    "pattern": "NUMBER 円",
+    "title": "Numbers and prices",
+    "explanation": "Prices are built from **十** (10), **百** (100), **千** (1,000) and **万** (10,000): **三千九百八十円** = 3,980 yen. Japanese counts big numbers in 万, so 15,000 is **一万五千** and 99,999 is **九万九千九百九十九**. 百 and 千 need no 一 (百円, 千円), but 万 does (一万円). Watch the sound changes: **さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, はっせん**.",
+    "variants": [
+      {
+        "form": "N 円になります",
+        "from": "N 円です",
+        "register": [
+          "service",
+          "polite"
+        ],
+        "note": "Very common at registers. Same meaning as です; some people find it stiff, but you will hear it constantly."
+      },
+      {
+        "form": "N 円でございます",
+        "from": "N 円です",
+        "register": [
+          "service",
+          "humble"
+        ],
+        "note": "Extra polite; staff only."
+      },
+      {
+        "form": "N 円ちょうど",
+        "from": "N 円",
+        "register": [
+          "neutral"
+        ],
+        "note": "Exactly N yen: 千円ちょうどお預かりします (I received exactly 1,000 yen)."
+      }
+    ],
+    "milestones": [
+      "m:shop"
+    ],
+    "prerequisites": [],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:kono-sono-ano",
+    "pattern": "この／その／あの + N",
+    "title": "This N, that N",
+    "explanation": "**この**, **その** and **あの** point like これ／それ／あれ, but they must be followed by a noun: **このシャツ**, **その色**, **あの靴**. これ stands alone (**これください**); この never does.",
+    "variants": [
+      {
+        "form": "こちらの N",
+        "from": "この N",
+        "register": [
+          "service",
+          "polite"
+        ],
+        "note": "Staff: こちらのシャツはいかがですか."
+      },
+      {
+        "form": "この N って…",
+        "from": "この N は…",
+        "register": [
+          "casual",
+          "polite"
+        ],
+        "note": "Conversational topic: このシャツって、いくらですか."
+      },
+      {
+        "form": "どの N",
+        "from": "この N",
+        "register": [
+          "neutral"
+        ],
+        "note": "Question form: which N? どの色がいいですか."
+      }
+    ],
+    "milestones": [
+      "m:shop"
+    ],
+    "prerequisites": [
+      "g:kore-sore-are"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:i-na-adjectives",
+    "pattern": "い-ADJ N／な-ADJ な N; ADJ です",
+    "title": "Describing things: い- and な-adjectives",
+    "explanation": "**い-adjectives** end in い and go straight before a noun: **安いシャツ**, **大きいサイズ**. **な-adjectives** add **な** before a noun: **きれいな色**. Both end a sentence with **です**: **高いです**, **きれいです**. Negative: **高くないです**, **きれいじゃないです**. いい is irregular: **よくないです**.",
+    "variants": [
+      {
+        "form": "高い！／かわいい！",
+        "from": "高いです／かわいいです",
+        "register": [
+          "casual"
+        ],
+        "note": "The bare adjective as an exclamation. Very common."
+      },
+      {
+        "form": "高っ！",
+        "from": "高い！",
+        "register": [
+          "casual",
+          "rough"
+        ],
+        "note": "Clipped reaction among friends. Do not say it to staff."
+      },
+      {
+        "form": "高くありません",
+        "from": "高くないです",
+        "register": [
+          "polite"
+        ],
+        "note": "Slightly more formal negative."
+      }
+    ],
+    "milestones": [
+      "m:shop"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "neutral",
+      "polite"
+    ]
+  },
+  {
+    "id": "g:adj-no",
+    "pattern": "ADJ の (は ありますか／を ください／に します)",
+    "title": "\"The ADJ one\": の as \"one\"",
+    "explanation": "After an adjective, **の** stands in for the thing: **小さいの** (a small one), **黒いの** (the black one), **きれいなの** (a pretty one). It lets you ask for another version without repeating the noun: **もう少し安いのはありますか**.",
+    "variants": [
+      {
+        "form": "ADJ のってありますか",
+        "from": "ADJ のはありますか",
+        "register": [
+          "casual",
+          "polite"
+        ],
+        "note": "Softer, conversational; still polite with ます."
+      },
+      {
+        "form": "ADJ もの",
+        "from": "ADJ の",
+        "register": [
+          "polite"
+        ],
+        "note": "Fuller and a bit stiffer: 安いものはありますか."
+      }
+    ],
+    "milestones": [
+      "m:shop"
+    ],
+    "prerequisites": [
+      "g:i-na-adjectives",
+      "g:wa-arimasu-ka"
+    ],
+    "registers": [
+      "neutral",
+      "polite"
+    ]
+  },
+  {
+    "id": "g:mou-sukoshi-adj",
+    "pattern": "もう少し ADJ",
+    "title": "\"A bit more ADJ\"",
+    "explanation": "**もう少し** + adjective asks for one step bigger, smaller, cheaper…: **もう少し大きいの** (a slightly bigger one), **もう少し安いのはありますか**. In everyday speech **もうちょっと** is just as common.",
+    "variants": [
+      {
+        "form": "もうちょっと ADJ",
+        "from": "もう少し ADJ",
+        "register": [
+          "casual",
+          "neutral"
+        ],
+        "note": "Everyday speech; also fine with staff."
+      },
+      {
+        "form": "ワンサイズ大きいの",
+        "from": "もう少し大きいの",
+        "register": [
+          "neutral"
+        ],
+        "note": "One size up; common in clothes shops."
+      }
+    ],
+    "milestones": [
+      "m:shop"
+    ],
+    "prerequisites": [
+      "g:i-na-adjectives"
+    ],
+    "registers": [
+      "neutral",
+      "polite"
+    ]
+  },
+  {
+    "id": "g:te-mo-ii-desu-ka",
+    "pattern": "Vて もいいですか",
+    "title": "Asking permission: \"May I…?\"",
+    "explanation": "Te-form + **もいいですか** asks permission: **試着してもいいですか** (may I try it on?), **見てもいいですか**, **写真を撮ってもいいですか**. The usual yes is **どうぞ**. A no is usually soft: **すみません、ちょっと…**.",
+    "variants": [
+      {
+        "form": "Vてもいい？",
+        "from": "Vてもいいですか",
+        "register": [
+          "casual"
+        ],
+        "note": "With friends."
+      },
+      {
+        "form": "Vても大丈夫ですか",
+        "from": "Vてもいいですか",
+        "register": [
+          "polite"
+        ],
+        "note": "Very common and soft."
+      },
+      {
+        "form": "Vてもよろしいですか",
+        "from": "Vてもいいですか",
+        "register": [
+          "polite"
+        ],
+        "note": "More formal."
+      }
+    ],
+    "milestones": [
+      "m:shop"
+    ],
+    "prerequisites": [
+      "g:masu-ka"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:ga-ii-desu",
+    "pattern": "N がいいです",
+    "title": "\"I'd like N\" / \"N would be best\"",
+    "explanation": "**N がいいです** states your preference among options: **これがいいです** (I'd like this one), **黒がいいです**. **N にします** announces a final decision; **N がいいです** says which you prefer.",
+    "variants": [
+      {
+        "form": "N がいい",
+        "from": "N がいいです",
+        "register": [
+          "casual"
+        ],
+        "note": "With friends."
+      },
+      {
+        "form": "N のほうがいいです",
+        "from": "N がいいです",
+        "register": [
+          "polite"
+        ],
+        "note": "Explicit comparison: I'd rather have N."
+      },
+      {
+        "form": "N がいいかな",
+        "from": "N がいいです",
+        "register": [
+          "casual"
+        ],
+        "note": "Thinking aloud: maybe N…"
+      }
+    ],
+    "milestones": [
+      "m:shop"
+    ],
+    "prerequisites": [
+      "g:ga-suki-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:koko-soko-asoko-doko",
+    "pattern": "ここ／そこ／あそこ／どこ",
+    "title": "Here, there, over there, where",
+    "explanation": "Place words that match これ／それ／あれ／どれ: **ここ** (near me), **そこ** (near you), **あそこ** (away from both of us), **どこ** (where?). Ask where something is with **PLACE はどこですか**: **トイレはどこですか**. The answer is often just **あそこです** with a point.",
+    "variants": [
+      {
+        "form": "PLACE、どこですか",
+        "from": "PLACE はどこですか",
+        "register": [
+          "polite"
+        ],
+        "note": "は dropped; common in quick questions."
+      },
+      {
+        "form": "PLACE はどちらですか",
+        "from": "PLACE はどこですか",
+        "register": [
+          "polite"
+        ],
+        "note": "Politer. Staff use こちら／そちら／あちら／どちら for places."
+      },
+      {
+        "form": "PLACE ってどこですか",
+        "from": "PLACE はどこですか",
+        "register": [
+          "polite"
+        ],
+        "note": "Conversational; good when you are not sure of the name."
+      },
+      {
+        "form": "PLACE どこ？",
+        "from": "PLACE はどこですか",
+        "register": [
+          "casual"
+        ],
+        "note": "Friends only."
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:question-words",
+      "g:kore-sore-are"
+    ],
+    "registers": [
+      "neutral",
+      "polite"
+    ]
+  },
+  {
+    "id": "g:ni-destination-de-place",
+    "pattern": "PLACE に 行きます／PLACE で V",
+    "title": "に for where you are going, で for where something happens",
+    "explanation": "**に** marks a destination: **駅に行きます** (go to the station), **電車に乗ります** (get on the train). **で** marks the place where an action happens: **コンビニでチャージします** (top up at a konbini). Compare **新宿に行きます** (go to Shinjuku) with **新宿で乗り換えます** (change trains at Shinjuku).",
+    "variants": [
+      {
+        "form": "PLACE 行きます",
+        "from": "PLACE に行きます",
+        "register": [
+          "casual",
+          "polite"
+        ],
+        "note": "に is often dropped with 行く in relaxed speech: コンビニ行ってくる."
+      },
+      {
+        "form": "PLACE で V ます",
+        "register": [
+          "polite"
+        ],
+        "note": "The で place comes before the verb: 改札の前で待ってます."
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:masu-ka"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:he-direction",
+    "pattern": "PLACE へ",
+    "title": "へ: toward a place",
+    "explanation": "**へ** (written へ, said **e**) marks the direction you are heading, much like に: **大阪へ行きます**. In speech に is more common; へ sounds a little more formal, and you see it in set phrases such as **東京へようこそ** and **こちらへどうぞ**. Unlike に, へ can link to a noun with の: **空港への行き方** (how to get to the airport).",
+    "variants": [
+      {
+        "form": "PLACE に",
+        "from": "PLACE へ",
+        "register": [
+          "neutral"
+        ],
+        "note": "Usually interchangeable for going somewhere; に is more common in speech."
+      },
+      {
+        "form": "PLACE への N",
+        "register": [
+          "neutral"
+        ],
+        "note": "へ + の links to a noun: 駅への道 (the way to the station). に cannot do this."
+      },
+      {
+        "form": "PLACE へは",
+        "register": [
+          "neutral"
+        ],
+        "note": "へ + は: \"as for getting to PLACE\": 浅草へは地下鉄が便利です."
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:ni-destination-de-place"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:norimasu-orimasu",
+    "pattern": "N に乗ります／N を降ります／PLACE で降ります",
+    "title": "Getting around: 行きます, 乗ります, 降ります",
+    "explanation": "The ます forms you need on the move: **行きます** (go), **乗ります** (get on, ride), **降ります** (get off). You get on **に** something (**電車に乗ります**), get off **を** a vehicle (**バスを降ります**), and get off **で** at a stop (**次で降ります**). Questions end in ますか: **このバスは駅に行きますか**.",
+    "variants": [
+      {
+        "form": "V ません",
+        "from": "V ます",
+        "register": [
+          "polite"
+        ],
+        "note": "Negative: この駅には止まりません."
+      },
+      {
+        "form": "V ました",
+        "from": "V ます",
+        "register": [
+          "polite"
+        ],
+        "note": "Past: 間違えて降りました."
+      },
+      {
+        "form": "乗る／降りる",
+        "from": "乗ります／降ります",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain form, with friends: 次で降りる？"
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:ni-destination-de-place"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:tai-desu",
+    "pattern": "V(ます stem) たいです",
+    "title": "Want to: 〜たいです",
+    "explanation": "Swap ます for **たいです** to say what you want to do: **行きます → 行きたいです**, **降ります → 降りたいです**. When you are asking a stranger for help, it is usually softened with **んですが** (next point). Asking someone else **〜たいですか** can sound direct; with strangers, people avoid it.",
+    "variants": [
+      {
+        "form": "V たい",
+        "from": "V たいです",
+        "register": [
+          "casual"
+        ],
+        "note": "With friends: 浅草行きたい！"
+      },
+      {
+        "form": "V たいんですが",
+        "from": "V たいです",
+        "register": [
+          "polite"
+        ],
+        "note": "The polite opener for asking for help: see 〜んですが."
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:norimasu-orimasu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:n-desu-ga",
+    "pattern": "〜んですが",
+    "title": "Opening a request: 〜んですが",
+    "explanation": "**〜んですが** explains your situation and leaves the request unsaid, which sounds polite and natural: **新宿に行きたいんですが…** (\"I'd like to get to Shinjuku…\"). The listener fills in the rest. It works after たい, after any plain verb (**切符をなくしたんですが**), and after a noun with な (**初めてなんですが**: \"it's my first time…\").",
+    "variants": [
+      {
+        "form": "〜んですけど",
+        "from": "〜んですが",
+        "register": [
+          "polite"
+        ],
+        "note": "Very common in speech; a little softer and more conversational."
+      },
+      {
+        "form": "〜のですが",
+        "from": "〜んですが",
+        "register": [
+          "polite",
+          "written"
+        ],
+        "note": "Uncontracted; stiffer, more like writing."
+      },
+      {
+        "form": "〜んだけど",
+        "from": "〜んですが",
+        "register": [
+          "casual"
+        ],
+        "note": "With friends."
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:tai-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:te-sequence",
+    "pattern": "Vて、V",
+    "title": "Steps in order: 〜て、〜",
+    "explanation": "Link steps in order with the **て form**: **まっすぐ行って、右に曲がってください** (go straight, then turn right). The forms you need here: 行く → **行って**, 曲がる → **曲がって**, 乗る → **乗って**, 降りる → **降りて**, 歩く → **歩いて**, 出る → **出て**. You will mostly hear this in directions; you can repeat the steps back to check: **まっすぐ行って、右ですね**.",
+    "variants": [
+      {
+        "form": "Vてください",
+        "register": [
+          "polite"
+        ],
+        "note": "The last step as an instruction: 曲がってください."
+      },
+      {
+        "form": "Vて、それから V",
+        "register": [
+          "neutral"
+        ],
+        "note": "それから (\"and then\") makes the order extra clear."
+      },
+      {
+        "form": "Vてから V",
+        "register": [
+          "neutral"
+        ],
+        "note": "\"After V-ing\": 降りてから乗り換えます."
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:norimasu-orimasu"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:duration-kakarimasu",
+    "pattern": "NUMBER 分／時間 かかります",
+    "title": "How long it takes: どのくらいかかりますか",
+    "explanation": "Ask with **どのくらいかかりますか** and answer with a number + **分** (minutes) or **時間** (hours): **電車で30分くらいかかります**. **くらい** after a number means \"about\". The verb is often dropped: **歩いて5分です** (five minutes on foot). Watch the sound changes: 10分 is **じゅっぷん**.",
+    "variants": [
+      {
+        "form": "どれくらいかかりますか",
+        "from": "どのくらいかかりますか",
+        "register": [
+          "polite"
+        ],
+        "note": "Same meaning, equally common."
+      },
+      {
+        "form": "何分くらいですか",
+        "register": [
+          "polite"
+        ],
+        "note": "When you expect minutes rather than hours."
+      },
+      {
+        "form": "NUMBER分くらいです",
+        "from": "NUMBER分くらいかかります",
+        "register": [
+          "polite"
+        ],
+        "note": "The usual short answer."
+      },
+      {
+        "form": "どのくらいかかる？",
+        "from": "どのくらいかかりますか",
+        "register": [
+          "casual"
+        ],
+        "note": "With friends."
+      }
+    ],
+    "milestones": [
+      "m:navigate"
+    ],
+    "prerequisites": [
+      "g:masu-ka"
+    ],
+    "registers": [
+      "polite"
+    ]
   }
 ]

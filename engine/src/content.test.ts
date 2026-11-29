@@ -26,14 +26,14 @@ describe('bundled content', () => {
     expect(errors).toEqual([]);
   });
 
-  it('has no warnings for milestones 1-2 content', () => {
+  it('has no warnings for milestones 1-4 content', () => {
     const warnings = validateContent().filter((i) => i.level === 'warning' && !i.code.startsWith('cando-unmeasured'));
     expect(warnings).toEqual([]);
   });
 
-  it('has all ten milestones in order, with measurable can-dos for 1-2', () => {
+  it('has all ten milestones in order, with measurable can-dos for 1-4', () => {
     expect(content.milestonesInOrder.map((m) => m.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    for (const m of content.milestonesInOrder.slice(0, 2)) {
+    for (const m of content.milestonesInOrder.slice(0, 4)) {
       expect(m.canDos.length).toBeGreaterThanOrEqual(5);
       for (const c of m.canDos) expect(c.evidence.length).toBeGreaterThan(0);
     }
@@ -54,8 +54,9 @@ describe('bundled content', () => {
   });
 
   it('has 80-120 vocabulary items for milestones 1-2, all readings kana', () => {
-    expect(contentBundle.vocabulary.length).toBeGreaterThanOrEqual(80);
-    expect(contentBundle.vocabulary.length).toBeLessThanOrEqual(120);
+    const early = contentBundle.vocabulary.filter((v) => v.milestones.some((m) => m === 'm:introduce-self' || m === 'm:order-food'));
+    expect(early.length).toBeGreaterThanOrEqual(80);
+    expect(early.length).toBeLessThanOrEqual(120);
     for (const v of contentBundle.vocabulary) {
       expect(isKana(v.reading), v.id).toBe(true);
       expect(v.hearWhen ?? v.sayWhen, v.id).toBeTruthy();
@@ -75,7 +76,7 @@ describe('bundled content', () => {
   });
 
   it('gives every active item and grammar point in milestones 1-2 at least two sentences', () => {
-    expect(sentenceCoverageGaps(content, 2, ['m:introduce-self', 'm:order-food'])).toEqual([]);
+    expect(sentenceCoverageGaps(content, 2, ['m:introduce-self', 'm:order-food', 'm:shop', 'm:navigate'])).toEqual([]);
   });
 
   it('includes the required scenarios with several accepted answers per learner turn', () => {

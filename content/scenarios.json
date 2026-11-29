@@ -903,5 +903,1089 @@
         "en": "Certainly. Just a moment, please."
       }
     ]
+  },
+  {
+    "id": "sc:clothes-shop",
+    "title": "Buying clothes",
+    "milestones": [
+      "m:shop"
+    ],
+    "setting": "A clothing shop in a department store. You are browsing, then find a shirt you like. The clerk helps with colour and size, and you try it on.",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "いらっしゃいませ。何かお探しですか。",
+        "en": "Hello. Are you looking for anything?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you are just looking.",
+        "accepted": [
+          {
+            "ja": "見てるだけです。",
+            "note": "The usual answer.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "見ているだけです。",
+            "note": "Full form; a little more careful.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ちょっと見てるだけです。",
+            "note": "ちょっと softens it.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "大丈夫です。見てるだけです。",
+            "note": "Polite \"no thanks\" first, then the reason.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ありがとうございます。見てるだけです。",
+            "note": "Friendly; thanks the clerk for asking.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "かしこまりました。ごゆっくりどうぞ。",
+        "en": "Certainly. Take your time."
+      },
+      {
+        "speaker": "learner",
+        "en": "You find a shirt. Call the clerk and ask how much it is.",
+        "accepted": [
+          {
+            "ja": "すみません、このシャツはいくらですか。",
+            "note": "Complete and clear.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、これ、いくらですか。",
+            "note": "Pointing at it; very natural.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "このシャツ、いくらですか。",
+            "note": "は dropped, as in normal speech.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、これはいくらですか。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "こちら、税込で三千九百八十円でございます。",
+        "en": "This one is 3,980 yen including tax."
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask whether they have it in other colours.",
+        "accepted": [
+          {
+            "ja": "他の色はありますか。",
+            "note": "The standard question.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "他の色もありますか。",
+            "note": "も: \"other colours as well?\"",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ほかの色はありますか。",
+            "note": "Same, written in kana.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "違う色はありますか。",
+            "note": "違う (different) is just as natural.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "他の色ってありますか。",
+            "note": "Softer and conversational.",
+            "registers": [
+              "casual",
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、白と黒もございます。",
+        "en": "Yes, we also have white and black."
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you would like black.",
+        "accepted": [
+          {
+            "ja": "黒がいいです。",
+            "note": "States your preference.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "じゃあ、黒で。",
+            "note": "Short and natural.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "黒でお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "黒いのがいいです。",
+            "note": "の = \"the black one\".",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "黒にします。",
+            "note": "Announces a decision rather than a preference.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "サイズはいかがなさいますか。",
+        "en": "What size would you like?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask for a medium.",
+        "accepted": [
+          {
+            "ja": "Mサイズでお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "Mでお願いします。",
+            "note": "サイズ is often dropped.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "Mサイズがいいです。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "Mで。",
+            "note": "Minimal; fine in a shop.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "Mサイズはありますか。",
+            "note": "If you are not sure they have it.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "こちら、Mサイズでございます。",
+        "en": "Here is the medium."
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask if you can try it on.",
+        "accepted": [
+          {
+            "ja": "試着してもいいですか。",
+            "note": "The standard request.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "試着できますか。",
+            "note": "\"Can I try it on?\"; just as natural.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "これ、試着してもいいですか。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "試着しても大丈夫ですか。",
+            "note": "Very soft.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、どうぞ。試着室はこちらです。",
+        "en": "Of course. The fitting room is this way."
+      },
+      {
+        "speaker": "learner",
+        "en": "After trying it on: say it is a bit big and ask for a smaller one.",
+        "accepted": [
+          {
+            "ja": "ちょっと大きいです。もう少し小さいのはありますか。",
+            "note": "Complete: the problem, then the request.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ちょっと大きいですね。Sサイズはありますか。",
+            "note": "Names the size directly.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "もう少し小さいのはありますか。",
+            "note": "Just the request.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "もうちょっと小さいのってありますか。",
+            "note": "Conversational; still polite.",
+            "registers": [
+              "casual",
+              "polite"
+            ]
+          },
+          {
+            "ja": "ちょっと大きいので、Sサイズありますか。",
+            "note": "ので gives the reason.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "申し訳ございません。黒のSサイズは今、品切れでして…。白でしたらございます。",
+        "en": "I'm very sorry. Black in small is sold out at the moment. We do have it in white."
+      },
+      {
+        "speaker": "learner",
+        "en": "Decline politely and say you will come back.",
+        "accepted": [
+          {
+            "ja": "そうですか。じゃあ、また来ます。",
+            "note": "The most natural way to leave.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "そうですか、また来ます。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "じゃあ、今日は大丈夫です。",
+            "note": "\"I'm OK for today.\"",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "大丈夫です。ありがとうございます。",
+            "note": "A polite no, with thanks.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ちょっと考えます。",
+            "note": "\"I'll think about it\": a soft way to leave.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "かしこまりました。またお越しくださいませ。",
+        "en": "Certainly. Please come again."
+      }
+    ]
+  },
+  {
+    "id": "sc:drugstore-tax-free",
+    "title": "Drugstore checkout, tax-free",
+    "milestones": [
+      "m:shop"
+    ],
+    "setting": "A big drugstore in a tourist area. You bring medicine and some souvenirs to the register and want to buy them tax-free. The clerk runs through the usual questions.",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "いらっしゃいませ。ポイントカードはお持ちですか。",
+        "en": "Hello. Do you have a point card?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you do not have one.",
+        "accepted": [
+          {
+            "ja": "ないです。",
+            "note": "Short and natural.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "持ってないです。",
+            "note": "Spoken contraction of 持っていないです.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "持っていません。",
+            "note": "A little more careful.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "いいえ、ありません。",
+            "note": "Correct, a bit stiffer.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "大丈夫です。",
+            "note": "Also works here as \"no, that's OK\".",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "かしこまりました。お作りしましょうか。",
+        "en": "Certainly. Shall I make one for you?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Decline.",
+        "accepted": [
+          {
+            "ja": "大丈夫です。",
+            "note": "The usual soft no.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "いえ、大丈夫です。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "今日は大丈夫です。",
+            "note": "\"Not today.\"",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "いえ、けっこうです。",
+            "note": "Firmer; still polite.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "けっこうです。",
+            "note": "Firm. Fine here, a little cool in tone.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "袋はご利用ですか。",
+        "en": "Do you need a bag?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say yes, a bag please.",
+        "accepted": [
+          {
+            "ja": "お願いします。",
+            "note": "All you need.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "はい、お願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "袋、お願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "一枚お願いします。",
+            "note": "枚 counts flat things like bags.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "合計で一万二千八百円です。",
+        "en": "That comes to 12,800 yen."
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask if you can buy it tax-free.",
+        "accepted": [
+          {
+            "ja": "免税できますか。",
+            "note": "The standard question.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "免税はできますか。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "これ、免税できますか。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "免税でお願いします。",
+            "note": "A request rather than a question.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "免税って、できますか。",
+            "note": "Conversational.",
+            "registers": [
+              "casual",
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、できます。パスポートをお願いします。",
+        "en": "Yes, you can. Your passport, please."
+      },
+      {
+        "speaker": "learner",
+        "en": "Hand over your passport.",
+        "accepted": [
+          {
+            "ja": "はい、パスポートです。",
+            "note": "Says what you are handing over.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "はい、どうぞ。",
+            "note": "\"Here you go.\"",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "これです。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "はい、お願いします。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "ありがとうございます。お支払いはどうなさいますか。",
+        "en": "Thank you. How would you like to pay?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you will pay by QR code on your phone.",
+        "accepted": [
+          {
+            "ja": "QR決済でお願いします。",
+            "note": "Clear and complete.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "QR決済で。",
+            "note": "Minimal; normal at a register.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "QRコードでお願いします。",
+            "note": "Also understood.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "スマホ決済で。",
+            "note": "\"By phone payment.\"",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "PayPayで。",
+            "note": "Naming the app (this is one example) is how many people actually say it.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "かしこまりました。こちらのQRコードを読み取ってください。…ありがとうございます。こちら、レシートです。",
+        "en": "Certainly. Please scan this QR code. ... Thank you. Here is your receipt."
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask for a formal receipt (for expenses) as well.",
+        "accepted": [
+          {
+            "ja": "領収書もお願いします。",
+            "note": "The standard request.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、領収書ももらえますか。",
+            "note": "もらえますか: \"could I get…?\"",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "領収書もいただけますか。",
+            "note": "More polite.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "領収書、お願いできますか。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "かしこまりました。少々お待ちください。",
+        "en": "Certainly. One moment, please."
+      }
+    ]
+  },
+  {
+    "id": "sc:asking-the-way",
+    "title": "Asking the way to the station",
+    "milestones": [
+      "m:navigate"
+    ],
+    "setting": "A quiet residential street in Tokyo. Your map app has lost signal and you cannot find the station, so you stop someone walking by.",
+    "turns": [
+      {
+        "speaker": "learner",
+        "en": "Get a passer-by's attention and ask where the station is.",
+        "accepted": [
+          {
+            "ja": "すみません、駅はどこですか。",
+            "note": "The standard question: start with すみません, use です.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、この近くに駅はありますか。",
+            "note": "\"Is there a station near here?\": good when you do not know which station is closest.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、駅に行きたいんですが。",
+            "note": "States what you want and leaves the question unsaid; very natural.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、道に迷ってしまって…駅はどこですか。",
+            "note": "Explains you are lost first; sounds apologetic and friendly.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、駅ってどこですか。",
+            "note": "A little more conversational, still polite.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "駅ですか？えっと、この道をまっすぐ行って、二つ目の信号を右に曲がってください。",
+        "en": "The station? Um, go straight down this road and turn right at the second traffic light."
+      },
+      {
+        "speaker": "learner",
+        "en": "Check the directions by repeating them back.",
+        "accepted": [
+          {
+            "ja": "まっすぐ行って、二つ目の信号を右ですね。",
+            "note": "Repeats both steps; ですね asks for confirmation.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "二つ目の信号を右ですね。",
+            "note": "Repeats only the key step.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "まっすぐ行って、右ですね。",
+            "note": "Shorter; leaves out which light.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "二つ目の信号を右に曲がるんですね。",
+            "note": "Full verb with んですね: \"So I turn right at the second light.\"",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、そうです。曲がったら、すぐ左に見えますよ。",
+        "en": "Yes, that's right. Once you turn, you'll see it straight away on your left."
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask how long it takes on foot.",
+        "accepted": [
+          {
+            "ja": "歩いてどのくらいかかりますか。",
+            "note": "The full question.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "どのくらいかかりますか。",
+            "note": "Without 歩いて; context makes it clear.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "歩いて何分くらいですか。",
+            "note": "\"About how many minutes on foot?\": expects a short answer.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "歩いてどれくらいですか。",
+            "note": "どれくらい = どのくらい; verb left out.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "遠いですか。",
+            "note": "Asks whether it is far instead of how long; also fine.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "うーん、5分くらいですね。そんなに遠くないですよ。",
+        "en": "Hmm, about five minutes. It's not that far."
+      },
+      {
+        "speaker": "learner",
+        "en": "Thank them and say it really helped.",
+        "accepted": [
+          {
+            "ja": "ありがとうございました。助かりました。",
+            "note": "Past tense thanks (the help is done) plus \"that really helped\".",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "助かりました。ありがとうございます。",
+            "note": "Same idea in the other order.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "本当に助かりました。",
+            "note": "Stronger: \"You really saved me.\"",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ありがとうございます！",
+            "note": "Plain thanks; perfectly fine.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "いえいえ、気をつけて。",
+        "en": "Not at all. Take care."
+      }
+    ]
+  },
+  {
+    "id": "sc:station-platform",
+    "title": "Which platform for Shinjuku?",
+    "milestones": [
+      "m:navigate"
+    ],
+    "setting": "A JR station. Your IC card is almost empty and you need to get to Shinjuku. You go to the staffed window beside the ticket gates.",
+    "turns": [
+      {
+        "speaker": "learner",
+        "en": "Get the station attendant's attention.",
+        "accepted": [
+          {
+            "ja": "すみません。",
+            "note": "All you need.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、ちょっといいですか。",
+            "note": "\"Do you have a moment?\": a little softer.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、どうされましたか。",
+        "en": "Yes, how can I help?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you want to top up your IC card.",
+        "accepted": [
+          {
+            "ja": "チャージしたいんですが。",
+            "note": "The natural opener: states what you want and lets staff take it from there.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ICカードにチャージしたいんですが。",
+            "note": "Names the card; に marks what you are topping up.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "Suicaにチャージしたいんですけど。",
+            "note": "Uses the brand name, as most people do. けど is softer and more conversational than が.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "チャージはどこでできますか。",
+            "note": "Asks where instead; staff will point you to the machines.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "チャージでしたら、あちらの券売機でできますよ。",
+        "en": "For top-ups, you can use the ticket machines over there."
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you want to go to Shinjuku and ask which platform.",
+        "accepted": [
+          {
+            "ja": "新宿に行きたいんですが、何番線ですか。",
+            "note": "Situation first with んですが, then the question.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "新宿に行きたいんですけど、何番線ですか。",
+            "note": "けど instead of が; softer, very common.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "新宿へ行きたいんですが、何番線ですか。",
+            "note": "へ instead of に; same meaning, slightly more formal.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "新宿は何番線ですか。",
+            "note": "Short and direct; fine at a busy window.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "新宿行きは何番線ですか。",
+            "note": "〜行き: \"trains for Shinjuku\".",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "新宿でしたら、3番線の快速が早いですよ。",
+        "en": "For Shinjuku, the rapid train from platform 3 is quickest."
+      },
+      {
+        "speaker": "learner",
+        "en": "Check that the rapid train stops at Shinjuku.",
+        "accepted": [
+          {
+            "ja": "快速は新宿に止まりますか。",
+            "note": "Names the train type and the station.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "その電車は新宿に止まりますか。",
+            "note": "\"That train\": refers back to what they said.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "新宿に止まりますか。",
+            "note": "Leaves the subject out; context makes it clear.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "快速で大丈夫ですか。",
+            "note": "\"Is the rapid OK?\": checks without naming the station.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、止まります。乗り換えもありません。",
+        "en": "Yes, it stops there. And there is no transfer."
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask how long it takes.",
+        "accepted": [
+          {
+            "ja": "どのくらいかかりますか。",
+            "note": "The standard question.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "新宿までどのくらいかかりますか。",
+            "note": "まで names the end point.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "何分くらいですか。",
+            "note": "\"About how many minutes?\": expects a short answer.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "新宿まで何分くらいかかりますか。",
+            "note": "Full version with まで and 何分.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "20分くらいですね。",
+        "en": "About twenty minutes."
+      },
+      {
+        "speaker": "learner",
+        "en": "Thank them.",
+        "accepted": [
+          {
+            "ja": "わかりました。ありがとうございます。",
+            "note": "Confirms you understood, then thanks.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ありがとうございます、助かりました。",
+            "note": "Adds \"that really helped\".",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ありがとうございました。",
+            "note": "Past tense: the help is finished.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "お気をつけて。",
+        "en": "Have a safe trip."
+      }
+    ]
   }
 ]

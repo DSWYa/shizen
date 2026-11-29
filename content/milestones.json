@@ -467,73 +467,501 @@
     "id": "m:shop",
     "order": 3,
     "title": "Shop and make purchases",
-    "summary": "Ask prices, sizes and colours, ask to try things on, handle the checkout script and decline politely. Content not authored yet.",
+    "summary": "Ask prices, sizes and colours, ask to try things on, handle the checkout script and decline politely.",
     "canDos": [
       {
         "id": "m:shop/cd1",
         "statement": "I can ask the price and understand prices up to ¥99,999 spoken aloud.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:ikura",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "g:numbers-en",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:hyaku",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:sen",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:man",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:zenbu",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:shop/cd2",
         "statement": "I can ask for an item, size or colour.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:wa-arimasu-ka",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:kono-sono-ano",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:adj-no",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:mou-sukoshi-adj",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:hoka",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:iro",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:saizu",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:shop/cd3",
         "statement": "I can ask to try something on or take a look.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:te-mo-ii-desu-ka",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:shichaku",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:miru",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:shop/cd4",
         "statement": "I can handle the checkout script: bag, point card, receipt, tax-free and payment method.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:fukuro-wa-goriyou-desu-ka",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:pointo-kaado-wa-omochi-desu-ka",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:oshiharai-wa-dou-nasaimasu-ka",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:oazukari-shimasu",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:ryoushuusho",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:menzei",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:kyuuaaru-kessai",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:genkin",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:shop/cd5",
         "statement": "I can decline politely.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:nanika-osagashi-desu-ka",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:miteru-dake-desu",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:daijoubu",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:kekkou-desu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:mata-kimasu",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:irimasen",
+            "skill": "recall"
+          }
+        ]
       }
     ],
-    "grammarIds": [],
-    "vocabIds": [],
-    "scenarioIds": []
+    "grammarIds": [
+      "g:numbers-en",
+      "g:kono-sono-ano",
+      "g:i-na-adjectives",
+      "g:adj-no",
+      "g:mou-sukoshi-adj",
+      "g:te-mo-ii-desu-ka",
+      "g:ga-ii-desu"
+    ],
+    "vocabIds": [
+      "v:ikura",
+      "v:kore",
+      "v:sore",
+      "v:are",
+      "v:saizu",
+      "v:fukuro",
+      "v:reshiito",
+      "v:pointo-kaado",
+      "v:genkin",
+      "v:kaado",
+      "v:en",
+      "v:daijoubu",
+      "v:ichi",
+      "v:ni",
+      "v:san-number",
+      "v:yon",
+      "v:go",
+      "v:roku",
+      "v:nana",
+      "v:hachi",
+      "v:kyuu",
+      "v:juu",
+      "v:hyaku",
+      "v:sen",
+      "v:man",
+      "v:kono",
+      "v:sono",
+      "v:ano",
+      "v:iro",
+      "v:aka",
+      "v:ao",
+      "v:shiro",
+      "v:kuro",
+      "v:ookii",
+      "v:chiisai",
+      "v:yasui",
+      "v:takai",
+      "v:kirei",
+      "v:kawaii",
+      "v:ii",
+      "v:mou-sukoshi",
+      "v:hoka",
+      "v:shichaku",
+      "v:shichakushitsu",
+      "v:miru",
+      "v:miteru-dake-desu",
+      "v:kore-ni-shimasu",
+      "v:mata-kimasu",
+      "v:kekkou-desu",
+      "v:irimasen",
+      "v:ryoushuusho",
+      "v:menzei",
+      "v:pasupooto",
+      "v:kyuuaaru-kessai",
+      "v:zeikomi",
+      "v:zenbu",
+      "v:kau",
+      "v:shatsu",
+      "v:kutsu",
+      "v:omiyage",
+      "v:kusuri",
+      "v:iyahon",
+      "v:fukuro-wa-goriyou-desu-ka",
+      "v:pointo-kaado-wa-omochi-desu-ka",
+      "v:de-gozaimasu",
+      "v:oazukari-shimasu",
+      "v:okaeshi-desu",
+      "v:goukei",
+      "v:nanika-osagashi-desu-ka",
+      "v:ikaga-desu-ka",
+      "v:oshiharai-wa-dou-nasaimasu-ka"
+    ],
+    "scenarioIds": [
+      "sc:clothes-shop",
+      "sc:drugstore-tax-free"
+    ]
   },
   {
     "id": "m:navigate",
     "order": 4,
     "title": "Navigate Japan",
-    "summary": "Ask where places are, follow simple directions, buy tickets, find the right train and platform, and pick out key words in announcements. Content not authored yet.",
+    "summary": "Ask where places are, follow simple directions, buy tickets, find the right train and platform, and pick out key words in announcements.",
     "canDos": [
       {
         "id": "m:navigate/cd1",
         "statement": "I can ask where a place is and follow two-step directions.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:koko-soko-asoko-doko",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:eki",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:migi",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:hidari",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:massugu",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:magaru",
+            "skill": "listening"
+          },
+          {
+            "itemId": "g:te-sequence",
+            "skill": "grammar_application"
+          }
+        ]
       },
       {
         "id": "m:navigate/cd2",
         "statement": "I can buy or top up a ticket or IC card and recognise key station signs.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:kippu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:aishii-kaado",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:chaaji",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:norikae",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:deguchi",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:kaisatsu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:yuki",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:kakuekiteisha",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:kaisoku",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:navigate/cd3",
         "statement": "I can ask which train or platform goes where I want.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:ni-destination-de-place",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:norimasu-orimasu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:tai-desu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:n-desu-ga",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:bansen",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:tomaru",
+            "skill": "written_production"
+          }
+        ]
       },
       {
         "id": "m:navigate/cd4",
         "statement": "I can ask how long or how far.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:duration-kakarimasu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:dono-kurai",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:kakaru",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:fun",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:jikan",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:chikai",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:tooi",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:navigate/cd5",
         "statement": "I can pick out the next stop, door side and transfers in announcements.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:tsugi",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:mamonaku",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:mairimasu",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:doa-ga-shimarimasu",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:gochuui-kudasai",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:norikae",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:deguchi",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:shuuten",
+            "skill": "listening"
+          }
+        ]
       }
     ],
-    "grammarIds": [],
-    "vocabIds": [],
-    "scenarioIds": []
+    "grammarIds": [
+      "g:koko-soko-asoko-doko",
+      "g:ni-destination-de-place",
+      "g:he-direction",
+      "g:norimasu-orimasu",
+      "g:tai-desu",
+      "g:n-desu-ga",
+      "g:te-sequence",
+      "g:duration-kakarimasu"
+    ],
+    "vocabIds": [
+      "v:doko",
+      "v:sumimasen",
+      "v:konbini",
+      "v:koko",
+      "v:soko",
+      "v:asoko",
+      "v:eki",
+      "v:densha",
+      "v:chikatetsu",
+      "v:basu",
+      "v:takushii",
+      "v:kippu",
+      "v:aishii-kaado",
+      "v:chaaji",
+      "v:norikae",
+      "v:deguchi",
+      "v:iriguchi",
+      "v:kaisatsu",
+      "v:bansen",
+      "v:hoomu",
+      "v:yuki",
+      "v:kakuekiteisha",
+      "v:kaisoku",
+      "v:kyuukou",
+      "v:shuuten",
+      "v:migi",
+      "v:hidari",
+      "v:massugu",
+      "v:magaru",
+      "v:iku",
+      "v:noru",
+      "v:oriru",
+      "v:tomaru",
+      "v:kakaru",
+      "v:aruku",
+      "v:dono-kurai",
+      "v:fun",
+      "v:jikan",
+      "v:chikai",
+      "v:tooi",
+      "v:chikaku",
+      "v:mae",
+      "v:kado",
+      "v:shingou",
+      "v:noriba",
+      "v:toire",
+      "v:tsugi",
+      "v:wasuremono",
+      "v:tasukarimashita",
+      "v:michi-ni-mayoimashita",
+      "v:mamonaku",
+      "v:mairimasu",
+      "v:doa-ga-shimarimasu",
+      "v:gochuui-kudasai"
+    ],
+    "scenarioIds": [
+      "sc:asking-the-way",
+      "sc:station-platform"
+    ]
   },
   {
     "id": "m:casual-conversation",
