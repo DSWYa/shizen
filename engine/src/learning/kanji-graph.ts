@@ -66,7 +66,7 @@ export function readingCandidates(info: KanjiInfo | undefined): string[] {
  */
 export function alignReading(written: string, reading: string, kanjiByChar: ReadonlyMap<string, KanjiInfo>): ReadingSegment[] | null {
   const chars = [...written];
-  const target = toHiragana(reading, { convertLongVowelMark: false } as never);
+  const target = toHiragana(reading, { convertLongVowelMark: false });
   const memo = new Map<string, ReadingSegment[] | null>();
   const go = (i: number, j: number): ReadingSegment[] | null => {
     if (i === chars.length) return j === target.length ? [] : null;
