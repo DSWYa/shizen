@@ -1,0 +1,3 @@
+-- Intentionally empty. SHIZEN has no shared seed data in Postgres: curriculum
+-- content ships as static JSON with the frontend, and every table holds
+-- user-owned rows only. Tests create their own users and rows.
