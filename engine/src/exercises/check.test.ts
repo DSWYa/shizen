@@ -200,3 +200,15 @@ describe('checkScenarioResponse', () => {
     expect(checkScenarioResponse(hello, 'konnichiwa', { content }).matchedIndex).toBeNull();
   });
 });
+
+describe('alignment artifacts', () => {
+  it('does not call a correctly written word a typo when a neighbour is missing', async () => {
+    const { content } = await import('../content');
+    const { checkScenarioResponse } = await import('./check');
+    const turn = content.scenarios.get('sc:ramen-shop')!.turns[3]!;
+    const r = checkScenarioResponse(turn, 'ラーメンをひとつおねがいします', { content });
+    expect(r.check.correct).toBe(false);
+    expect(r.check.errors.map((e) => e.category)).not.toContain('typo');
+    expect(r.check.errors.some((e) => e.note.includes('大盛り'))).toBe(true);
+  });
+});

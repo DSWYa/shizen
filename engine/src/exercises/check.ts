@@ -305,7 +305,12 @@ function checkJapanese(exercise: Exercise, input: string, opts: CheckOptions): A
   const answerTokens = tokenizeAnswer(best.a, exercise, lexicon, opts.content);
   if (romajiInput) for (const t of answerTokens) t.kana = comparisonKey(phoneticKana([t]));
   const diffs = diffComponents(answerTokens, inputFold);
-  const wrong = diffs.filter((d) => d.edits > 0);
+  // A word of 3+ kana that appears intact in the input was produced; an edit
+  // charged to it is an alignment artifact from a neighbouring error (e.g. the
+  // お of おねがいします pulled toward a missing おおもり), not a typo.
+  const wrong = diffs.filter(
+    (d) => d.edits > 0 && !(!d.extra && !isParticleToken(d.token) && [...d.token.kana].length >= 3 && inputFold.includes(d.token.kana)),
+  );
   if (wrong.length === 0) {
     // Differences only from long-vowel folding etc.
     return result(true, 'good', [], best.a);

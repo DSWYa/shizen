@@ -98,17 +98,30 @@ export function LearnPage() {
         </div>
       </fieldset>
 
-      <ButtonLink
-        to="/learn/kana"
-        variant="secondary"
-        className="mb-6 flex h-auto w-full items-center justify-start gap-4 px-4 py-3 text-left whitespace-normal"
-      >
-        <span lang="ja" aria-hidden="true" className="font-hand text-3xl text-fuji-300">ぬ</span>
-        <span>
-          <span className="block font-medium text-washi-50">Kana handwriting</span>
-          <span className="block text-sm font-normal text-washi-400">Write kana from memory and compare with the model. A few minutes, any time.</span>
-        </span>
-      </ButtonLink>
+      <div className="mb-6 grid gap-2 sm:grid-cols-2">
+        <ButtonLink
+          to="/learn/kana"
+          variant="secondary"
+          className="flex h-auto w-full items-center justify-start gap-4 px-4 py-3 text-left whitespace-normal"
+        >
+          <span lang="ja" aria-hidden="true" className="font-hand text-3xl text-fuji-300">ぬ</span>
+          <span>
+            <span className="block font-medium text-washi-50">Kana handwriting</span>
+            <span className="block text-sm font-normal text-washi-400">Write kana from memory and compare with the model.</span>
+          </span>
+        </ButtonLink>
+        <ButtonLink
+          to="/learn/talk"
+          variant="secondary"
+          className="flex h-auto w-full items-center justify-start gap-4 px-4 py-3 text-left whitespace-normal"
+        >
+          <span lang="ja" aria-hidden="true" className="font-mincho text-3xl text-fuji-300">話</span>
+          <span>
+            <span className="block font-medium text-washi-50">Conversation</span>
+            <span className="block text-sm font-normal text-washi-400">Order ramen, meet someone, pay at the konbini. Type or speak.</span>
+          </span>
+        </ButtonLink>
+      </div>
 
       {!plan ? (
         <p className="py-12 text-center text-washi-400">Planning your lesson…</p>
