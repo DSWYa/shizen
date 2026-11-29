@@ -23,6 +23,50 @@ Facts marked **verified** were checked against the official source on the resear
 
 Then add **Yotsuba&!** volume 1 in Japanese as your first manga purchase (item 17 below).
 
+## Your picks (added 2026-11-29)
+
+You asked for these by name. They're listed in the order to start them, easiest first.
+
+**About Japanese subtitles for anime (US):**
+- **Crunchyroll** has Japanese subtitles on only a few titles. Assume these three don't have them unless you can see the track.
+- **Ripping or downloading subtitle files isn't an option.** Pulling them from a streamer breaks its terms. Fan subtitle sites aren't official sources. Ripping Blu-rays means getting around their copy protection.
+- **The legal way to get lines into SHIZEN:** while you watch, pause and type the lines you want to study into a `.txt` file, one line per row, then import it in **Media → Add**. SHIZEN links each word to your vocabulary and estimates how much of it you know. A short quote you write down for your own study is fine.
+- **The official manga** of all three gives you clean Japanese text to read and copy lines from.
+
+### Polar Bear Café (しろくまカフェ), the best one to start with
+- **Why:** slow, everyday conversation in a café: ordering, chatting with regulars, part-time jobs and friends. It's the closest anime to SHIZEN's milestones 2 and 5.
+- **Register:**
+  - Mostly normal casual and polite speech, which makes it a good model.
+  - Panda is lazy and blunt, so don't copy his tone with strangers.
+  - Shirokuma (Polar Bear) makes constant puns (ダジャレ). They're funny once you get them, but they aren't vocabulary to learn.
+- **Start at:** Episode 1. Each episode has short scenes, which suits 3–10 second clips.
+- **Where:** listed on Crunchyroll, including the Crunchyroll channel on Prime Video. It isn't confirmed for the US right now, so [check JustWatch US](https://www.justwatch.com/us/tv-show/polar-bear-cafe) before paying.
+- **Text:** the original manga is ヒガアロハ『しろくまカフェ』 (Shogakukan). It's short, gentle and full of conversation, which makes it great reading practice. Buy it from BookWalker, Amazon.co.jp or Kinokuniya.
+- **Priority:** **P1.**
+
+### Soul Eater (ソウルイーター)
+- **Why:** you like it, and the first three episodes each introduce a different pair of characters. That makes them self-contained, rewatchable chunks.
+- **Register (important):** this is shōnen speech, so treat it as listening practice, not a speech model.
+  - Black☆Star brags in exaggerated rough speech (俺様, 〜ぜ). Never use it.
+  - Death the Kid is stiff and formal.
+  - Maka's casual speech is the most normal.
+  - Lots of invented terms (職人, 鬼神, 魂の波長) that aren't useful outside the show.
+- **Start at:** episodes 1–3, the three introductions.
+- **Where:** Crunchyroll (51 episodes). Netflix carries it in some regions, so [check JustWatch US](https://www.justwatch.com/us/tv-show/soul-eater).
+- **Text:** 大久保篤『ソウルイーター』 (Square Enix, Gangan Comics), sold on Japanese e-book stores.
+- **Priority:** **P2.** Save it for comprehension practice once milestone 2 is solid.
+
+### Fire Force (炎炎ノ消防隊)
+- **Why:** you like it. It's by the same author as Soul Eater (大久保篤), so you'll hear similar styles of speech. It has some genuinely useful words: 消防 (fire fighting), 隊 (squad), 火事 (fire), 助ける (to help/rescue).
+- **Register:** fast and loud.
+  - Shinra uses rough boy speech (俺, 〜だろ).
+  - Benimaru speaks in a gruff old-Tokyo (Edo) style.
+  - Battle shouting is a lot of the audio, so it's the hardest of your picks to follow.
+- **Start at:** Season 1, Episode 1. Expect to understand little at first. Use it with Listening mode, re-watching scenes you already know.
+- **Where:** Crunchyroll has all three seasons; the third finished in April 2026. Hulu also carried Season 3 in the US, so [check JustWatch US](https://www.justwatch.com/us/search?q=fire%20force).
+- **Text:** 大久保篤『炎炎ノ消防隊』 (Kodansha).
+- **Priority:** **P3** for now. It becomes P2 around milestone 5.
+
 ## Which items give SHIZEN a legally importable transcript
 
 | Item | What you can import | Notes |
@@ -154,6 +198,7 @@ YouTube captions are not importable unless the creator gives them to you. See th
 Streaming catalogs and Japanese subtitle tracks vary by region. Netflix often carries Japanese subtitles (sometimes labelled "Japanese [CC]") on Japanese originals, but learners in some regions report them missing. Crunchyroll usually offers subtitles only in the viewer's language; Japanese subtitle tracks are rare there. **Verify in your region** before subscribing.
 
 #### 12. Shirokuma Cafe (しろくまカフェ / Polar Bear Café)
+- **Update 2026-11-29:** moved up to P1. See "Your picks" above.
 - **Type:** Anime.
 - **Level:** B → UB.
 - **Why it's useful:** Slow, gentle, everyday conversation set in a café, and almost a natural milestone 2 and 5 drama. The register is mostly ordinary casual and polite speech, though it has many puns.
