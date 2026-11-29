@@ -45,6 +45,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
+    // Tests are hermetic: never pick up a developer's frontend/.env.local Supabase project.
+    env: { VITE_SUPABASE_URL: '', VITE_SUPABASE_PUBLISHABLE_KEY: '' },
     exclude: ['e2e/**', 'node_modules/**'],
   },
 });

@@ -1,0 +1,8300 @@
+[
+  {
+    "id": "s:greet-001",
+    "ja": "おはようございます。",
+    "en": "Good morning.",
+    "tokens": [
+      {
+        "surface": "おはようございます",
+        "vocabId": "v:ohayou-gozaimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ohayou-gozaimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:greet-002",
+    "ja": "田中さん、おはようございます。",
+    "en": "Good morning, Tanaka-san.",
+    "tokens": [
+      {
+        "surface": "田中",
+        "reading": "たなか"
+      },
+      {
+        "surface": "さん",
+        "vocabId": "v:san"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "おはようございます",
+        "vocabId": "v:ohayou-gozaimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:san",
+      "v:ohayou-gozaimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:greet-003",
+    "ja": "こんにちは。はじめまして。",
+    "en": "Hello. Nice to meet you.",
+    "tokens": [
+      {
+        "surface": "こんにちは",
+        "vocabId": "v:konnichiwa"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "はじめまして",
+        "vocabId": "v:hajimemashite"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:konnichiwa",
+      "v:hajimemashite"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:greet-004",
+    "ja": "あ、こんにちは。今日は暑いですね。",
+    "en": "Oh, hello. Hot today, isn't it?",
+    "tokens": [
+      {
+        "surface": "あ"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "こんにちは",
+        "vocabId": "v:konnichiwa"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "今日",
+        "reading": "きょう"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "暑い",
+        "reading": "あつい"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:konnichiwa"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:greet-005",
+    "ja": "こんばんは。遅くにすみません。",
+    "en": "Good evening. Sorry to bother you so late.",
+    "tokens": [
+      {
+        "surface": "こんばんは",
+        "vocabId": "v:konbanwa"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "遅く",
+        "reading": "おそく"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:konbanwa",
+      "v:sumimasen"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:greet-006",
+    "ja": "こんばんは、スミスです。",
+    "en": "Good evening, I'm Smith.",
+    "tokens": [
+      {
+        "surface": "こんばんは",
+        "vocabId": "v:konbanwa"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "スミス"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:konbanwa"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:greet-007",
+    "ja": "ありがとうございます。",
+    "en": "Thank you.",
+    "tokens": [
+      {
+        "surface": "ありがとうございます",
+        "vocabId": "v:arigatou-gozaimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:arigatou-gozaimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:greet-008",
+    "ja": "教えてくれて、ありがとうございます。",
+    "en": "Thanks for letting me know.",
+    "tokens": [
+      {
+        "surface": "教えて",
+        "reading": "おしえて"
+      },
+      {
+        "surface": "くれて"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "ありがとうございます",
+        "vocabId": "v:arigatou-gozaimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:arigatou-gozaimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-001",
+    "ja": "はじめまして。スミスです。",
+    "en": "Nice to meet you. I'm Smith.",
+    "tokens": [
+      {
+        "surface": "はじめまして",
+        "vocabId": "v:hajimemashite"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "スミス"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hajimemashite"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-002",
+    "ja": "はじめまして。アメリカから来ました。",
+    "en": "Nice to meet you. I'm from the US.",
+    "tokens": [
+      {
+        "surface": "はじめまして",
+        "vocabId": "v:hajimemashite"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "アメリカ",
+        "vocabId": "v:amerika"
+      },
+      {
+        "surface": "から",
+        "grammarIds": [
+          "g:kara-kimashita"
+        ]
+      },
+      {
+        "surface": "来ました",
+        "reading": "きました",
+        "grammarIds": [
+          "g:kara-kimashita"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hajimemashite",
+      "v:amerika"
+    ],
+    "grammarIds": [
+      "g:kara-kimashita"
+    ]
+  },
+  {
+    "id": "s:intro-003",
+    "ja": "スミスです。よろしくお願いします。",
+    "en": "I'm Smith. Nice to meet you.",
+    "tokens": [
+      {
+        "surface": "スミス"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "よろしくお願いします",
+        "reading": "よろしくおねがいします",
+        "vocabId": "v:yoroshiku-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:yoroshiku-onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-004",
+    "ja": "どうぞよろしくお願いします。",
+    "en": "It's a pleasure to meet you.",
+    "tokens": [
+      {
+        "surface": "どうぞ",
+        "vocabId": "v:douzo"
+      },
+      {
+        "surface": "よろしくお願いします",
+        "reading": "よろしくおねがいします",
+        "vocabId": "v:yoroshiku-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:douzo",
+      "v:yoroshiku-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-005",
+    "ja": "今日から一緒に働きます。よろしくお願いします。",
+    "en": "We'll be working together from today. I look forward to it.",
+    "tokens": [
+      {
+        "surface": "今日",
+        "reading": "きょう"
+      },
+      {
+        "surface": "から"
+      },
+      {
+        "surface": "一緒",
+        "reading": "いっしょ",
+        "vocabId": "v:issho"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "働きます",
+        "reading": "はたらきます"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "よろしくお願いします",
+        "reading": "よろしくおねがいします",
+        "vocabId": "v:yoroshiku-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:issho",
+      "v:yoroshiku-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-006",
+    "ja": "私はスミスです。",
+    "en": "I'm Smith.",
+    "tokens": [
+      {
+        "surface": "私",
+        "reading": "わたし",
+        "vocabId": "v:watashi"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "スミス"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:watashi"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-007",
+    "ja": "私も学生です。",
+    "en": "I'm a student too.",
+    "tokens": [
+      {
+        "surface": "私",
+        "reading": "わたし",
+        "vocabId": "v:watashi"
+      },
+      {
+        "surface": "も",
+        "grammarIds": [
+          "g:mo-also"
+        ]
+      },
+      {
+        "surface": "学生",
+        "reading": "がくせい",
+        "vocabId": "v:gakusei"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:watashi",
+      "v:gakusei"
+    ],
+    "grammarIds": [
+      "g:mo-also",
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-008",
+    "ja": "私もです。",
+    "en": "Me too.",
+    "tokens": [
+      {
+        "surface": "私",
+        "reading": "わたし",
+        "vocabId": "v:watashi"
+      },
+      {
+        "surface": "も",
+        "grammarIds": [
+          "g:mo-also"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:watashi"
+    ],
+    "grammarIds": [
+      "g:mo-also"
+    ]
+  },
+  {
+    "id": "s:intro-009",
+    "ja": "お名前は？",
+    "en": "Your name?",
+    "tokens": [
+      {
+        "surface": "お名前",
+        "reading": "おなまえ",
+        "vocabId": "v:namae"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-question-back"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:namae"
+    ],
+    "grammarIds": [
+      "g:wa-question-back"
+    ]
+  },
+  {
+    "id": "s:intro-010",
+    "ja": "すみません、お名前をもう一度お願いします。",
+    "en": "Sorry, could you tell me your name once more?",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "お名前",
+        "reading": "おなまえ",
+        "vocabId": "v:namae"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "もう一度お願いします",
+        "reading": "もういちどおねがいします",
+        "vocabId": "v:mou-ichido-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:namae",
+      "v:mou-ichido-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-011",
+    "ja": "ここに名前を書いてください。",
+    "en": "Please write your name here.",
+    "tokens": [
+      {
+        "surface": "ここ"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "名前",
+        "reading": "なまえ",
+        "vocabId": "v:namae"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "書いて",
+        "reading": "かいて"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:namae",
+      "v:kudasai"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-012",
+    "ja": "田中さんは？",
+    "en": "And you, Tanaka-san?",
+    "tokens": [
+      {
+        "surface": "田中",
+        "reading": "たなか"
+      },
+      {
+        "surface": "さん",
+        "vocabId": "v:san"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-question-back"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:san"
+    ],
+    "grammarIds": [
+      "g:wa-question-back"
+    ]
+  },
+  {
+    "id": "s:intro-013",
+    "ja": "佐藤さん、こちらはスミスさんです。",
+    "en": "Sato-san, this is Smith-san.",
+    "tokens": [
+      {
+        "surface": "佐藤",
+        "reading": "さとう"
+      },
+      {
+        "surface": "さん",
+        "vocabId": "v:san"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "こちら"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "スミス"
+      },
+      {
+        "surface": "さん",
+        "vocabId": "v:san"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:san"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-014",
+    "ja": "スミスと申します。よろしくお願いします。",
+    "en": "My name is Smith. Pleased to meet you.",
+    "tokens": [
+      {
+        "surface": "スミス"
+      },
+      {
+        "surface": "と申します",
+        "reading": "ともうします",
+        "vocabId": "v:to-moushimasu"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "よろしくお願いします",
+        "reading": "よろしくおねがいします",
+        "vocabId": "v:yoroshiku-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "humble",
+      "polite"
+    ],
+    "vocabIds": [
+      "v:to-moushimasu",
+      "v:yoroshiku-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-015",
+    "ja": "営業部の佐藤と申します。",
+    "en": "I'm Sato from the sales department.",
+    "tokens": [
+      {
+        "surface": "営業部",
+        "reading": "えいぎょうぶ"
+      },
+      {
+        "surface": "の"
+      },
+      {
+        "surface": "佐藤",
+        "reading": "さとう"
+      },
+      {
+        "surface": "と申します",
+        "reading": "ともうします",
+        "vocabId": "v:to-moushimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "humble",
+      "polite"
+    ],
+    "vocabIds": [
+      "v:to-moushimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-016",
+    "ja": "どちらからですか？",
+    "en": "Where are you from?",
+    "tokens": [
+      {
+        "surface": "どちら",
+        "vocabId": "v:dochira",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "から",
+        "grammarIds": [
+          "g:kara-kimashita"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:dochira"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:kara-kimashita",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-017",
+    "ja": "ご出身はどちらですか？",
+    "en": "Where are you from originally?",
+    "tokens": [
+      {
+        "surface": "ご出身",
+        "reading": "ごしゅっしん",
+        "vocabId": "v:shusshin"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-question-back"
+        ]
+      },
+      {
+        "surface": "どちら",
+        "vocabId": "v:dochira",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shusshin",
+      "v:dochira"
+    ],
+    "grammarIds": [
+      "g:wa-question-back",
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-018",
+    "ja": "アメリカのシカゴ出身です。",
+    "en": "I'm from Chicago, in the US.",
+    "tokens": [
+      {
+        "surface": "アメリカ",
+        "vocabId": "v:amerika"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "シカゴ"
+      },
+      {
+        "surface": "出身",
+        "reading": "しゅっしん",
+        "vocabId": "v:shusshin"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:amerika",
+      "v:shusshin"
+    ],
+    "grammarIds": [
+      "g:no-possession"
+    ]
+  },
+  {
+    "id": "s:intro-019",
+    "ja": "東京出身ですか？",
+    "en": "Are you from Tokyo?",
+    "tokens": [
+      {
+        "surface": "東京",
+        "reading": "とうきょう"
+      },
+      {
+        "surface": "出身",
+        "reading": "しゅっしん",
+        "vocabId": "v:shusshin"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shusshin"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-020",
+    "ja": "カナダから来ました。",
+    "en": "I'm from Canada.",
+    "tokens": [
+      {
+        "surface": "カナダ"
+      },
+      {
+        "surface": "から",
+        "grammarIds": [
+          "g:kara-kimashita"
+        ]
+      },
+      {
+        "surface": "来ました",
+        "reading": "きました",
+        "grammarIds": [
+          "g:kara-kimashita"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [],
+    "grammarIds": [
+      "g:kara-kimashita"
+    ]
+  },
+  {
+    "id": "s:intro-021",
+    "ja": "日本に来て、まだ一週間です。",
+    "en": "It's only been a week since I came to Japan.",
+    "tokens": [
+      {
+        "surface": "日本",
+        "reading": "にほん",
+        "vocabId": "v:nihon"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "来て",
+        "reading": "きて"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "まだ"
+      },
+      {
+        "surface": "一週間",
+        "reading": "いっしゅうかん"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nihon"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-022",
+    "ja": "日本のアニメが好きです。",
+    "en": "I like Japanese anime.",
+    "tokens": [
+      {
+        "surface": "日本",
+        "reading": "にほん",
+        "vocabId": "v:nihon"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "アニメ",
+        "vocabId": "v:anime"
+      },
+      {
+        "surface": "が",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nihon",
+      "v:anime",
+      "v:suki"
+    ],
+    "grammarIds": [
+      "g:no-possession",
+      "g:ga-suki-desu"
+    ]
+  },
+  {
+    "id": "s:intro-023",
+    "ja": "お国はどちらですか？",
+    "en": "Which country are you from?",
+    "tokens": [
+      {
+        "surface": "お国",
+        "reading": "おくに",
+        "vocabId": "v:kuni"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "どちら",
+        "vocabId": "v:dochira",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kuni",
+      "v:dochira"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-024",
+    "ja": "いろいろな国の人がいますね。",
+    "en": "There are people from all sorts of countries, aren't there?",
+    "tokens": [
+      {
+        "surface": "いろいろ"
+      },
+      {
+        "surface": "な"
+      },
+      {
+        "surface": "国",
+        "reading": "くに",
+        "vocabId": "v:kuni"
+      },
+      {
+        "surface": "の"
+      },
+      {
+        "surface": "人",
+        "reading": "ひと"
+      },
+      {
+        "surface": "が"
+      },
+      {
+        "surface": "います"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kuni"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-025",
+    "ja": "お仕事は？",
+    "en": "And what do you do (for work)?",
+    "tokens": [
+      {
+        "surface": "お仕事",
+        "reading": "おしごと",
+        "vocabId": "v:shigoto"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-question-back"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shigoto"
+    ],
+    "grammarIds": [
+      "g:wa-question-back"
+    ]
+  },
+  {
+    "id": "s:intro-026",
+    "ja": "今日は仕事ですか？",
+    "en": "Are you working today?",
+    "tokens": [
+      {
+        "surface": "今日",
+        "reading": "きょう"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "仕事",
+        "reading": "しごと",
+        "vocabId": "v:shigoto"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shigoto"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-027",
+    "ja": "仕事で日本語を使います。",
+    "en": "I use Japanese at work.",
+    "tokens": [
+      {
+        "surface": "仕事",
+        "reading": "しごと",
+        "vocabId": "v:shigoto"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "日本語",
+        "reading": "にほんご",
+        "vocabId": "v:nihongo"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "使います",
+        "reading": "つかいます"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shigoto",
+      "v:nihongo"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-028",
+    "ja": "エンジニアをしています。",
+    "en": "I work as an engineer.",
+    "tokens": [
+      {
+        "surface": "エンジニア",
+        "vocabId": "v:enjinia"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-shite-imasu"
+        ]
+      },
+      {
+        "surface": "して",
+        "grammarIds": [
+          "g:wo-shite-imasu"
+        ]
+      },
+      {
+        "surface": "います",
+        "grammarIds": [
+          "g:wo-shite-imasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:enjinia"
+    ],
+    "grammarIds": [
+      "g:wo-shite-imasu"
+    ]
+  },
+  {
+    "id": "s:intro-029",
+    "ja": "ITの会社でエンジニアをしています。",
+    "en": "I'm an engineer at an IT company.",
+    "tokens": [
+      {
+        "surface": "IT"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "会社",
+        "reading": "かいしゃ"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "エンジニア",
+        "vocabId": "v:enjinia"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-shite-imasu"
+        ]
+      },
+      {
+        "surface": "して",
+        "grammarIds": [
+          "g:wo-shite-imasu"
+        ]
+      },
+      {
+        "surface": "います",
+        "grammarIds": [
+          "g:wo-shite-imasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:enjinia"
+    ],
+    "grammarIds": [
+      "g:no-possession",
+      "g:wo-shite-imasu"
+    ]
+  },
+  {
+    "id": "s:intro-030",
+    "ja": "会社員です。",
+    "en": "I'm an office worker.",
+    "tokens": [
+      {
+        "surface": "会社員",
+        "reading": "かいしゃいん",
+        "vocabId": "v:kaishain"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kaishain"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-031",
+    "ja": "父は会社員です。",
+    "en": "My father works for a company.",
+    "tokens": [
+      {
+        "surface": "父",
+        "reading": "ちち"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "会社員",
+        "reading": "かいしゃいん",
+        "vocabId": "v:kaishain"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kaishain"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-032",
+    "ja": "学生ですか？",
+    "en": "Are you a student?",
+    "tokens": [
+      {
+        "surface": "学生",
+        "reading": "がくせい",
+        "vocabId": "v:gakusei"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gakusei"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-033",
+    "ja": "今は学生です。",
+    "en": "I'm a student at the moment.",
+    "tokens": [
+      {
+        "surface": "今",
+        "reading": "いま"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "学生",
+        "reading": "がくせい",
+        "vocabId": "v:gakusei"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gakusei"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-034",
+    "ja": "趣味は何ですか？",
+    "en": "What are your hobbies?",
+    "tokens": [
+      {
+        "surface": "趣味",
+        "reading": "しゅみ",
+        "vocabId": "v:shumi"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-question-back"
+        ]
+      },
+      {
+        "surface": "何",
+        "reading": "なん",
+        "vocabId": "v:nani",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shumi",
+      "v:nani"
+    ],
+    "grammarIds": [
+      "g:wa-question-back",
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-035",
+    "ja": "趣味はゲームです。",
+    "en": "My hobby is gaming.",
+    "tokens": [
+      {
+        "surface": "趣味",
+        "reading": "しゅみ",
+        "vocabId": "v:shumi"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "ゲーム",
+        "vocabId": "v:geemu"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shumi",
+      "v:geemu"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-036",
+    "ja": "趣味は音楽です。ギターを弾きます。",
+    "en": "My hobby is music. I play the guitar.",
+    "tokens": [
+      {
+        "surface": "趣味",
+        "reading": "しゅみ",
+        "vocabId": "v:shumi"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "音楽",
+        "reading": "おんがく",
+        "vocabId": "v:ongaku"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "ギター"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "弾きます",
+        "reading": "ひきます"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:shumi",
+      "v:ongaku"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-037",
+    "ja": "アニメが好きです。",
+    "en": "I like anime.",
+    "tokens": [
+      {
+        "surface": "アニメ",
+        "vocabId": "v:anime"
+      },
+      {
+        "surface": "が",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:anime",
+      "v:suki"
+    ],
+    "grammarIds": [
+      "g:ga-suki-desu"
+    ]
+  },
+  {
+    "id": "s:intro-038",
+    "ja": "どんなアニメが好きですか？",
+    "en": "What kind of anime do you like?",
+    "tokens": [
+      {
+        "surface": "どんな"
+      },
+      {
+        "surface": "アニメ",
+        "vocabId": "v:anime"
+      },
+      {
+        "surface": "が",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:anime",
+      "v:suki"
+    ],
+    "grammarIds": [
+      "g:ga-suki-desu",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-039",
+    "ja": "アニメ、好き？",
+    "en": "Do you like anime?",
+    "tokens": [
+      {
+        "surface": "アニメ",
+        "vocabId": "v:anime"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki"
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "casual"
+    ],
+    "vocabIds": [
+      "v:anime",
+      "v:suki"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-040",
+    "ja": "漫画もよく読みます。",
+    "en": "I read a lot of manga too.",
+    "tokens": [
+      {
+        "surface": "漫画",
+        "reading": "まんが",
+        "vocabId": "v:manga"
+      },
+      {
+        "surface": "も",
+        "grammarIds": [
+          "g:mo-also"
+        ]
+      },
+      {
+        "surface": "よく"
+      },
+      {
+        "surface": "読みます",
+        "reading": "よみます"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:manga"
+    ],
+    "grammarIds": [
+      "g:mo-also"
+    ]
+  },
+  {
+    "id": "s:intro-041",
+    "ja": "この漫画、面白いですよ。",
+    "en": "This manga is really good.",
+    "tokens": [
+      {
+        "surface": "この"
+      },
+      {
+        "surface": "漫画",
+        "reading": "まんが",
+        "vocabId": "v:manga"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "面白い",
+        "reading": "おもしろい"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:manga"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-042",
+    "ja": "週末はよくゲームをします。",
+    "en": "I play a lot of games on weekends.",
+    "tokens": [
+      {
+        "surface": "週末",
+        "reading": "しゅうまつ"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "よく"
+      },
+      {
+        "surface": "ゲーム",
+        "vocabId": "v:geemu"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "します"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:geemu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-043",
+    "ja": "どんなゲームをしますか？",
+    "en": "What kind of games do you play?",
+    "tokens": [
+      {
+        "surface": "どんな"
+      },
+      {
+        "surface": "ゲーム",
+        "vocabId": "v:geemu"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "します"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:geemu"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:intro-044",
+    "ja": "音楽が好きです。特にJ-POPが好きです。",
+    "en": "I like music. Especially J-pop.",
+    "tokens": [
+      {
+        "surface": "音楽",
+        "reading": "おんがく",
+        "vocabId": "v:ongaku"
+      },
+      {
+        "surface": "が",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "特に",
+        "reading": "とくに"
+      },
+      {
+        "surface": "J-POP"
+      },
+      {
+        "surface": "が"
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ongaku",
+      "v:suki"
+    ],
+    "grammarIds": [
+      "g:ga-suki-desu"
+    ]
+  },
+  {
+    "id": "s:intro-045",
+    "ja": "どんな音楽を聞きますか？",
+    "en": "What kind of music do you listen to?",
+    "tokens": [
+      {
+        "surface": "どんな"
+      },
+      {
+        "surface": "音楽",
+        "reading": "おんがく",
+        "vocabId": "v:ongaku"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "聞きます",
+        "reading": "ききます"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ongaku"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:intro-046",
+    "ja": "パソコンで仕事をします。",
+    "en": "I work on a computer.",
+    "tokens": [
+      {
+        "surface": "パソコン",
+        "vocabId": "v:pasokon"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "仕事",
+        "reading": "しごと",
+        "vocabId": "v:shigoto"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "します"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:pasokon",
+      "v:shigoto"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-047",
+    "ja": "新しいパソコンがほしいです。",
+    "en": "I want a new computer.",
+    "tokens": [
+      {
+        "surface": "新しい",
+        "reading": "あたらしい"
+      },
+      {
+        "surface": "パソコン",
+        "vocabId": "v:pasokon"
+      },
+      {
+        "surface": "が"
+      },
+      {
+        "surface": "ほしい"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:pasokon"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-048",
+    "ja": "日本語を勉強しています。",
+    "en": "I'm studying Japanese.",
+    "tokens": [
+      {
+        "surface": "日本語",
+        "reading": "にほんご",
+        "vocabId": "v:nihongo"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "勉強",
+        "reading": "べんきょう",
+        "vocabId": "v:benkyou"
+      },
+      {
+        "surface": "して"
+      },
+      {
+        "surface": "います"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nihongo",
+      "v:benkyou"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-049",
+    "ja": "毎日少しずつ勉強しています。",
+    "en": "I study a little every day.",
+    "tokens": [
+      {
+        "surface": "毎日",
+        "reading": "まいにち"
+      },
+      {
+        "surface": "少し",
+        "reading": "すこし",
+        "vocabId": "v:sukoshi"
+      },
+      {
+        "surface": "ずつ"
+      },
+      {
+        "surface": "勉強",
+        "reading": "べんきょう",
+        "vocabId": "v:benkyou"
+      },
+      {
+        "surface": "して"
+      },
+      {
+        "surface": "います"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sukoshi",
+      "v:benkyou"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-050",
+    "ja": "日本語、上手ですね。",
+    "en": "Your Japanese is good!",
+    "tokens": [
+      {
+        "surface": "日本語",
+        "reading": "にほんご",
+        "vocabId": "v:nihongo"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "上手",
+        "reading": "じょうず",
+        "vocabId": "v:jouzu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nihongo",
+      "v:jouzu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-051",
+    "ja": "いえいえ、まだ少しだけです。",
+    "en": "Oh no, only a little so far.",
+    "tokens": [
+      {
+        "surface": "いえいえ"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "まだ"
+      },
+      {
+        "surface": "少し",
+        "reading": "すこし",
+        "vocabId": "v:sukoshi"
+      },
+      {
+        "surface": "だけ"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sukoshi"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-052",
+    "ja": "歌が上手ですね。",
+    "en": "You're a great singer!",
+    "tokens": [
+      {
+        "surface": "歌",
+        "reading": "うた"
+      },
+      {
+        "surface": "が"
+      },
+      {
+        "surface": "上手",
+        "reading": "じょうず",
+        "vocabId": "v:jouzu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:jouzu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-053",
+    "ja": "日本語は少しだけわかります。",
+    "en": "I understand just a little Japanese.",
+    "tokens": [
+      {
+        "surface": "日本語",
+        "reading": "にほんご",
+        "vocabId": "v:nihongo"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "少し",
+        "reading": "すこし",
+        "vocabId": "v:sukoshi"
+      },
+      {
+        "surface": "だけ"
+      },
+      {
+        "surface": "わかります"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nihongo",
+      "v:sukoshi"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-054",
+    "ja": "英語は大丈夫ですか？",
+    "en": "Is English OK? (Do you speak English?)",
+    "tokens": [
+      {
+        "surface": "英語",
+        "reading": "えいご",
+        "vocabId": "v:eigo"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "大丈夫",
+        "reading": "だいじょうぶ",
+        "vocabId": "v:daijoubu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:eigo",
+      "v:daijoubu"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:intro-055",
+    "ja": "英語、話せますか？",
+    "en": "Can you speak English?",
+    "tokens": [
+      {
+        "surface": "英語",
+        "reading": "えいご",
+        "vocabId": "v:eigo"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "話せます",
+        "reading": "はなせます"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:eigo"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:intro-056",
+    "ja": "東京に住んでいます。",
+    "en": "I live in Tokyo.",
+    "tokens": [
+      {
+        "surface": "東京",
+        "reading": "とうきょう"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "住んでいます",
+        "reading": "すんでいます",
+        "vocabId": "v:sunde-imasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sunde-imasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-057",
+    "ja": "どこに住んでいますか？",
+    "en": "Where do you live?",
+    "tokens": [
+      {
+        "surface": "どこ",
+        "vocabId": "v:doko",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "住んでいます",
+        "reading": "すんでいます",
+        "vocabId": "v:sunde-imasu"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:doko",
+      "v:sunde-imasu"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:intro-058",
+    "ja": "今は大阪に住んでいます。",
+    "en": "I'm living in Osaka now.",
+    "tokens": [
+      {
+        "surface": "今",
+        "reading": "いま"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "大阪",
+        "reading": "おおさか"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "住んでいます",
+        "reading": "すんでいます",
+        "vocabId": "v:sunde-imasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sunde-imasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-059",
+    "ja": "僕は学生です。",
+    "en": "I'm a student.",
+    "tokens": [
+      {
+        "surface": "僕",
+        "reading": "ぼく",
+        "vocabId": "v:boku"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "学生",
+        "reading": "がくせい",
+        "vocabId": "v:gakusei"
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:boku",
+      "v:gakusei"
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu"
+    ]
+  },
+  {
+    "id": "s:intro-060",
+    "ja": "僕もゲーム好きだよ。",
+    "en": "I like games too.",
+    "tokens": [
+      {
+        "surface": "僕",
+        "reading": "ぼく",
+        "vocabId": "v:boku"
+      },
+      {
+        "surface": "も",
+        "grammarIds": [
+          "g:mo-also"
+        ]
+      },
+      {
+        "surface": "ゲーム",
+        "vocabId": "v:geemu"
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki"
+      },
+      {
+        "surface": "だ"
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "casual"
+    ],
+    "vocabIds": [
+      "v:boku",
+      "v:geemu",
+      "v:suki"
+    ],
+    "grammarIds": [
+      "g:mo-also"
+    ]
+  },
+  {
+    "id": "s:intro-061",
+    "ja": "俺、腹減った。",
+    "en": "Man, I'm starving.",
+    "tokens": [
+      {
+        "surface": "俺",
+        "reading": "おれ",
+        "vocabId": "v:ore"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "腹",
+        "reading": "はら"
+      },
+      {
+        "surface": "減った",
+        "reading": "へった"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "rough",
+      "casual"
+    ],
+    "vocabIds": [
+      "v:ore"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:intro-062",
+    "ja": "俺も行くよ。",
+    "en": "I'm going too.",
+    "tokens": [
+      {
+        "surface": "俺",
+        "reading": "おれ",
+        "vocabId": "v:ore"
+      },
+      {
+        "surface": "も",
+        "grammarIds": [
+          "g:mo-also"
+        ]
+      },
+      {
+        "surface": "行く",
+        "reading": "いく"
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "rough",
+      "casual"
+    ],
+    "vocabIds": [
+      "v:ore"
+    ],
+    "grammarIds": [
+      "g:mo-also"
+    ]
+  },
+  {
+    "id": "s:intro-063",
+    "ja": "いいえ、学生じゃないです。",
+    "en": "No, I'm not a student.",
+    "tokens": [
+      {
+        "surface": "いいえ",
+        "vocabId": "v:iie"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "学生",
+        "reading": "がくせい",
+        "vocabId": "v:gakusei"
+      },
+      {
+        "surface": "じゃ",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "ない",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:iie",
+      "v:gakusei"
+    ],
+    "grammarIds": [
+      "g:ja-nai-desu"
+    ]
+  },
+  {
+    "id": "s:intro-064",
+    "ja": "いいえ、アメリカじゃないです。カナダです。",
+    "en": "No, not the US. Canada.",
+    "tokens": [
+      {
+        "surface": "いいえ",
+        "vocabId": "v:iie"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "アメリカ",
+        "vocabId": "v:amerika"
+      },
+      {
+        "surface": "じゃ",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "ない",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "カナダ"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:iie",
+      "v:amerika"
+    ],
+    "grammarIds": [
+      "g:ja-nai-desu"
+    ]
+  },
+  {
+    "id": "s:intro-065",
+    "ja": "エンジニアじゃないですよ。",
+    "en": "I'm not an engineer.",
+    "tokens": [
+      {
+        "surface": "エンジニア",
+        "vocabId": "v:enjinia"
+      },
+      {
+        "surface": "じゃ",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "ない",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:ja-nai-desu"
+        ]
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:enjinia"
+    ],
+    "grammarIds": [
+      "g:ja-nai-desu"
+    ]
+  },
+  {
+    "id": "s:comm-001",
+    "ja": "ちょっと待ってください。",
+    "en": "Just a moment, please.",
+    "tokens": [
+      {
+        "surface": "ちょっと",
+        "vocabId": "v:chotto"
+      },
+      {
+        "surface": "待って",
+        "reading": "まって"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:chotto",
+      "v:kudasai"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-002",
+    "ja": "今日はちょっと…",
+    "en": "Today is a bit… (a soft \"no\")",
+    "tokens": [
+      {
+        "surface": "今日",
+        "reading": "きょう"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "ちょっと",
+        "vocabId": "v:chotto"
+      },
+      {
+        "surface": "…"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:chotto"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-003",
+    "ja": "はい、そうです。",
+    "en": "Yes, that's right.",
+    "tokens": [
+      {
+        "surface": "はい",
+        "vocabId": "v:hai"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "そうです",
+        "vocabId": "v:sou-desu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hai",
+      "v:sou-desu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-004",
+    "ja": "はい、そうです。アメリカから来ました。",
+    "en": "Yes, that's right. I'm from the US.",
+    "tokens": [
+      {
+        "surface": "はい",
+        "vocabId": "v:hai"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "そうです",
+        "vocabId": "v:sou-desu"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "アメリカ",
+        "vocabId": "v:amerika"
+      },
+      {
+        "surface": "から",
+        "grammarIds": [
+          "g:kara-kimashita"
+        ]
+      },
+      {
+        "surface": "来ました",
+        "reading": "きました",
+        "grammarIds": [
+          "g:kara-kimashita"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hai",
+      "v:sou-desu",
+      "v:amerika"
+    ],
+    "grammarIds": [
+      "g:kara-kimashita"
+    ]
+  },
+  {
+    "id": "s:comm-005",
+    "ja": "はい、お願いします。",
+    "en": "Yes, please.",
+    "tokens": [
+      {
+        "surface": "はい",
+        "vocabId": "v:hai"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hai",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-006",
+    "ja": "ええ、そうですね。",
+    "en": "Yes, that's right.",
+    "tokens": [
+      {
+        "surface": "ええ",
+        "vocabId": "v:ee"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "そうです",
+        "vocabId": "v:sou-desu"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ee",
+      "v:sou-desu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-007",
+    "ja": "ええ、大丈夫ですよ。",
+    "en": "Yes, that's fine.",
+    "tokens": [
+      {
+        "surface": "ええ",
+        "vocabId": "v:ee"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "大丈夫",
+        "reading": "だいじょうぶ",
+        "vocabId": "v:daijoubu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ee",
+      "v:daijoubu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-008",
+    "ja": "うん、いいよ。",
+    "en": "Yeah, sure.",
+    "tokens": [
+      {
+        "surface": "うん",
+        "vocabId": "v:un"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "いい"
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "casual"
+    ],
+    "vocabIds": [
+      "v:un"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-009",
+    "ja": "うん、好き！",
+    "en": "Yeah, I love it!",
+    "tokens": [
+      {
+        "surface": "うん",
+        "vocabId": "v:un"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki"
+      },
+      {
+        "surface": "！"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "casual"
+    ],
+    "vocabIds": [
+      "v:un",
+      "v:suki"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-010",
+    "ja": "あ、そうですか。",
+    "en": "Oh, I see.",
+    "tokens": [
+      {
+        "surface": "あ"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "そうですか",
+        "vocabId": "v:sou-desu-ka"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sou-desu-ka"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-011",
+    "ja": "へえ、そうですか。カナダからですか。",
+    "en": "Oh, really? You're from Canada.",
+    "tokens": [
+      {
+        "surface": "へえ"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "そうですか",
+        "vocabId": "v:sou-desu-ka"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "カナダ"
+      },
+      {
+        "surface": "から"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sou-desu-ka"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:comm-012",
+    "ja": "すみません、もう一度お願いします。",
+    "en": "Sorry, could you say that again?",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "もう一度お願いします",
+        "reading": "もういちどおねがいします",
+        "vocabId": "v:mou-ichido-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:mou-ichido-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-013",
+    "ja": "すみません、ゆっくりお願いします。",
+    "en": "Sorry, could you speak slowly?",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "ゆっくりお願いします",
+        "reading": "ゆっくりおねがいします",
+        "vocabId": "v:yukkuri-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:yukkuri-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-014",
+    "ja": "日本語、まだ下手なので、ゆっくりお願いします。",
+    "en": "My Japanese isn't good yet, so slowly, please.",
+    "tokens": [
+      {
+        "surface": "日本語",
+        "reading": "にほんご",
+        "vocabId": "v:nihongo"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "まだ"
+      },
+      {
+        "surface": "下手",
+        "reading": "へた"
+      },
+      {
+        "surface": "な"
+      },
+      {
+        "surface": "ので"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "ゆっくりお願いします",
+        "reading": "ゆっくりおねがいします",
+        "vocabId": "v:yukkuri-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nihongo",
+      "v:yukkuri-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-015",
+    "ja": "もう少しゆっくりお願いします。",
+    "en": "A little more slowly, please.",
+    "tokens": [
+      {
+        "surface": "もう"
+      },
+      {
+        "surface": "少し",
+        "reading": "すこし",
+        "vocabId": "v:sukoshi"
+      },
+      {
+        "surface": "ゆっくり"
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sukoshi",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-016",
+    "ja": "すみません、わかりません。",
+    "en": "Sorry, I don't understand.",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "わかりません",
+        "vocabId": "v:wakarimasen"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:wakarimasen"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-017",
+    "ja": "この漢字の読み方がわかりません。",
+    "en": "I don't know how to read this kanji.",
+    "tokens": [
+      {
+        "surface": "この"
+      },
+      {
+        "surface": "漢字",
+        "reading": "かんじ"
+      },
+      {
+        "surface": "の"
+      },
+      {
+        "surface": "読み方",
+        "reading": "よみかた"
+      },
+      {
+        "surface": "が"
+      },
+      {
+        "surface": "わかりません",
+        "vocabId": "v:wakarimasen"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:wakarimasen"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-018",
+    "ja": "はい、わかりました。",
+    "en": "OK, understood.",
+    "tokens": [
+      {
+        "surface": "はい",
+        "vocabId": "v:hai"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "わかりました",
+        "vocabId": "v:wakarimashita"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hai",
+      "v:wakarimashita"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-019",
+    "ja": "わかりました。じゃあ、それにします。",
+    "en": "Got it. Then I'll have that.",
+    "tokens": [
+      {
+        "surface": "わかりました",
+        "vocabId": "v:wakarimashita"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "じゃあ"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "それ",
+        "vocabId": "v:sore",
+        "grammarIds": [
+          "g:kore-sore-are"
+        ]
+      },
+      {
+        "surface": "に",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "します",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:wakarimashita",
+      "v:sore"
+    ],
+    "grammarIds": [
+      "g:kore-sore-are",
+      "g:ni-shimasu"
+    ]
+  },
+  {
+    "id": "s:comm-020",
+    "ja": "お先にどうぞ。",
+    "en": "After you.",
+    "tokens": [
+      {
+        "surface": "お先",
+        "reading": "おさき"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "どうぞ",
+        "vocabId": "v:douzo"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:douzo"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-021",
+    "ja": "お水、どうぞ。",
+    "en": "Here's some water.",
+    "tokens": [
+      {
+        "surface": "お水",
+        "reading": "おみず",
+        "vocabId": "v:mizu"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "どうぞ",
+        "vocabId": "v:douzo"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite",
+      "service"
+    ],
+    "vocabIds": [
+      "v:mizu",
+      "v:douzo"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-022",
+    "ja": "これは何ですか？",
+    "en": "What is this?",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore",
+        "grammarIds": [
+          "g:kore-sore-are"
+        ]
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:x-wa-y-desu"
+        ]
+      },
+      {
+        "surface": "何",
+        "reading": "なん",
+        "vocabId": "v:nani",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:nani"
+    ],
+    "grammarIds": [
+      "g:kore-sore-are",
+      "g:x-wa-y-desu",
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:comm-023",
+    "ja": "トイレはどこですか？",
+    "en": "Where's the toilet?",
+    "tokens": [
+      {
+        "surface": "トイレ"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "どこ",
+        "vocabId": "v:doko",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:doko"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:comm-024",
+    "ja": "すみません、レジはどこですか？",
+    "en": "Excuse me, where's the register?",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "レジ"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "どこ",
+        "vocabId": "v:doko",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:doko"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:comm-025",
+    "ja": "袋は大丈夫です。",
+    "en": "I don't need a bag, thanks.",
+    "tokens": [
+      {
+        "surface": "袋",
+        "reading": "ふくろ",
+        "vocabId": "v:fukuro"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "大丈夫",
+        "reading": "だいじょうぶ",
+        "vocabId": "v:daijoubu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:fukuro",
+      "v:daijoubu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:comm-026",
+    "ja": "大丈夫ですか？",
+    "en": "Are you OK?",
+    "tokens": [
+      {
+        "surface": "大丈夫",
+        "reading": "だいじょうぶ",
+        "vocabId": "v:daijoubu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:daijoubu"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-001",
+    "ja": "いらっしゃいませ。何名様ですか。",
+    "en": "Welcome! How many in your party?",
+    "tokens": [
+      {
+        "surface": "いらっしゃいませ",
+        "vocabId": "v:irasshaimase"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "何名様ですか",
+        "reading": "なんめいさまですか",
+        "vocabId": "v:nanmei-sama",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:irasshaimase",
+      "v:nanmei-sama"
+    ],
+    "grammarIds": [
+      "g:counter-nin",
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-002",
+    "ja": "いらっしゃいませ、こんにちは！",
+    "en": "Welcome, hello!",
+    "tokens": [
+      {
+        "surface": "いらっしゃいませ",
+        "vocabId": "v:irasshaimase"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "こんにちは",
+        "vocabId": "v:konnichiwa"
+      },
+      {
+        "surface": "！"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service"
+    ],
+    "vocabIds": [
+      "v:irasshaimase",
+      "v:konnichiwa"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-003",
+    "ja": "一人です。",
+    "en": "Just one.",
+    "tokens": [
+      {
+        "surface": "一人",
+        "reading": "ひとり",
+        "vocabId": "v:hitori",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hitori"
+    ],
+    "grammarIds": [
+      "g:counter-nin"
+    ]
+  },
+  {
+    "id": "s:food-004",
+    "ja": "二人です。",
+    "en": "Two of us.",
+    "tokens": [
+      {
+        "surface": "二人",
+        "reading": "ふたり",
+        "vocabId": "v:futari",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:futari"
+    ],
+    "grammarIds": [
+      "g:counter-nin"
+    ]
+  },
+  {
+    "id": "s:food-005",
+    "ja": "三人です。",
+    "en": "Three of us.",
+    "tokens": [
+      {
+        "surface": "三人",
+        "reading": "さんにん",
+        "vocabId": "v:nin",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nin"
+    ],
+    "grammarIds": [
+      "g:counter-nin"
+    ]
+  },
+  {
+    "id": "s:food-006",
+    "ja": "お二人様ですね。",
+    "en": "Two people, right?",
+    "tokens": [
+      {
+        "surface": "お二人様",
+        "reading": "おふたりさま",
+        "vocabId": "v:futari",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:futari"
+    ],
+    "grammarIds": [
+      "g:counter-nin",
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-007",
+    "ja": "一人でラーメンを食べました。",
+    "en": "I had ramen by myself.",
+    "tokens": [
+      {
+        "surface": "一人",
+        "reading": "ひとり",
+        "vocabId": "v:hitori"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "ラーメン",
+        "vocabId": "v:raamen"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "食べました",
+        "reading": "たべました"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hitori",
+      "v:raamen"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-008",
+    "ja": "こちらへどうぞ。",
+    "en": "This way, please.",
+    "tokens": [
+      {
+        "surface": "こちらへどうぞ",
+        "vocabId": "v:kochira-e-douzo"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service"
+    ],
+    "vocabIds": [
+      "v:kochira-e-douzo"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-009",
+    "ja": "二名様、こちらへどうぞ。",
+    "en": "Party of two, this way please.",
+    "tokens": [
+      {
+        "surface": "二名様",
+        "reading": "にめいさま",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "こちらへどうぞ",
+        "vocabId": "v:kochira-e-douzo"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:kochira-e-douzo"
+    ],
+    "grammarIds": [
+      "g:counter-nin",
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-010",
+    "ja": "すみません、メニューお願いします。",
+    "en": "Excuse me, could I have a menu?",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "メニュー",
+        "vocabId": "v:menyuu"
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:wo-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:menyuu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:wo-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-011",
+    "ja": "英語のメニューはありますか？",
+    "en": "Do you have an English menu?",
+    "tokens": [
+      {
+        "surface": "英語",
+        "reading": "えいご",
+        "vocabId": "v:eigo"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "メニュー",
+        "vocabId": "v:menyuu"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "あります",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:eigo",
+      "v:menyuu"
+    ],
+    "grammarIds": [
+      "g:no-possession",
+      "g:wa-arimasu-ka"
+    ]
+  },
+  {
+    "id": "s:food-012",
+    "ja": "こちらがメニューです。",
+    "en": "Here is the menu.",
+    "tokens": [
+      {
+        "surface": "こちら"
+      },
+      {
+        "surface": "が"
+      },
+      {
+        "surface": "メニュー",
+        "vocabId": "v:menyuu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite",
+      "service"
+    ],
+    "vocabIds": [
+      "v:menyuu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-013",
+    "ja": "ベジタリアンのメニューはありますか？",
+    "en": "Do you have a vegetarian menu?",
+    "tokens": [
+      {
+        "surface": "ベジタリアン"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "メニュー",
+        "vocabId": "v:menyuu"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "あります",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:menyuu"
+    ],
+    "grammarIds": [
+      "g:no-possession",
+      "g:wa-arimasu-ka"
+    ]
+  },
+  {
+    "id": "s:food-014",
+    "ja": "近くにコンビニはありますか？",
+    "en": "Is there a convenience store nearby?",
+    "tokens": [
+      {
+        "surface": "近く",
+        "reading": "ちかく"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "コンビニ",
+        "vocabId": "v:konbini"
+      },
+      {
+        "surface": "は",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "あります",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:konbini"
+    ],
+    "grammarIds": [
+      "g:wa-arimasu-ka"
+    ]
+  },
+  {
+    "id": "s:food-020",
+    "ja": "これください。",
+    "en": "This one, please.",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore",
+        "grammarIds": [
+          "g:kore-sore-are"
+        ]
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:kore-sore-are",
+      "g:wo-kudasai"
+    ]
+  },
+  {
+    "id": "s:food-021",
+    "ja": "これとこれをお願いします。",
+    "en": "This and this, please.",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "と"
+      },
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:wo-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:wo-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-022",
+    "ja": "それは何ですか？",
+    "en": "What's that?",
+    "tokens": [
+      {
+        "surface": "それ",
+        "vocabId": "v:sore",
+        "grammarIds": [
+          "g:kore-sore-are"
+        ]
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "何",
+        "reading": "なん",
+        "vocabId": "v:nani",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sore",
+      "v:nani"
+    ],
+    "grammarIds": [
+      "g:kore-sore-are",
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-023",
+    "ja": "じゃあ、それにします。",
+    "en": "OK, I'll have that.",
+    "tokens": [
+      {
+        "surface": "じゃあ"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "それ",
+        "vocabId": "v:sore",
+        "grammarIds": [
+          "g:kore-sore-are"
+        ]
+      },
+      {
+        "surface": "に",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "します",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sore"
+    ],
+    "grammarIds": [
+      "g:kore-sore-are",
+      "g:ni-shimasu"
+    ]
+  },
+  {
+    "id": "s:food-024",
+    "ja": "あれと同じのをください。",
+    "en": "Can I get the same as that?",
+    "tokens": [
+      {
+        "surface": "あれ",
+        "vocabId": "v:are",
+        "grammarIds": [
+          "g:kore-sore-are"
+        ]
+      },
+      {
+        "surface": "と"
+      },
+      {
+        "surface": "同じ",
+        "reading": "おなじ"
+      },
+      {
+        "surface": "の"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:are",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:kore-sore-are",
+      "g:wo-kudasai"
+    ]
+  },
+  {
+    "id": "s:food-025",
+    "ja": "あれ、おいしそうですね。",
+    "en": "That looks good, doesn't it?",
+    "tokens": [
+      {
+        "surface": "あれ",
+        "vocabId": "v:are"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "おいしそう"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:are"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-026",
+    "ja": "ご注文はお決まりですか。",
+    "en": "Are you ready to order?",
+    "tokens": [
+      {
+        "surface": "ご注文はお決まりですか",
+        "reading": "ごちゅうもんはおきまりですか",
+        "vocabId": "v:gochuumon"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:gochuumon"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-027",
+    "ja": "すみません、もう少し待ってください。",
+    "en": "Sorry, could we have a little more time?",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "もう"
+      },
+      {
+        "surface": "少し",
+        "reading": "すこし",
+        "vocabId": "v:sukoshi"
+      },
+      {
+        "surface": "待って",
+        "reading": "まって"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:sukoshi",
+      "v:kudasai"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-028",
+    "ja": "おすすめは何ですか？",
+    "en": "What do you recommend?",
+    "tokens": [
+      {
+        "surface": "おすすめ",
+        "vocabId": "v:osusume"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "何",
+        "reading": "なん",
+        "vocabId": "v:nani",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:osusume",
+      "v:nani"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-029",
+    "ja": "何がおすすめですか？",
+    "en": "What do you recommend?",
+    "tokens": [
+      {
+        "surface": "何",
+        "reading": "なに",
+        "vocabId": "v:nani",
+        "grammarIds": [
+          "g:nani-ga"
+        ]
+      },
+      {
+        "surface": "が",
+        "grammarIds": [
+          "g:nani-ga"
+        ]
+      },
+      {
+        "surface": "おすすめ",
+        "vocabId": "v:osusume"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nani",
+      "v:osusume"
+    ],
+    "grammarIds": [
+      "g:nani-ga",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-030",
+    "ja": "おすすめを教えてください。",
+    "en": "Could you tell me what you recommend?",
+    "tokens": [
+      {
+        "surface": "おすすめ",
+        "vocabId": "v:osusume"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "教えて",
+        "reading": "おしえて"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:osusume",
+      "v:kudasai"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-031",
+    "ja": "今日のおすすめは何ですか？",
+    "en": "What's today's special?",
+    "tokens": [
+      {
+        "surface": "今日",
+        "reading": "きょう"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "おすすめ",
+        "vocabId": "v:osusume"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "何",
+        "reading": "なん",
+        "vocabId": "v:nani",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:osusume",
+      "v:nani"
+    ],
+    "grammarIds": [
+      "g:no-possession",
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-032",
+    "ja": "どれがおすすめですか？",
+    "en": "Which one do you recommend?",
+    "tokens": [
+      {
+        "surface": "どれ",
+        "vocabId": "v:dore",
+        "grammarIds": [
+          "g:nani-ga"
+        ]
+      },
+      {
+        "surface": "が",
+        "grammarIds": [
+          "g:nani-ga"
+        ]
+      },
+      {
+        "surface": "おすすめ",
+        "vocabId": "v:osusume"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:dore",
+      "v:osusume"
+    ],
+    "grammarIds": [
+      "g:nani-ga",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-033",
+    "ja": "ラーメンを一つください。",
+    "en": "One ramen, please.",
+    "tokens": [
+      {
+        "surface": "ラーメン",
+        "vocabId": "v:raamen"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "一つ",
+        "reading": "ひとつ",
+        "vocabId": "v:hitotsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:raamen",
+      "v:hitotsu",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai",
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-034",
+    "ja": "コーヒーを二つお願いします。",
+    "en": "Two coffees, please.",
+    "tokens": [
+      {
+        "surface": "コーヒー",
+        "vocabId": "v:koohii"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "二つ",
+        "reading": "ふたつ",
+        "vocabId": "v:futatsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:wo-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:koohii",
+      "v:futatsu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:wo-onegaishimasu",
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-035",
+    "ja": "ビールを三つください。",
+    "en": "Three beers, please.",
+    "tokens": [
+      {
+        "surface": "ビール",
+        "vocabId": "v:biiru"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "三つ",
+        "reading": "みっつ",
+        "vocabId": "v:mittsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:biiru",
+      "v:mittsu",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai",
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-036",
+    "ja": "餃子も一つお願いします。",
+    "en": "One gyoza too, please.",
+    "tokens": [
+      {
+        "surface": "餃子",
+        "reading": "ぎょうざ",
+        "vocabId": "v:gyouza"
+      },
+      {
+        "surface": "も",
+        "grammarIds": [
+          "g:mo-also"
+        ]
+      },
+      {
+        "surface": "一つ",
+        "reading": "ひとつ",
+        "vocabId": "v:hitotsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gyouza",
+      "v:hitotsu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:mo-also",
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-037",
+    "ja": "お水、四つお願いします。",
+    "en": "Four waters, please.",
+    "tokens": [
+      {
+        "surface": "お水",
+        "reading": "おみず",
+        "vocabId": "v:mizu"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "四つ",
+        "reading": "よっつ",
+        "vocabId": "v:yottsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:mizu",
+      "v:yottsu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-038",
+    "ja": "これを五つください。",
+    "en": "Five of these, please.",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "五つ",
+        "reading": "いつつ",
+        "vocabId": "v:itsutsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:itsutsu",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai",
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-061",
+    "ja": "餃子を二つください。",
+    "en": "Two plates of gyoza, please.",
+    "tokens": [
+      {
+        "surface": "餃子",
+        "reading": "ぎょうざ",
+        "vocabId": "v:gyouza"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "二つ",
+        "reading": "ふたつ",
+        "vocabId": "v:futatsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gyouza",
+      "v:futatsu",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai",
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-062",
+    "ja": "おにぎりを三つ買いました。",
+    "en": "I bought three rice balls.",
+    "tokens": [
+      {
+        "surface": "おにぎり"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "三つ",
+        "reading": "みっつ",
+        "vocabId": "v:mittsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "買いました",
+        "reading": "かいました"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:mittsu"
+    ],
+    "grammarIds": [
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-063",
+    "ja": "おにぎり、四つでいくらですか？",
+    "en": "How much for four rice balls?",
+    "tokens": [
+      {
+        "surface": "おにぎり"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "四つ",
+        "reading": "よっつ",
+        "vocabId": "v:yottsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "いくら",
+        "vocabId": "v:ikura",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:yottsu",
+      "v:ikura"
+    ],
+    "grammarIds": [
+      "g:counter-tsu",
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-064",
+    "ja": "りんごを五つ買いました。",
+    "en": "I bought five apples.",
+    "tokens": [
+      {
+        "surface": "りんご"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "五つ",
+        "reading": "いつつ",
+        "vocabId": "v:itsutsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "買いました",
+        "reading": "かいました"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:itsutsu"
+    ],
+    "grammarIds": [
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-065",
+    "ja": "四人で予約しています。",
+    "en": "We have a reservation for four.",
+    "tokens": [
+      {
+        "surface": "四人",
+        "reading": "よにん",
+        "vocabId": "v:nin",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "予約",
+        "reading": "よやく"
+      },
+      {
+        "surface": "して"
+      },
+      {
+        "surface": "います"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nin"
+    ],
+    "grammarIds": [
+      "g:counter-nin"
+    ]
+  },
+  {
+    "id": "s:food-066",
+    "ja": "五人ですけど、席ありますか？",
+    "en": "There are five of us. Do you have seats?",
+    "tokens": [
+      {
+        "surface": "五人",
+        "reading": "ごにん",
+        "vocabId": "v:nin",
+        "grammarIds": [
+          "g:counter-nin"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "けど"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "席",
+        "reading": "せき"
+      },
+      {
+        "surface": "あります",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:wa-arimasu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:nin"
+    ],
+    "grammarIds": [
+      "g:counter-nin",
+      "g:wa-arimasu-ka"
+    ]
+  },
+  {
+    "id": "s:food-039",
+    "ja": "いくついりますか？",
+    "en": "How many do you need?",
+    "tokens": [
+      {
+        "surface": "いくつ",
+        "vocabId": "v:ikutsu",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "いります"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ikutsu"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:food-040",
+    "ja": "全部でいくつですか？",
+    "en": "How many is that altogether?",
+    "tokens": [
+      {
+        "surface": "全部",
+        "reading": "ぜんぶ"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "いくつ",
+        "vocabId": "v:ikutsu",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ikutsu"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-041",
+    "ja": "お水ください。",
+    "en": "Water, please.",
+    "tokens": [
+      {
+        "surface": "お水",
+        "reading": "おみず",
+        "vocabId": "v:mizu"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:mizu",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai"
+    ]
+  },
+  {
+    "id": "s:food-042",
+    "ja": "水はセルフサービスです。",
+    "en": "Water is self-service.",
+    "tokens": [
+      {
+        "surface": "水",
+        "reading": "みず",
+        "vocabId": "v:mizu"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "セルフサービス"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:mizu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-043",
+    "ja": "温かいお茶をください。",
+    "en": "Hot tea, please.",
+    "tokens": [
+      {
+        "surface": "温かい",
+        "reading": "あたたかい"
+      },
+      {
+        "surface": "お茶",
+        "reading": "おちゃ",
+        "vocabId": "v:ocha"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ocha",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai"
+    ]
+  },
+  {
+    "id": "s:food-044",
+    "ja": "お茶は無料です。",
+    "en": "The tea is free.",
+    "tokens": [
+      {
+        "surface": "お茶",
+        "reading": "おちゃ",
+        "vocabId": "v:ocha"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "無料",
+        "reading": "むりょう"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ocha"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-045",
+    "ja": "アイスコーヒーを一つお願いします。",
+    "en": "One iced coffee, please.",
+    "tokens": [
+      {
+        "surface": "アイス",
+        "vocabId": "v:aisu"
+      },
+      {
+        "surface": "コーヒー",
+        "vocabId": "v:koohii"
+      },
+      {
+        "surface": "を",
+        "grammarIds": [
+          "g:wo-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "一つ",
+        "reading": "ひとつ",
+        "vocabId": "v:hitotsu",
+        "grammarIds": [
+          "g:counter-tsu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:wo-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:aisu",
+      "v:koohii",
+      "v:hitotsu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:wo-onegaishimasu",
+      "g:counter-tsu"
+    ]
+  },
+  {
+    "id": "s:food-046",
+    "ja": "ホットとアイス、どちらになさいますか？",
+    "en": "Would you like it hot or iced?",
+    "tokens": [
+      {
+        "surface": "ホット",
+        "vocabId": "v:hotto"
+      },
+      {
+        "surface": "と"
+      },
+      {
+        "surface": "アイス",
+        "vocabId": "v:aisu"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "どちら",
+        "vocabId": "v:dochira",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "に",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "なさいます"
+      },
+      {
+        "surface": "か"
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:hotto",
+      "v:aisu",
+      "v:dochira"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ni-shimasu",
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-047",
+    "ja": "ホットでお願いします。",
+    "en": "Hot, please.",
+    "tokens": [
+      {
+        "surface": "ホット",
+        "vocabId": "v:hotto"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:hotto",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-048",
+    "ja": "ビール、もう一杯お願いします。",
+    "en": "One more beer, please.",
+    "tokens": [
+      {
+        "surface": "ビール",
+        "vocabId": "v:biiru"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "もう"
+      },
+      {
+        "surface": "一杯",
+        "reading": "いっぱい"
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:biiru",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-049",
+    "ja": "とりあえずビールで。",
+    "en": "Beer to start, please.",
+    "tokens": [
+      {
+        "surface": "とりあえず",
+        "vocabId": "v:toriaezu"
+      },
+      {
+        "surface": "ビール",
+        "vocabId": "v:biiru"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:toriaezu",
+      "v:biiru"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-050",
+    "ja": "とりあえず、これで大丈夫です。",
+    "en": "This is fine for now.",
+    "tokens": [
+      {
+        "surface": "とりあえず",
+        "vocabId": "v:toriaezu"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "大丈夫",
+        "reading": "だいじょうぶ",
+        "vocabId": "v:daijoubu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:toriaezu",
+      "v:kore",
+      "v:daijoubu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-051",
+    "ja": "サイズはいかがなさいますか？",
+    "en": "What size would you like?",
+    "tokens": [
+      {
+        "surface": "サイズ",
+        "vocabId": "v:saizu"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "いかが"
+      },
+      {
+        "surface": "なさいます"
+      },
+      {
+        "surface": "か"
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:saizu"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-052",
+    "ja": "Mサイズでお願いします。",
+    "en": "Medium, please.",
+    "tokens": [
+      {
+        "surface": "M"
+      },
+      {
+        "surface": "サイズ",
+        "vocabId": "v:saizu"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:saizu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-053",
+    "ja": "少々お待ちください。",
+    "en": "Please wait a moment.",
+    "tokens": [
+      {
+        "surface": "少々お待ちください",
+        "reading": "しょうしょうおまちください",
+        "vocabId": "v:shoushou-omachi-kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:shoushou-omachi-kudasai"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-054",
+    "ja": "かしこまりました。少々お待ちください。",
+    "en": "Certainly. Please wait a moment.",
+    "tokens": [
+      {
+        "surface": "かしこまりました"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "少々お待ちください",
+        "reading": "しょうしょうおまちください",
+        "vocabId": "v:shoushou-omachi-kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:shoushou-omachi-kudasai"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-055",
+    "ja": "お待たせしました。ラーメンです。",
+    "en": "Sorry for the wait. Here's your ramen.",
+    "tokens": [
+      {
+        "surface": "お待たせしました",
+        "reading": "おまたせしました",
+        "vocabId": "v:omatase-shimashita"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "ラーメン",
+        "vocabId": "v:raamen"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "vocabIds": [
+      "v:omatase-shimashita",
+      "v:raamen"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-056",
+    "ja": "お待たせしました。次の方、どうぞ。",
+    "en": "Thank you for waiting. Next, please.",
+    "tokens": [
+      {
+        "surface": "お待たせしました",
+        "reading": "おまたせしました",
+        "vocabId": "v:omatase-shimashita"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "次",
+        "reading": "つぎ"
+      },
+      {
+        "surface": "の"
+      },
+      {
+        "surface": "方",
+        "reading": "かた"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "どうぞ",
+        "vocabId": "v:douzo"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "vocabIds": [
+      "v:omatase-shimashita",
+      "v:douzo"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-057",
+    "ja": "以上でよろしいですか。",
+    "en": "Will that be all?",
+    "tokens": [
+      {
+        "surface": "以上でよろしいですか",
+        "reading": "いじょうでよろしいですか",
+        "vocabId": "v:ijou-de-yoroshii-desu-ka"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:ijou-de-yoroshii-desu-ka"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-058",
+    "ja": "ご注文は以上でよろしいですか。",
+    "en": "Will that be everything?",
+    "tokens": [
+      {
+        "surface": "ご注文",
+        "reading": "ごちゅうもん"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "以上でよろしいですか",
+        "reading": "いじょうでよろしいですか",
+        "vocabId": "v:ijou-de-yoroshii-desu-ka"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:ijou-de-yoroshii-desu-ka"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-059",
+    "ja": "私はカレーにします。",
+    "en": "I'll have the curry.",
+    "tokens": [
+      {
+        "surface": "私",
+        "reading": "わたし",
+        "vocabId": "v:watashi"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "カレー"
+      },
+      {
+        "surface": "に",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "します",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:watashi"
+    ],
+    "grammarIds": [
+      "g:ni-shimasu"
+    ]
+  },
+  {
+    "id": "s:food-060",
+    "ja": "どれにしますか？",
+    "en": "Which one will you have?",
+    "tokens": [
+      {
+        "surface": "どれ",
+        "vocabId": "v:dore",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "に",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "します",
+        "grammarIds": [
+          "g:ni-shimasu"
+        ]
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:dore"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ni-shimasu",
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:food-070",
+    "ja": "店内でお召し上がりですか。",
+    "en": "Will you be eating here?",
+    "tokens": [
+      {
+        "surface": "店内でお召し上がりですか",
+        "reading": "てんないでおめしあがりですか",
+        "vocabId": "v:tennai-de-omeshiagari-desu-ka"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:tennai-de-omeshiagari-desu-ka"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-071",
+    "ja": "店内でお願いします。",
+    "en": "For here, please.",
+    "tokens": [
+      {
+        "surface": "店内",
+        "reading": "てんない",
+        "vocabId": "v:tennai"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:tennai",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-072",
+    "ja": "店内は禁煙です。",
+    "en": "Smoking isn't allowed inside.",
+    "tokens": [
+      {
+        "surface": "店内",
+        "reading": "てんない",
+        "vocabId": "v:tennai"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "禁煙",
+        "reading": "きんえん"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:tennai"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-073",
+    "ja": "持ち帰りで。",
+    "en": "To go, please.",
+    "tokens": [
+      {
+        "surface": "持ち帰り",
+        "reading": "もちかえり",
+        "vocabId": "v:mochikaeri"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:mochikaeri"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-074",
+    "ja": "お持ち帰りですか？",
+    "en": "Is that to go?",
+    "tokens": [
+      {
+        "surface": "お持ち帰り",
+        "reading": "おもちかえり",
+        "vocabId": "v:mochikaeri"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "vocabIds": [
+      "v:mochikaeri"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-075",
+    "ja": "これ、持ち帰りできますか？",
+    "en": "Can I get this to go?",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "持ち帰り",
+        "reading": "もちかえり",
+        "vocabId": "v:mochikaeri"
+      },
+      {
+        "surface": "できます",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:mochikaeri"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:food-080",
+    "ja": "ラーメン、大盛りで。",
+    "en": "Ramen, large portion please.",
+    "tokens": [
+      {
+        "surface": "ラーメン",
+        "vocabId": "v:raamen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "大盛り",
+        "reading": "おおもり",
+        "vocabId": "v:oomori"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:raamen",
+      "v:oomori"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:food-081",
+    "ja": "この店のラーメンはおいしいですよ。",
+    "en": "The ramen at this place is really good.",
+    "tokens": [
+      {
+        "surface": "この"
+      },
+      {
+        "surface": "店",
+        "reading": "みせ"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "ラーメン",
+        "vocabId": "v:raamen"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "おいしい",
+        "vocabId": "v:oishii"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:raamen",
+      "v:oishii"
+    ],
+    "grammarIds": [
+      "g:no-possession"
+    ]
+  },
+  {
+    "id": "s:food-082",
+    "ja": "大盛りは無料です。",
+    "en": "Large portions are free.",
+    "tokens": [
+      {
+        "surface": "大盛り",
+        "reading": "おおもり",
+        "vocabId": "v:oomori"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "無料",
+        "reading": "むりょう"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:oomori"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-083",
+    "ja": "大盛りにできますか？",
+    "en": "Can I get a large portion?",
+    "tokens": [
+      {
+        "surface": "大盛り",
+        "reading": "おおもり",
+        "vocabId": "v:oomori"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "できます",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:oomori"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:food-084",
+    "ja": "餃子、おいしいですね。",
+    "en": "The gyoza is good, isn't it?",
+    "tokens": [
+      {
+        "surface": "餃子",
+        "reading": "ぎょうざ",
+        "vocabId": "v:gyouza"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "おいしい",
+        "vocabId": "v:oishii"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "ね"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gyouza",
+      "v:oishii"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-085",
+    "ja": "先に食券を買ってください。",
+    "en": "Please buy a meal ticket first.",
+    "tokens": [
+      {
+        "surface": "先",
+        "reading": "さき"
+      },
+      {
+        "surface": "に"
+      },
+      {
+        "surface": "食券",
+        "reading": "しょっけん",
+        "vocabId": "v:shokken"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "買って",
+        "reading": "かって"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite",
+      "service"
+    ],
+    "vocabIds": [
+      "v:shokken",
+      "v:kudasai"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-086",
+    "ja": "食券、お願いします。",
+    "en": "Your meal ticket, please.",
+    "tokens": [
+      {
+        "surface": "食券",
+        "reading": "しょっけん",
+        "vocabId": "v:shokken"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite",
+      "service"
+    ],
+    "vocabIds": [
+      "v:shokken",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-087",
+    "ja": "おいしい！",
+    "en": "This is delicious!",
+    "tokens": [
+      {
+        "surface": "おいしい",
+        "vocabId": "v:oishii"
+      },
+      {
+        "surface": "！"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "neutral"
+    ],
+    "vocabIds": [
+      "v:oishii"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-088",
+    "ja": "これ、辛いですか？",
+    "en": "Is this spicy?",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "辛い",
+        "reading": "からい",
+        "vocabId": "v:karai"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:karai"
+    ],
+    "grammarIds": [
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-089",
+    "ja": "辛いのはちょっと…",
+    "en": "Spicy food is a bit… (not for me)",
+    "tokens": [
+      {
+        "surface": "辛い",
+        "reading": "からい",
+        "vocabId": "v:karai"
+      },
+      {
+        "surface": "の"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "ちょっと",
+        "vocabId": "v:chotto"
+      },
+      {
+        "surface": "…"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:karai",
+      "v:chotto"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-090",
+    "ja": "お箸ください。",
+    "en": "Chopsticks, please.",
+    "tokens": [
+      {
+        "surface": "お箸",
+        "reading": "おはし",
+        "vocabId": "v:ohashi"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ohashi",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai"
+    ]
+  },
+  {
+    "id": "s:food-091",
+    "ja": "お箸はおつけしますか？",
+    "en": "Would you like chopsticks?",
+    "tokens": [
+      {
+        "surface": "お箸",
+        "reading": "おはし",
+        "vocabId": "v:ohashi"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "おつけします"
+      },
+      {
+        "surface": "か"
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "humble"
+    ],
+    "vocabIds": [
+      "v:ohashi"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:food-092",
+    "ja": "いただきます。",
+    "en": "Let's eat. (said before eating)",
+    "tokens": [
+      {
+        "surface": "いただきます",
+        "vocabId": "v:itadakimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "neutral"
+    ],
+    "vocabIds": [
+      "v:itadakimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-093",
+    "ja": "じゃあ、いただきます！",
+    "en": "Well then, let's eat!",
+    "tokens": [
+      {
+        "surface": "じゃあ"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "いただきます",
+        "vocabId": "v:itadakimasu"
+      },
+      {
+        "surface": "！"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "neutral"
+    ],
+    "vocabIds": [
+      "v:itadakimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-094",
+    "ja": "ごちそうさまでした。おいしかったです。",
+    "en": "Thank you for the meal. It was delicious.",
+    "tokens": [
+      {
+        "surface": "ごちそうさまでした",
+        "vocabId": "v:gochisousama-deshita"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "おいしかった",
+        "vocabId": "v:oishii"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gochisousama-deshita",
+      "v:oishii"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-095",
+    "ja": "ごちそうさまでした。また来ます。",
+    "en": "Thanks for the meal. I'll come again.",
+    "tokens": [
+      {
+        "surface": "ごちそうさまでした",
+        "vocabId": "v:gochisousama-deshita"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "また"
+      },
+      {
+        "surface": "来ます",
+        "reading": "きます"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gochisousama-deshita"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-096",
+    "ja": "一番人気はどれですか？",
+    "en": "Which one is the most popular?",
+    "tokens": [
+      {
+        "surface": "一番",
+        "reading": "いちばん",
+        "vocabId": "v:ichiban"
+      },
+      {
+        "surface": "人気",
+        "reading": "にんき",
+        "vocabId": "v:ninki"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "どれ",
+        "vocabId": "v:dore",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ichiban",
+      "v:ninki",
+      "v:dore"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:food-097",
+    "ja": "これが一番人気ですよ。",
+    "en": "This one is the most popular.",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "が"
+      },
+      {
+        "surface": "一番",
+        "reading": "いちばん",
+        "vocabId": "v:ichiban"
+      },
+      {
+        "surface": "人気",
+        "reading": "にんき",
+        "vocabId": "v:ninki"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "よ"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:ichiban",
+      "v:ninki"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:food-098",
+    "ja": "人気のラーメン屋です。",
+    "en": "It's a popular ramen shop.",
+    "tokens": [
+      {
+        "surface": "人気",
+        "reading": "にんき",
+        "vocabId": "v:ninki"
+      },
+      {
+        "surface": "の",
+        "grammarIds": [
+          "g:no-possession"
+        ]
+      },
+      {
+        "surface": "ラーメン",
+        "vocabId": "v:raamen"
+      },
+      {
+        "surface": "屋",
+        "reading": "や"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ninki",
+      "v:raamen"
+    ],
+    "grammarIds": [
+      "g:no-possession"
+    ]
+  },
+  {
+    "id": "s:food-099",
+    "ja": "ラーメンが好きです。",
+    "en": "I like ramen.",
+    "tokens": [
+      {
+        "surface": "ラーメン",
+        "vocabId": "v:raamen"
+      },
+      {
+        "surface": "が",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "好き",
+        "reading": "すき",
+        "vocabId": "v:suki",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "です",
+        "grammarIds": [
+          "g:ga-suki-desu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:raamen",
+      "v:suki"
+    ],
+    "grammarIds": [
+      "g:ga-suki-desu"
+    ]
+  },
+  {
+    "id": "s:pay-001",
+    "ja": "すみません、お会計お願いします。",
+    "en": "Excuse me, could we have the bill?",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "お会計お願いします",
+        "reading": "おかいけいおねがいします",
+        "vocabId": "v:okaikei-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:okaikei-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:pay-002",
+    "ja": "ごちそうさまでした。お会計お願いします。",
+    "en": "That was great, thank you. The bill, please.",
+    "tokens": [
+      {
+        "surface": "ごちそうさまでした",
+        "vocabId": "v:gochisousama-deshita"
+      },
+      {
+        "surface": "。"
+      },
+      {
+        "surface": "お会計お願いします",
+        "reading": "おかいけいおねがいします",
+        "vocabId": "v:okaikei-onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:gochisousama-deshita",
+      "v:okaikei-onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:pay-003",
+    "ja": "カード使えますか？",
+    "en": "Can I pay by card?",
+    "tokens": [
+      {
+        "surface": "カード",
+        "vocabId": "v:kaado"
+      },
+      {
+        "surface": "使えますか",
+        "reading": "つかえますか",
+        "vocabId": "v:tsukaemasu-ka",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kaado",
+      "v:tsukaemasu-ka"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:pay-004",
+    "ja": "このカード、使えますか？",
+    "en": "Can I use this card?",
+    "tokens": [
+      {
+        "surface": "この"
+      },
+      {
+        "surface": "カード",
+        "vocabId": "v:kaado"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "使えますか",
+        "reading": "つかえますか",
+        "vocabId": "v:tsukaemasu-ka",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kaado",
+      "v:tsukaemasu-ka"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:pay-005",
+    "ja": "Wi-Fiは使えますか？",
+    "en": "Can I use the Wi-Fi?",
+    "tokens": [
+      {
+        "surface": "Wi-Fi"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "使えますか",
+        "reading": "つかえますか",
+        "vocabId": "v:tsukaemasu-ka",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:tsukaemasu-ka"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:pay-006",
+    "ja": "カードでお願いします。",
+    "en": "By card, please.",
+    "tokens": [
+      {
+        "surface": "カード",
+        "vocabId": "v:kaado"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kaado",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:pay-007",
+    "ja": "現金でお願いします。",
+    "en": "In cash, please.",
+    "tokens": [
+      {
+        "surface": "現金",
+        "reading": "げんきん",
+        "vocabId": "v:genkin"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:genkin",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:pay-008",
+    "ja": "すみません、現金のみです。",
+    "en": "Sorry, it's cash only.",
+    "tokens": [
+      {
+        "surface": "すみません",
+        "vocabId": "v:sumimasen"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "現金",
+        "reading": "げんきん",
+        "vocabId": "v:genkin"
+      },
+      {
+        "surface": "のみ"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite",
+      "service"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:genkin"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:pay-009",
+    "ja": "七百八十円です。",
+    "en": "That's 780 yen.",
+    "tokens": [
+      {
+        "surface": "七百八十",
+        "reading": "ななひゃくはちじゅう"
+      },
+      {
+        "surface": "円",
+        "reading": "えん",
+        "vocabId": "v:en"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite",
+      "service"
+    ],
+    "vocabIds": [
+      "v:en"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:pay-010",
+    "ja": "全部で千二百円です。",
+    "en": "That's 1,200 yen altogether.",
+    "tokens": [
+      {
+        "surface": "全部",
+        "reading": "ぜんぶ"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "千二百",
+        "reading": "せんにひゃく"
+      },
+      {
+        "surface": "円",
+        "reading": "えん",
+        "vocabId": "v:en"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite",
+      "service"
+    ],
+    "vocabIds": [
+      "v:en"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:pay-011",
+    "ja": "お会計は別々でお願いします。",
+    "en": "We'd like to pay separately, please.",
+    "tokens": [
+      {
+        "surface": "お会計",
+        "reading": "おかいけい"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "別々",
+        "reading": "べつべつ",
+        "vocabId": "v:betsubetsu"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:betsubetsu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:pay-012",
+    "ja": "別々でお願いします。",
+    "en": "Separately, please.",
+    "tokens": [
+      {
+        "surface": "別々",
+        "reading": "べつべつ",
+        "vocabId": "v:betsubetsu"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:betsubetsu",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:pay-013",
+    "ja": "一緒でお願いします。",
+    "en": "Together, please (one bill).",
+    "tokens": [
+      {
+        "surface": "一緒",
+        "reading": "いっしょ",
+        "vocabId": "v:issho"
+      },
+      {
+        "surface": "で",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu",
+        "grammarIds": [
+          "g:de-onegaishimasu"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:issho",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": [
+      "g:de-onegaishimasu"
+    ]
+  },
+  {
+    "id": "s:pay-014",
+    "ja": "お会計はご一緒でよろしいですか？",
+    "en": "Will that be on one bill?",
+    "tokens": [
+      {
+        "surface": "お会計",
+        "reading": "おかいけい"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "ご一緒",
+        "reading": "ごいっしょ",
+        "vocabId": "v:issho"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "よろしい"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か"
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:issho"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:pay-015",
+    "ja": "これ、いくらですか？",
+    "en": "How much is this?",
+    "tokens": [
+      {
+        "surface": "これ",
+        "vocabId": "v:kore"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "いくら",
+        "vocabId": "v:ikura",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kore",
+      "v:ikura"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:pay-016",
+    "ja": "全部でいくらですか？",
+    "en": "How much is it altogether?",
+    "tokens": [
+      {
+        "surface": "全部",
+        "reading": "ぜんぶ"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "いくら",
+        "vocabId": "v:ikura",
+        "grammarIds": [
+          "g:question-words"
+        ]
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か",
+        "grammarIds": [
+          "g:ka-question"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:ikura"
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:ka-question"
+    ]
+  },
+  {
+    "id": "s:konbini-001",
+    "ja": "お弁当、温めますか？",
+    "en": "Would you like your bentō heated up?",
+    "tokens": [
+      {
+        "surface": "お弁当",
+        "reading": "おべんとう",
+        "vocabId": "v:bentou"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "温めますか",
+        "reading": "あたためますか",
+        "vocabId": "v:atatamemasu-ka",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "vocabIds": [
+      "v:bentou",
+      "v:atatamemasu-ka"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:konbini-002",
+    "ja": "こちら、温めますか？",
+    "en": "Shall I heat this up?",
+    "tokens": [
+      {
+        "surface": "こちら"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "温めますか",
+        "reading": "あたためますか",
+        "vocabId": "v:atatamemasu-ka",
+        "grammarIds": [
+          "g:masu-ka"
+        ]
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "vocabIds": [
+      "v:atatamemasu-ka"
+    ],
+    "grammarIds": [
+      "g:masu-ka"
+    ]
+  },
+  {
+    "id": "s:konbini-003",
+    "ja": "温めてください。",
+    "en": "Please heat it up.",
+    "tokens": [
+      {
+        "surface": "温めて",
+        "reading": "あたためて"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:kudasai"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:konbini-004",
+    "ja": "コンビニでお弁当を買いました。",
+    "en": "I bought a bentō at the convenience store.",
+    "tokens": [
+      {
+        "surface": "コンビニ",
+        "vocabId": "v:konbini"
+      },
+      {
+        "surface": "で"
+      },
+      {
+        "surface": "お弁当",
+        "reading": "おべんとう",
+        "vocabId": "v:bentou"
+      },
+      {
+        "surface": "を"
+      },
+      {
+        "surface": "買いました",
+        "reading": "かいました"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:konbini",
+      "v:bentou"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:konbini-005",
+    "ja": "袋はご利用ですか？",
+    "en": "Do you need a bag?",
+    "tokens": [
+      {
+        "surface": "袋",
+        "reading": "ふくろ",
+        "vocabId": "v:fukuro"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "ご利用",
+        "reading": "ごりよう"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か"
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:fukuro"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:konbini-006",
+    "ja": "袋、お願いします。",
+    "en": "A bag, please.",
+    "tokens": [
+      {
+        "surface": "袋",
+        "reading": "ふくろ",
+        "vocabId": "v:fukuro"
+      },
+      {
+        "surface": "、"
+      },
+      {
+        "surface": "お願いします",
+        "reading": "おねがいします",
+        "vocabId": "v:onegaishimasu"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:fukuro",
+      "v:onegaishimasu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:konbini-007",
+    "ja": "レシートは大丈夫です。",
+    "en": "I don't need the receipt, thanks.",
+    "tokens": [
+      {
+        "surface": "レシート",
+        "vocabId": "v:reshiito"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "大丈夫",
+        "reading": "だいじょうぶ",
+        "vocabId": "v:daijoubu"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:reshiito",
+      "v:daijoubu"
+    ],
+    "grammarIds": []
+  },
+  {
+    "id": "s:konbini-008",
+    "ja": "レシートください。",
+    "en": "Could I have the receipt?",
+    "tokens": [
+      {
+        "surface": "レシート",
+        "vocabId": "v:reshiito"
+      },
+      {
+        "surface": "ください",
+        "vocabId": "v:kudasai",
+        "grammarIds": [
+          "g:wo-kudasai"
+        ]
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:reshiito",
+      "v:kudasai"
+    ],
+    "grammarIds": [
+      "g:wo-kudasai"
+    ]
+  },
+  {
+    "id": "s:konbini-009",
+    "ja": "ポイントカードはお持ちですか？",
+    "en": "Do you have a point card?",
+    "tokens": [
+      {
+        "surface": "ポイントカード",
+        "vocabId": "v:pointo-kaado"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "お持ち",
+        "reading": "おおもち"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "か"
+      },
+      {
+        "surface": "？"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "vocabIds": [
+      "v:pointo-kaado"
+    ],
+    "grammarIds": [
+      "g:service-keigo"
+    ]
+  },
+  {
+    "id": "s:konbini-010",
+    "ja": "ポイントカードは持ってないです。",
+    "en": "I don't have a point card.",
+    "tokens": [
+      {
+        "surface": "ポイントカード",
+        "vocabId": "v:pointo-kaado"
+      },
+      {
+        "surface": "は"
+      },
+      {
+        "surface": "持って",
+        "reading": "もって"
+      },
+      {
+        "surface": "ない"
+      },
+      {
+        "surface": "です"
+      },
+      {
+        "surface": "。"
+      }
+    ],
+    "provenance": "generated",
+    "registers": [
+      "polite"
+    ],
+    "vocabIds": [
+      "v:pointo-kaado"
+    ],
+    "grammarIds": []
+  }
+]
