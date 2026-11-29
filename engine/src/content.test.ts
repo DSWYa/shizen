@@ -17,7 +17,7 @@ import {
   type ContentBundle,
 } from './content';
 
-const clone = (): ContentBundle => structuredClone(contentBundle);
+const clone = (): ContentBundle => JSON.parse(JSON.stringify(contentBundle)) as ContentBundle;
 const codes = (b: ContentBundle) => validateContent(b).filter((i) => i.level === 'error').map((i) => i.code);
 
 describe('bundled content', () => {
