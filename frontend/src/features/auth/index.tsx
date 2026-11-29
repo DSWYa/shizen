@@ -86,24 +86,19 @@ function PasswordForm() {
   );
 }
 
-function EmailCodeForm() {
+function EmailLinkForm() {
   const auth = useAuth();
   const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
   const [sent, setSent] = useState(false);
   const { busy, error, info, run } = useAction();
 
   const send = (e: FormEvent) => {
     e.preventDefault();
     void run(async () => {
-      await auth.sendEmailCode(email);
+      await auth.sendEmailLink(email);
       setSent(true);
-      return `We sent a 6-digit code to ${email}. It can take a minute to arrive.`;
+      return `We sent a sign-in link to ${email}. Open it in this same browser; it can take a minute to arrive.`;
     });
-  };
-  const verify = (e: FormEvent) => {
-    e.preventDefault();
-    void run(() => auth.verifyEmailCode(email, code));
   };
 
   return (
@@ -112,18 +107,9 @@ function EmailCodeForm() {
         <label className="block text-sm text-white/70">Email
           <input className={`${input} mt-1`} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
-        <button className={sent ? secondary : primary} disabled={busy} type="submit">{sent ? 'Send a new code' : 'Email me a code'}</button>
+        <button className={sent ? secondary : primary} disabled={busy} type="submit">{sent ? 'Send a new link' : 'Email me a sign-in link'}</button>
       </form>
-      {sent && (
-        <form onSubmit={verify} className="space-y-3">
-          <label className="block text-sm text-white/70">6-digit code
-            <input className={`${input} mt-1 tracking-[0.4em]`} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}"
-              maxLength={6} required value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
-          </label>
-          <button className={primary} disabled={busy || code.length !== 6} type="submit">Sign in</button>
-        </form>
-      )}
-      <p className="text-xs text-white/50">For existing accounts only. Supabase&apos;s built-in email sends just a few messages per hour, so prefer password sign-in for everyday use.</p>
+      <p className="text-xs text-white/50">For existing accounts only. Supabase&apos;s free built-in email sends just 2 messages per hour, so prefer password sign-in for everyday use.</p>
       {error && <Message kind="error">{error}</Message>}
       {info && <Message kind="info">{info}</Message>}
     </div>
@@ -131,7 +117,7 @@ function EmailCodeForm() {
 }
 
 function SignInCard() {
-  const [method, setMethod] = useState<'password' | 'code'>('password');
+  const [method, setMethod] = useState<'password' | 'link'>('password');
   const tab = (m: typeof method, label: string) => (
     <button type="button" role="tab" aria-selected={method === m} onClick={() => setMethod(m)}
       className={`rounded-md px-3 py-1.5 text-sm ${method === m ? 'bg-violet-500/20 text-violet-100' : 'text-white/60 hover:text-white'}`}>
@@ -143,8 +129,8 @@ function SignInCard() {
       <p className="mb-4 text-sm text-white/60">
         Signing in keeps your progress in sync across devices. Anything you did while signed out is added to your account.
       </p>
-      <div role="tablist" className="mb-4 flex gap-1">{tab('password', 'Password')}{tab('code', 'Email code')}</div>
-      {method === 'password' ? <PasswordForm /> : <EmailCodeForm />}
+      <div role="tablist" className="mb-4 flex gap-1">{tab('password', 'Password')}{tab('link', 'Email link')}</div>
+      {method === 'password' ? <PasswordForm /> : <EmailLinkForm />}
     </Card>
   );
 }

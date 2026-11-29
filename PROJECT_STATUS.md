@@ -3,8 +3,7 @@
 _Last updated: 2026-11-29 by the lead (Claude)_
 
 ## Current phase
-**Phase 0 is done; Phase 1 (hosted foundation) is in progress.** Curriculum and
-media research is running in parallel.
+**Phase 1 (hosted foundation) is nearly done.** Workstreams A, C, D and E are merged. Supabase is live. B (learning engine and content) is still running.
 
 ## Done
 - Environment checked: Git 2.55, gh (logged in as DSWYa), Node 24.21, pnpm
@@ -31,12 +30,11 @@ media research is running in parallel.
 | F: Research & curriculum | agent | `MEDIA_WISHLIST.md`, `docs/research/curriculum.md` | (main, docs only) |
 
 ## Blockers and owner actions
-- **Supabase project:** the owner has an old project ("DSWYa's Project", a trip
-  planner schema) that can be wiped. The lead will confirm before running
-  anything destructive.
-- After the first deploy, the owner needs to set the Actions variables
-  `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (the lead can do this
-  with gh once the key is known).
+- Supabase: the old trip-planner project was wiped on 2026-11-29 with the owner's
+  explicit approval (no backup, at the owner's choice). SHIZEN migrations are applied and the
+  pgTAP RLS suite (291 tests) passes in CI. Anonymous access is denied.
+- **Owner:** create your account in the app, then turn off sign-ups in the Supabase dashboard.
+- Free-plan limit: no custom email templates, so sign-in is by password or email link.
 
 ## Architecture decisions
 - ADR 0001: local-first PWA on GitHub Pages and Supabase. Public repo, RLS,
@@ -44,8 +42,8 @@ media research is running in parallel.
 - ADR 0002: curriculum lives as static JSON content with stable ids.
 - ADR 0003 (proposed): tokenizer is lexicon longest-match in the browser, plus
   optional lindera-wasm, plus SudachiPy locally.
-- Auth: email + password and email OTP codes. The built-in SMTP allows only
-  2 emails per hour, so magic links are avoided.
+- Auth: email + password (main method), plus a PKCE email link. The Free plan blocks custom
+  templates, so OTP codes are unavailable. The built-in SMTP allows 2 emails per hour.
 
 ## Next priorities
 1. Integrate the workstreams and deploy the first milestone: a live site with

@@ -107,6 +107,14 @@ export async function sendEmailCode(email: string): Promise<void> {
   if (error) throw friendly(error);
 }
 
+/** Email a sign-in link (PKCE; must be opened in the same browser). Works with the default Free-plan template. */
+export async function sendEmailLink(email: string): Promise<void> {
+  const emailRedirectTo = `${window.location.origin}${import.meta.env.BASE_URL}auth`;
+  const { error } = await client().auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo } });
+  if (error) throw friendly(error);
+}
+
+/** Only usable when a custom SMTP template includes {{ .Token }}. */
 export async function verifyEmailCode(email: string, token: string): Promise<void> {
   const { error } = await client().auth.verifyOtp({ email, token: token.trim(), type: 'email' });
   if (error) throw friendly(error);
@@ -127,11 +135,12 @@ export interface UseAuth extends AuthState {
   signUpWithPassword: typeof signUpWithPassword;
   signInWithPassword: typeof signInWithPassword;
   sendEmailCode: typeof sendEmailCode;
+  sendEmailLink: typeof sendEmailLink;
   verifyEmailCode: typeof verifyEmailCode;
   signOut: typeof signOut;
 }
 
-const actions = { signUpWithPassword, signInWithPassword, sendEmailCode, verifyEmailCode, signOut };
+const actions = { signUpWithPassword, signInWithPassword, sendEmailCode, sendEmailLink, verifyEmailCode, signOut };
 
 export function useAuth(): UseAuth {
   useEffect(() => { initAuth(); }, []);

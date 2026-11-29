@@ -1,5 +1,19 @@
 # Supabase setup (owner / lead checklist)
 
+> **Status 2026-11-29:** done. The project `ujqmkdfarrfzyzwrzwaq` was wiped with the
+> owner's approval (`db reset --remote`), and the three migrations are applied. Auth
+> settings were pushed from `backend/supabase/config.jsonc`: site URL, redirect URLs,
+> confirm-email off, minimum password length 8. The repo variables are set.
+> Remaining owner steps: (1) create your account in the app, then (2) turn off
+> "Allow new users to sign up" in the dashboard (Authentication → Sign In / Providers).
+> Two empty leftover storage buckets (`avatars`, `whiteboard`) can be deleted in
+> Dashboard → Storage. Deleting them through SQL is blocked, and the CLI cannot delete buckets.
+>
+> **Correction:** custom email templates are **not available on the Free plan**
+> without custom SMTP. That means the 6-digit-code email below cannot be set up. The app
+> offers **email + password**, plus an **email sign-in link** that uses the default
+> template and must be opened in the same browser.
+
 SHIZEN runs fully without Supabase. With no `VITE_SUPABASE_URL` /
 `VITE_SUPABASE_PUBLISHABLE_KEY`, it works in local-only mode: data stays in the
 browser and the Account page says that sync isn't set up. These steps turn on
