@@ -1,0 +1,12 @@
+{
+  "name": "shizen",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @shizen/frontend dev",
+    "build": "pnpm --filter @shizen/frontend build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "packageManager": "pnpm@11.24.0"
+}

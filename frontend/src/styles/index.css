@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+/* Design tokens are owned by the UI workstream (Agent A). */
+:root { color-scheme: dark; }
+body { background: #0b0a10; color: #ece9f5; }

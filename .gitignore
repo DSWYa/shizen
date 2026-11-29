@@ -1,0 +1,33 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# secrets
+.env
+.env.*
+!.env.example
+backend/supabase/.temp/
+backend/supabase/.branches/
+
+# local media & generated artifacts — never commit
+media/**
+!media/**/.gitkeep
+!media/README.md
+generated/**
+!generated/**/.gitkeep
+
+# python
+__pycache__/
+.venv/
+*.pyc
+
+# playwright
+test-results/
+playwright-report/

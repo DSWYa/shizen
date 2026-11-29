@@ -1,0 +1,25 @@
+{
+  "name": "@shizen/engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ts-fsrs": "^6.0.1",
+    "wanakana": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/wanakana": "^5.3.0",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
