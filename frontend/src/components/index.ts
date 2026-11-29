@@ -15,3 +15,4 @@ export { SyncStatusIndicator, type SyncState, type SyncStatusProps } from './Syn
 export { TabPanel, Tabs, type TabItem } from './Tabs';
 export { REGISTER_INFO } from './register-info';
 export { Pill, ProvenanceBadge, RegisterTag, type PillTone } from './Tag';
+export { HandwritingCanvas, type HandwritingCanvasProps, type Stroke, type Pt } from './HandwritingCanvas';

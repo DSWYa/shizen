@@ -98,6 +98,18 @@ export function LearnPage() {
         </div>
       </fieldset>
 
+      <ButtonLink
+        to="/learn/kana"
+        variant="secondary"
+        className="mb-6 flex h-auto w-full items-center justify-start gap-4 px-4 py-3 text-left whitespace-normal"
+      >
+        <span lang="ja" aria-hidden="true" className="font-hand text-3xl text-fuji-300">ぬ</span>
+        <span>
+          <span className="block font-medium text-washi-50">Kana handwriting</span>
+          <span className="block text-sm font-normal text-washi-400">Write kana from memory and compare with the model. A few minutes, any time.</span>
+        </span>
+      </ButtonLink>
+
       {!plan ? (
         <p className="py-12 text-center text-washi-400">Planning your lesson…</p>
       ) : plan.steps.length === 0 ? (

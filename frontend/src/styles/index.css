@@ -58,6 +58,8 @@
   --color-beni-900: #3d1520;
 
   --font-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+  /* Textbook-style handwriting forms: the shapes learners should copy (not gothic UI glyphs). */
+  --font-hand: 'Klee One', 'YuKyokasho', 'UD Digi Kyokasho N-R', 'Shippori Mincho B1', serif;
   --font-mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
 
   /* Type scale (major third from 16px) */
