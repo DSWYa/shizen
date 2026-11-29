@@ -3,7 +3,7 @@
 _Last updated: 2026-11-29 by the lead (Claude)_
 
 ## Current phase
-**Phase 1 (hosted foundation) is nearly done.** Workstreams A, C, D and E are merged. Supabase is live. B (learning engine and content) is still running.
+**Phase 1 is done; Phase 2 content is seeded.** All workstreams (A–F) are merged into `main` and deployed. Supabase is live. Next is Phase 3: the daily lesson flow (Learn), which introduces items into review.
 
 ## Done
 - Environment checked: Git 2.55, gh (logged in as DSWYa), Node 24.21, pnpm
@@ -45,8 +45,15 @@ _Last updated: 2026-11-29 by the lead (Claude)_
 - Auth: email + password (main method), plus a PKCE email link. The Free plan blocks custom
   templates, so OTP codes are unavailable. The built-in SMTP allows 2 emails per hour.
 
+## Known gaps (2026-11-29)
+- Learn (the daily lesson) isn't built yet. Until it is, nothing enters `review_schedule`, so Review stays empty.
+- Content covers milestones 1–2 (110 words, 212 generated sentences, 5 scenarios, 208 kana). No native speaker has reviewed it yet.
+- The main JS chunk is about 770 KB raw. Code-splitting supabase/ts-fsrs is a later optimisation.
+- There is no screen yet for reviewing sync conflicts (the count is shown on the Account page).
+- Contract requests from B are still open: document the `AnswerCheck` span offsets, `autoChecked`, `KanjiInfo.notes` and `Sentence` source.
+
 ## Next priorities
-1. Integrate the workstreams and deploy the first milestone: a live site with
-   auth and saving and loading data.
-2. Seed content for milestones 1–2 and the kana set.
-3. Daily lesson flow (Phase 3) on top of the engine.
+1. Phase 3: the daily lesson flow in `features/learn`, with the three modes. It uses `selectNewItems` → introduce → exercises → creates `review_schedule` rows.
+2. Kana handwriting canvas (Phase 6, pulled forward because the learner needs it): `handwriting` skill, self-check.
+3. Conversation scenarios UI, using `checkScenarioResponse`.
+4. Native-speaker review of the content, and expanding it to milestones 3–4.
