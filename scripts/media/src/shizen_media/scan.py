@@ -20,6 +20,7 @@ class MediaEntry:
     subtitles: list[str] = field(default_factory=list)
     transcripts: list[str] = field(default_factory=list)
     bundles: list[str] = field(default_factory=list)
+    proxies: list[str] = field(default_factory=list)
 
 
 def _belongs(candidate: Path, stem: str) -> bool:
@@ -43,6 +44,13 @@ def scan(ws: Workspace) -> tuple[list[MediaEntry], list[str]]:
             continue
         stem = p.stem
         own_subs = [s for s in subs if s.parent == p.parent and _belongs(s, stem)]
+        # Outputs mirror the media folder (generated/bundles/anime/show/ep01…), see Workspace.mirror.
+        sub_dir = p.parent.relative_to(ws.media)
+
+        def outputs(base: Path) -> list[str]:
+            d = base / sub_dir
+            return [ws.rel(g) for g in generated if g.is_file() and g.parent == d and _belongs(g, stem) and ".part." not in g.name]
+
         claimed.update(own_subs)
         entries.append(
             MediaEntry(
@@ -50,8 +58,9 @@ def scan(ws: Workspace) -> tuple[list[MediaEntry], list[str]]:
                 kind="video" if ext in VIDEO_EXTS else "audio",
                 size_bytes=p.stat().st_size,
                 subtitles=[ws.rel(s) for s in own_subs],
-                transcripts=[ws.rel(g) for g in generated if g.parent == ws.transcripts and _belongs(g, stem)],
-                bundles=[ws.rel(g) for g in generated if g.parent == ws.bundles and _belongs(g, stem)],
+                transcripts=outputs(ws.transcripts),
+                bundles=outputs(ws.bundles),
+                proxies=outputs(ws.proxies),
             )
         )
     orphans = [ws.rel(s) for s in subs if s not in claimed]

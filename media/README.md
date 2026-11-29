@@ -13,14 +13,17 @@ stores the transcript text and timestamps, and plays clips straight from your fi
    ```
    If you have a Japanese subtitle file for an episode, put it next to it with the same
    name: `ep01.ja.srt` (or `.ass` / `.vtt`). It's more accurate than speech recognition.
-2. Tell Claude the episodes are in. For each one, Claude runs the local tool
-   (`scripts/media`):
+2. Tell Claude the episodes are in, or run it yourself from the repo root:
+   `uv run --project scripts/media shizen-media process media/anime/polar-bear-cafe`
+   (`--dry-run` first shows what it will do). For each episode it skips anything already
+   done, then:
    - **transcribe:** only when there's no Japanese subtitle file. Uses faster-whisper
      large-v3-turbo on the CPU, roughly 15–25 min per 24-min episode. The output is a
      *machine transcript* and SHIZEN labels it that way.
    - **tokenize:** splits the Japanese into words (SudachiPy) and writes
-     `generated/bundles/<episode>.shizen.json`.
-   - **proxy:** writes a small browser-friendly copy to `generated/proxies/`. Many
+     `generated/bundles/anime/<show>/<episode>.shizen.json`. An English subtitle file
+     next to the episode is ignored.
+   - **proxy:** writes a small browser-friendly copy to `generated/proxies/anime/<show>/`. Many
      downloads use HEVC/x265 video or FLAC audio, which browsers can't play.
 3. In SHIZEN: **Media → Add media**. Enter the title and episode, choose the
    `.shizen.json` bundle as the transcript, and attach the video, preferably the proxy `.mp4`.

@@ -8,6 +8,7 @@ own or are allowed to access. Do not break DRM.
 | Command | What it does | Needs |
 |---|---|---|
 | `scan` | Lists media files in `media/` and the subtitle, transcript and bundle files that match them | nothing |
+| `process [paths…]` | For every episode under the paths (default all of `media/`): tokenizes its Japanese subtitle file, or transcribes it with large-v3-turbo when there is none (reusing an earlier transcript), then makes the proxy. Skips finished work; `--dry-run` only reports | the `tokenize` and `transcribe` extras, FFmpeg |
 | `transcribe <file>` | Runs faster-whisper and writes `generated/transcripts/<name>.<model>.srt` and `.json` | `transcribe` extra and a model download |
 | `tokenize <subtitle\|transcript.json>` | Runs SudachiPy and writes `generated/bundles/<name>.shizen.json` for the web app to import | `tokenize` extra (or `--no-sudachi`) |
 | `clip <file> --start S --end S` | Cuts a short clip with FFmpeg into `generated/clips/`. Clips are cached by a hash and only made when you ask | FFmpeg on PATH |
@@ -31,9 +32,11 @@ If a dependency has no wheel for your Python version yet, pin an older one with
 
 ```sh
 uv run --project scripts/media shizen-media scan
+uv run --project scripts/media shizen-media process media/anime/show --dry-run
+uv run --project scripts/media shizen-media process media/anime/show
 uv run --project scripts/media shizen-media tokenize media/anime/show/ep01.ja.srt
 uv run --project scripts/media shizen-media transcribe media/podcast/ep5.mp3 --model small
-uv run --project scripts/media shizen-media tokenize generated/transcripts/ep5.small.json
+uv run --project scripts/media shizen-media tokenize generated/transcripts/podcast/ep5.small.json
 uv run --project scripts/media shizen-media clip media/anime/show/ep01.mkv --start 83.2 --end 89.0
 uv run --project scripts/media shizen-media proxy media/anime/show/ep01.mkv
 uv run --project scripts/media shizen-media transcribe media/anime/show/ep01.mkv --model large-v3-turbo
@@ -41,7 +44,9 @@ uv run --project scripts/media shizen-media transcribe media/anime/show/ep01.mkv
 
 Paths can be relative to the current folder or to the repo root. The tool
 refuses to read input from outside `media/` (or `generated/` for `tokenize`)
-and refuses to write anywhere except `generated/`. Use `--root` to point at a
+and refuses to write anywhere except `generated/`. Outputs mirror the folder
+under `media/` (`media/anime/show/ep01.mkv` → `generated/bundles/anime/show/…`), so
+episodes with the same file name in different shows never overwrite each other. Use `--root` to point at a
 different checkout.
 
 To import a bundle, open SHIZEN, go to **Media → Add media** and choose the

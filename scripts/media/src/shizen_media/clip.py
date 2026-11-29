@@ -47,7 +47,7 @@ def make_clip(
     exe = ffmpeg or shutil.which("ffmpeg")
     if not exe:
         raise ClipError("FFmpeg not found on PATH.")
-    out_dir = ws.output_dir(ws.clips)
+    out_dir = ws.mirror(ws.clips, media)
     out = out_dir / f"{media.stem}.{clip_key(media, start, end, audio_only)}.{'m4a' if audio_only else 'mp4'}"
     if out.exists() and out.stat().st_size > 0:
         return out, True
@@ -78,7 +78,7 @@ def make_proxy(ws: Workspace, media: Path, *, height: int = 480, ffmpeg: str | N
         raise ClipError("FFmpeg not found on PATH.")
     st = media.stat()
     key = hashlib.sha256(f"{media.name}|{st.st_size}|{st.st_mtime_ns}|{height}|proxy-v1".encode()).hexdigest()[:12]
-    out = ws.output_dir(ws.proxies) / f"{media.stem}.{key}.mp4"
+    out = ws.mirror(ws.proxies, media) / f"{media.stem}.{key}.mp4"
     if out.exists() and out.stat().st_size > 0:
         return out, True
     tmp = out.with_name(out.stem + ".part.mp4")

@@ -65,7 +65,7 @@ def transcribe_file(
                 "no_speech_prob": getattr(s, "no_speech_prob", None),
             }
         )
-    out_dir = ws.output_dir(ws.transcripts)
+    out_dir = ws.mirror(ws.transcripts, media_path)
     stem = f"{media_path.stem}.{model_size}"
     srt_path = out_dir / f"{stem}.srt"
     json_path = out_dir / f"{stem}.json"

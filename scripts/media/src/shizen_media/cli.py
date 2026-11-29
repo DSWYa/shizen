@@ -31,7 +31,7 @@ def _cmd_scan(ws: Workspace, args: argparse.Namespace) -> int:
         return 0
     for e in entries:
         print(f"{e.path}  [{e.kind}, {e.size_bytes / 1e6:.1f} MB]")
-        for label, items in (("subtitles", e.subtitles), ("transcripts", e.transcripts), ("bundles", e.bundles)):
+        for label, items in (("subtitles", e.subtitles), ("transcripts", e.transcripts), ("bundles", e.bundles), ("proxies", e.proxies)):
             for item in items:
                 print(f"    {label[:-1]}: {item}")
         if not e.subtitles and not e.transcripts:
@@ -55,6 +55,13 @@ def _cmd_transcribe(ws: Workspace, args: argparse.Namespace) -> int:
 
 def _cmd_tokenize(ws: Workspace, args: argparse.Namespace) -> int:
     src = ws.resolve_input(args.file, allow_generated=True)
+    out, n, tokenizer_name = _tokenize_to_bundle(ws, src, mode=args.mode, dict_name=args.dict, sudachi=not args.no_sudachi)
+    print(f"Wrote {ws.rel(out)} ({n} segments, {tokenizer_name or 'untokenized: the app links in-browser'})")
+    print("Import it in SHIZEN: Media → Add media → choose this .shizen.json file.")
+    return 0
+
+
+def _tokenize_to_bundle(ws: Workspace, src: Path, *, mode: str = "C", dict_name: str = "core", sudachi: bool = True) -> tuple[Path, int, str | None]:
     machine = False
     if src.suffix.lower() == ".json":
         segments, source_name = load_whisper_json(src)
@@ -63,14 +70,86 @@ def _cmd_tokenize(ws: Workspace, args: argparse.Namespace) -> int:
         segments, fmt = parse_subtitles(src.read_text(encoding="utf-8-sig", errors="replace"), src.name)
         source_name = src.name
     tokenizer_name = None
-    if not args.no_sudachi:
-        tokenize, tokenizer_name = sudachi_tokenizer(args.mode, args.dict)
+    if sudachi:
+        tokenize, tokenizer_name = sudachi_tokenizer(mode, dict_name)
         segments = tokenize_segments(segments, tokenize)
     bundle = build_bundle(segments, source_file=source_name, source_format=fmt, tokenizer=tokenizer_name, machine_transcript=machine)
-    out = write_bundle(bundle, ws.output_dir(ws.bundles), Path(source_name).stem if fmt != "whisper" else src.stem)
-    print(f"Wrote {ws.rel(out)} ({len(segments)} segments, {tokenizer_name or 'untokenized: the app links in-browser'})")
-    print("Import it in SHIZEN: Media → Add media → choose this .shizen.json file.")
-    return 0
+    out = write_bundle(bundle, ws.mirror(ws.bundles, src), Path(source_name).stem if fmt != "whisper" else src.stem)
+    return out, len(segments), tokenizer_name
+
+
+_JA_TAGS = (".ja.", ".jp.", ".jpn.", "_ja.", "_jp.", "-ja.", "-jp.", ".japanese.")
+
+
+def _looks_japanese(path: Path) -> bool:
+    """True when most letters in the file are kana or kanji (an English .srt beside the episode is not)."""
+    text = path.read_text(encoding="utf-8-sig", errors="replace")[:20000]
+    letters = [c for c in text if c.isalpha()]
+    if not letters:
+        return False
+    ja = sum(1 for c in letters if "぀" <= c <= "ヿ" or "一" <= c <= "鿿")
+    return ja / len(letters) > 0.3
+
+
+def _pick_subtitle(ws: Workspace, subs: list[str]) -> Path | None:
+    paths = [ws.root / s for s in subs]
+    tagged = [p for p in paths if any(t in p.name.lower() for t in _JA_TAGS)]
+    for p in tagged + [p for p in paths if p not in tagged]:
+        if p.suffix.lower() != ".txt" and _looks_japanese(p):
+            return p
+    return None
+
+
+def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
+    """Everything an episode needs before import, skipping work that is already done."""
+    entries, _ = scan(ws)
+    if args.paths:
+        wanted = [(ws.root / p).resolve() if not Path(p).is_absolute() else Path(p).resolve() for p in args.paths]
+        cwd_wanted = [(Path.cwd() / p).resolve() for p in args.paths]
+        targets = wanted + cwd_wanted
+        entries = [e for e in entries if any((ws.root / e.path).resolve().is_relative_to(t) for t in targets)]
+    if not entries:
+        print("No media found there. Put episodes under media/ (see media/README.md).")
+        return 0
+    ready: list[tuple[str, str, str | None]] = []
+    failed = 0
+    for i, e in enumerate(entries, 1):
+        media = ws.root / e.path
+        print(f"[{i}/{len(entries)}] {e.path}")
+        try:
+            sub = _pick_subtitle(ws, e.subtitles)
+            if sub is not None:
+                source, note = sub, f"Japanese subtitles ({sub.name})"
+            else:
+                tdir = ws.transcripts / Path(e.path).parent.relative_to("media")
+                existing = tdir / f"{media.stem}.{args.model}.json"
+                if existing.is_file() and not args.retranscribe:
+                    source, note = existing, f"existing machine transcript ({args.model})"
+                elif args.dry_run:
+                    source, note = existing, f"would transcribe with {args.model}"
+                else:
+                    print(f"    transcribing with {args.model} on {args.device} (slow on CPU: roughly real time or longer)…")
+                    _, source = transcribe_file(ws, media, model_size=args.model, device=args.device, compute_type=args.compute_type)
+                    note = f"machine transcript ({args.model})"
+            print(f"    text: {note}")
+            if args.dry_run:
+                continue
+            bundle, n, _tok = _tokenize_to_bundle(ws, source, sudachi=not args.no_sudachi)
+            print(f"    bundle: {ws.rel(bundle)} ({n} lines)")
+            proxy = None
+            if e.kind == "video" and not args.no_proxy:
+                out, cached = make_proxy(ws, media)
+                proxy = ws.rel(out)
+                print(f"    video copy: {proxy}{' (already made)' if cached else ''}")
+            ready.append((e.path, ws.rel(bundle), proxy))
+        except (ClipError, SudachiUnavailable, WhisperUnavailable, ValueError, OSError) as exc:
+            failed += 1
+            print(f"    failed: {exc}", file=sys.stderr)
+    if ready:
+        print("\nReady to import (SHIZEN → Media → Add media):")
+        for path, bundle, proxy in ready:
+            print(f"  {path}\n    transcript: {bundle}" + (f"\n    video:      {proxy}" if proxy else ""))
+    return 1 if failed else 0
 
 
 def _cmd_clip(ws: Workspace, args: argparse.Namespace) -> int:
@@ -125,6 +204,16 @@ def build_parser() -> argparse.ArgumentParser:
     x.add_argument("file")
     x.add_argument("--height", type=int, default=480, help="max video height (default 480)")
     x.set_defaults(func=_cmd_proxy)
+    pr = sub.add_parser("process", help="transcribe (if no Japanese subtitles), tokenize and proxy every episode under PATH")
+    pr.add_argument("paths", nargs="*", help="folders or files under media/ (default: all of media/)")
+    pr.add_argument("--model", default="large-v3-turbo", choices=MODEL_SIZES)
+    pr.add_argument("--device", default="cpu", choices=("cpu", "cuda", "auto"))
+    pr.add_argument("--compute-type", default="int8")
+    pr.add_argument("--retranscribe", action="store_true", help="ignore an existing machine transcript")
+    pr.add_argument("--no-proxy", action="store_true", help="skip the browser-friendly video copy")
+    pr.add_argument("--no-sudachi", action="store_true")
+    pr.add_argument("--dry-run", action="store_true", help="only say what would be done")
+    pr.set_defaults(func=_cmd_process)
     return p
 
 

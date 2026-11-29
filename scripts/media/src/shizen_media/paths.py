@@ -73,6 +73,22 @@ class Workspace:
         sub.mkdir(parents=True, exist_ok=True)
         return sub
 
+    def mirror(self, sub: Path, src: Path) -> Path:
+        """Output folder under `sub` that mirrors where `src` lives, so media/anime/show-a/ep01.mkv
+        and media/anime/show-b/ep01.mkv never write the same file. A source already under
+        generated/<x>/ (e.g. a transcript) mirrors its path below generated/<x>/."""
+        src = src.resolve()
+        rel = Path()
+        media = self.media.resolve()
+        if src.is_relative_to(media):
+            rel = src.parent.relative_to(media)
+        else:
+            gen = self.generated.resolve()
+            if src.is_relative_to(gen):
+                parts = src.parent.relative_to(gen).parts
+                rel = Path(*parts[1:]) if len(parts) > 1 else Path()
+        return self.output_dir(sub / rel)
+
     def rel(self, path: Path) -> str:
         """Repo-relative POSIX path for display / JSON."""
         try:

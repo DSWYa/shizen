@@ -39,7 +39,7 @@ def test_tokenize_without_sudachi_writes_bundle(ws):
     src = ws.media / "anime" / "show" / "ep01.ja.srt"
     src.write_bytes(SRT.encode("utf-8"))
     assert run(ws, "tokenize", str(src), "--no-sudachi") == 0
-    bundle = json.loads((ws.bundles / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
+    bundle = json.loads((ws.bundles / "anime" / "show" / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
     assert bundle["kind"] == "shizen-media-bundle" and bundle["version"] == 1
     assert bundle["source"] == {"file": "ep01.ja.srt", "format": "srt"}
     assert bundle["machine_transcript"] is False
@@ -91,7 +91,7 @@ def test_tokenize_with_real_sudachi(ws):
     src = ws.media / "anime" / "show" / "ep01.ja.srt"
     src.write_bytes(SRT.encode("utf-8"))
     assert run(ws, "tokenize", str(src)) == 0
-    bundle = json.loads((ws.bundles / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
+    bundle = json.loads((ws.bundles / "anime" / "show" / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
     seg = bundle["segments"][1]
     assert "".join(t["surface"] for t in seg["tokens"]) == seg["text"]
     assert any(t.get("lemma") == "食べる" for t in seg["tokens"])
@@ -116,7 +116,7 @@ def test_transcribe_with_fake_model(ws):
     assert data["machine_transcript"] is True and len(data["segments"]) == 1
     # The transcript JSON can be turned into a bundle flagged as a machine transcript.
     assert run(ws, "tokenize", str(js), "--no-sudachi") == 0
-    bundle = json.loads((ws.bundles / "ep02.tiny.shizen.json").read_text(encoding="utf-8"))
+    bundle = json.loads((ws.bundles / "anime" / "show" / "ep02.tiny.shizen.json").read_text(encoding="utf-8"))
     assert bundle["source"] == {"file": "ep02.mp4", "format": "whisper"} and bundle["machine_transcript"] is True
 
 
@@ -170,3 +170,38 @@ def test_proxy_makes_browser_friendly_copy_with_same_timeline(ws):
         dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
                              capture_output=True, text=True, check=True).stdout
         assert abs(float(dur) - 3.0) < 0.3
+
+
+def test_same_episode_name_in_two_shows_does_not_collide(ws):
+    for show in ("show", "other"):
+        d = ws.media / "anime" / show
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "ep01.ja.srt").write_bytes(SRT.replace("おはよう", show).encode("utf-8"))
+        assert run(ws, "tokenize", str(d / "ep01.ja.srt"), "--no-sudachi") == 0
+    a = json.loads((ws.bundles / "anime" / "show" / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
+    b = json.loads((ws.bundles / "anime" / "other" / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
+    assert a["segments"][0]["text"].startswith("show") and b["segments"][0]["text"].startswith("other")
+
+
+def test_process_prefers_japanese_subtitles_and_skips_english(ws, capsys):
+    d = ws.media / "anime" / "show"
+    (d / "ep01.mkv").write_bytes(b"\0" * 10)
+    (d / "ep01.en.srt").write_bytes(b"1\n00:00:01,000 --> 00:00:02,000\nGood morning!\n")
+    (d / "ep01.srt").write_bytes(SRT.encode("utf-8"))  # untagged but Japanese
+    assert run(ws, "process", "media/anime/show", "--no-proxy", "--no-sudachi") == 0
+    out = capsys.readouterr().out
+    assert "Japanese subtitles (ep01.srt)" in out
+    bundle = json.loads((ws.bundles / "anime" / "show" / "ep01.shizen.json").read_text(encoding="utf-8"))
+    assert bundle["segments"][0]["text"] == "おはよう！"
+    assert "Ready to import" in out
+    # The scan lists the bundle against the episode.
+    assert run(ws, "scan", "--json") == 0
+    entry = json.loads(capsys.readouterr().out)["media"][0]
+    assert entry["bundles"] == ["generated/bundles/anime/show/ep01.shizen.json"]
+
+
+def test_process_dry_run_without_subtitles_says_it_would_transcribe(ws, capsys):
+    (ws.media / "anime" / "show" / "ep03.mp4").write_bytes(b"\0")
+    assert run(ws, "process", "--dry-run") == 0
+    assert "would transcribe with large-v3-turbo" in capsys.readouterr().out
+    assert not ws.bundles.exists()
