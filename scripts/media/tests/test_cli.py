@@ -1,0 +1,150 @@
+import json
+import shutil
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from conftest import SRT
+
+from shizen_media.cli import main
+from shizen_media.clip import ClipError, make_clip, parse_time
+from shizen_media.paths import PathError
+from shizen_media.tokens import tokenize_text
+from shizen_media.transcribe import transcribe_file
+
+
+def run(ws, *args):
+    return main(["--root", str(ws.root), *args])
+
+
+def test_scan_matches_subtitles(ws, capsys):
+    d = ws.media / "anime" / "show"
+    (d / "ep01.mkv").write_bytes(b"\0" * 10)
+    (d / "ep01.ja.srt").write_bytes(SRT.encode("utf-8"))
+    (d / "ep010.srt").write_bytes(SRT.encode("utf-8"))  # must not match ep01
+    assert run(ws, "scan", "--json") == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["media"][0]["path"] == "media/anime/show/ep01.mkv"
+    assert out["media"][0]["subtitles"] == ["media/anime/show/ep01.ja.srt"]
+    assert out["orphan_subtitles"] == ["media/anime/show/ep010.srt"]
+
+
+def test_scan_empty(ws, capsys):
+    assert run(ws, "scan") == 0
+    assert "No media found" in capsys.readouterr().out
+
+
+def test_tokenize_without_sudachi_writes_bundle(ws):
+    src = ws.media / "anime" / "show" / "ep01.ja.srt"
+    src.write_bytes(SRT.encode("utf-8"))
+    assert run(ws, "tokenize", str(src), "--no-sudachi") == 0
+    bundle = json.loads((ws.bundles / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
+    assert bundle["kind"] == "shizen-media-bundle" and bundle["version"] == 1
+    assert bundle["source"] == {"file": "ep01.ja.srt", "format": "srt"}
+    assert bundle["machine_transcript"] is False
+    assert bundle["segments"][0] == {"idx": 0, "start_ms": 1000, "end_ms": 3500, "text": "おはよう！", "speaker": "太郎", "tokens": None}
+
+
+def test_refuses_paths_outside_media(ws, tmp_path, capsys):
+    outside = tmp_path / "secret.srt"
+    outside.write_bytes(SRT.encode("utf-8"))
+    assert run(ws, "tokenize", str(outside), "--no-sudachi") == 2
+    assert "outside media/" in capsys.readouterr().err
+    with pytest.raises(PathError):
+        ws.output_dir(tmp_path / "elsewhere")
+
+
+class FakeMorpheme:
+    def __init__(self, surface, reading, lemma, pos):
+        self._s, self._r, self._l, self._p = surface, reading, lemma, pos
+
+    def surface(self):
+        return self._s
+
+    def reading_form(self):
+        return self._r
+
+    def dictionary_form(self):
+        return self._l
+
+    def part_of_speech(self):
+        return [self._p, "*"]
+
+
+FAKE_DICT = {
+    "食べた": [FakeMorpheme("食べ", "タベ", "食べる", "動詞"), FakeMorpheme("た", "タ", "た", "助動詞")],
+    "食べる": [FakeMorpheme("食べる", "タベル", "食べる", "動詞")],
+    "うん": [FakeMorpheme("うん", "ウン", "うん", "感動詞")],
+}
+
+
+def test_tokenize_text_keeps_newlines_and_lemmas():
+    toks = tokenize_text("食べた\nうん", lambda t: FAKE_DICT.get(t, []))
+    assert "".join(t["surface"] for t in toks) == "食べた\nうん"
+    assert toks[0] == {"surface": "食べ", "reading": "たべ", "lemma": "食べる", "pos": "動詞", "lemma_reading": "たべる"}
+
+
+def test_tokenize_with_real_sudachi(ws):
+    pytest.importorskip("sudachipy")
+    pytest.importorskip("sudachidict_core")
+    src = ws.media / "anime" / "show" / "ep01.ja.srt"
+    src.write_bytes(SRT.encode("utf-8"))
+    assert run(ws, "tokenize", str(src)) == 0
+    bundle = json.loads((ws.bundles / "ep01.ja.shizen.json").read_text(encoding="utf-8"))
+    seg = bundle["segments"][1]
+    assert "".join(t["surface"] for t in seg["tokens"]) == seg["text"]
+    assert any(t.get("lemma") == "食べる" for t in seg["tokens"])
+    assert bundle["tokenizer"].startswith("sudachipy")
+
+
+def test_transcribe_with_fake_model(ws):
+    media = ws.media / "anime" / "show" / "ep02.mp4"
+    media.write_bytes(b"\0")
+    fake_segments = [SimpleNamespace(start=0.5, end=2.25, text=" こんにちは ", avg_logprob=-0.2, no_speech_prob=0.01),
+                     SimpleNamespace(start=3.0, end=4.0, text="  ", avg_logprob=-1, no_speech_prob=0.9)]
+
+    class FakeModel:
+        def transcribe(self, path, **kw):
+            assert kw["language"] == "ja"
+            return iter(fake_segments), SimpleNamespace(language="ja", duration=4.0)
+
+    srt, js = transcribe_file(ws, media, model_size="tiny", model_factory=lambda *a: FakeModel())
+    assert srt.name == "ep02.tiny.srt"
+    assert "00:00:00,500 --> 00:00:02,250\nこんにちは" in srt.read_text(encoding="utf-8")
+    data = json.loads(js.read_text(encoding="utf-8"))
+    assert data["machine_transcript"] is True and len(data["segments"]) == 1
+    # The transcript JSON can be turned into a bundle flagged as a machine transcript.
+    assert run(ws, "tokenize", str(js), "--no-sudachi") == 0
+    bundle = json.loads((ws.bundles / "ep02.tiny.shizen.json").read_text(encoding="utf-8"))
+    assert bundle["source"] == {"file": "ep02.mp4", "format": "whisper"} and bundle["machine_transcript"] is True
+
+
+def test_parse_time():
+    assert parse_time("12.5") == 12.5
+    assert parse_time("00:01:02,500") == 62.5
+    with pytest.raises(ClipError):
+        parse_time("soon")
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="FFmpeg not on PATH")
+def test_clip_with_generated_test_video(ws):
+    media = ws.media / "test.mp4"
+    subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=64x48:rate=10:duration=4",
+         "-f", "lavfi", "-i", "sine=frequency=440:duration=4", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", str(media)],
+        check=True,
+    )
+    out, cached = make_clip(ws, media, 1.0, 3.0)
+    assert not cached and out.parent == ws.clips and out.stat().st_size > 0
+    assert make_clip(ws, media, 1.0, 3.0) == (out, True)
+    audio, _ = make_clip(ws, media, 1.0, 3.0, audio_only=True)
+    assert audio.suffix == ".m4a"
+    if shutil.which("ffprobe"):
+        dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
+                             capture_output=True, text=True, check=True).stdout
+        assert abs(float(dur) - 2.0) < 0.3
+    with pytest.raises(ClipError):
+        make_clip(ws, media, 0, 60)
+    assert not list(Path(ws.clips).glob("*.part.*"))

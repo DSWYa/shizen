@@ -122,6 +122,16 @@ export function buildLemmaIndex(lexicon: readonly LexiconEntry[]) {
   };
 }
 
+const CONJUGATING = new Set(['動詞', '形容詞', '助動詞']);
+const TE_PARTICLES = new Set(['て', 'で', 'ちゃ', 'じゃ', 'たり', 'だり', 'ば']);
+
+/** Is `t` an auxiliary / conjunctive particle that continues the previous conjugating word? */
+function isConjugationTail(t: BundleToken, prevPos: string | undefined): boolean {
+  if (!prevPos || !CONJUGATING.has(prevPos)) return false;
+  if (t.pos === '助動詞') return true;
+  return t.pos === '助詞' && TE_PARTICLES.has(t.surface);
+}
+
 export interface BundleImport {
   segments: (ParsedSegment & { tokens: SentenceToken[] })[];
   /** Segments whose bundle tokens did not reproduce the text and were re-linked with the lexicon linker. */
@@ -143,13 +153,24 @@ export function importBundleSegments(bundle: MediaBundle, lexicon: readonly Lexi
       const nonDialogue = cleanCueText(s.text).nonDialogue;
       let tokens: SentenceToken[];
       if (s.tokens && s.tokens.map((t) => t.surface).join('') === s.text) {
-        tokens = s.tokens.map((t) => {
+        tokens = [];
+        let prevPos: string | undefined;
+        for (const t of s.tokens) {
           const vocabId = lookup(t.lemma, t.lemma_reading);
+          const prev = tokens[tokens.length - 1];
+          // Fold auxiliaries into the verb/adjective they conjugate (食べ+まし+た → 食べました),
+          // matching how the in-browser linker treats inflected forms.
+          if (prev && !vocabId && isConjugationTail(t, prevPos)) {
+            prev.surface += t.surface;
+            if (prev.reading !== undefined) prev.reading += kataToHira(t.reading ?? t.surface);
+            continue;
+          }
           const tok: SentenceToken = { surface: t.surface };
           if (t.reading) tok.reading = kataToHira(t.reading);
           if (vocabId) tok.vocabId = vocabId;
-          return tok;
-        });
+          tokens.push(tok);
+          prevPos = t.pos;
+        }
       } else {
         relinked++;
         tokens = linker.link(s.text);

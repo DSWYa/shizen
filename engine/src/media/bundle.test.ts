@@ -55,7 +55,8 @@ describe('importBundleSegments', () => {
     expect(segments[0]!.text).toBe('えきはどこ'); // sorted by start time
     expect(segments[0]!.tokens.filter((t) => t.vocabId).map((t) => t.vocabId)).toEqual(['v:eki', 'v:doko']);
     const linked = segments[1]!.tokens;
-    expect(linked.find((t) => t.surface === '食べ')).toEqual({ surface: '食べ', reading: 'たべ', vocabId: 'v:taberu' });
+    expect(linked.find((t) => t.vocabId === 'v:taberu')).toEqual({ surface: '食べました', reading: 'たべました', vocabId: 'v:taberu' });
+    expect(linked.map((t) => t.surface)).toEqual(['ラーメン', 'を', '食べました']);
     expect(linked.find((t) => t.surface === 'ラーメン')!.vocabId).toBe('v:ramen');
   });
 });
