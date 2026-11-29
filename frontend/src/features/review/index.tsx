@@ -1,5 +1,6 @@
-import { NotBuiltYet } from '../../components/NotBuiltYet';
+import { ReviewPage } from './ReviewPage';
 
+// Exercise wiring: see ./exercise-provider.tsx (INTEGRATION POINT).
 export function Page() {
-  return <NotBuiltYet title="Review" phase="Phase 4" />;
+  return <ReviewPage />;
 }
