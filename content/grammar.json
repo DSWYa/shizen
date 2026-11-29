@@ -1,0 +1,661 @@
+[
+  {
+    "id": "g:x-wa-y-desu",
+    "pattern": "N1 は N2 です",
+    "title": "Topic は … です (\"as for X, it is Y\")",
+    "explanation": "は (pronounced **wa**) marks what you are talking about; です ends the sentence politely. In real conversation the topic is often dropped when it is obvious: just **スミスです** (\"I'm Smith\").",
+    "variants": [
+      {
+        "form": "N2 です",
+        "from": "N1 は N2 です",
+        "register": [
+          "polite"
+        ],
+        "note": "Topic dropped: the most natural way to introduce yourself."
+      },
+      {
+        "form": "N1 は N2 だ / N2 (だ)",
+        "from": "N1 は N2 です",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain style among friends; だ is often dropped too."
+      },
+      {
+        "form": "N1 は N2 でございます",
+        "from": "N1 は N2 です",
+        "register": [
+          "service",
+          "humble"
+        ],
+        "note": "Very polite; you will hear it from staff. Recognise only."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:ja-nai-desu",
+    "pattern": "N じゃないです",
+    "title": "Negative: \"is not …\"",
+    "explanation": "Polite negative of です. **じゃないです** is the everyday spoken form. ではありません is the formal, written-style version.",
+    "variants": [
+      {
+        "form": "N じゃありません",
+        "from": "N ではありません",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite, slightly more formal than じゃないです."
+      },
+      {
+        "form": "N ではありません",
+        "register": [
+          "polite",
+          "written"
+        ],
+        "note": "Formal; common in writing and announcements."
+      },
+      {
+        "form": "N じゃない",
+        "from": "N じゃないです",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain style among friends."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:ka-question",
+    "pattern": "… ですか",
+    "title": "Yes/no questions with か",
+    "explanation": "Add か to a polite sentence to make it a question. In writing a ？ is common too, but か already does the job.",
+    "variants": [
+      {
+        "form": "… ？ (rising intonation)",
+        "from": "… ですか",
+        "register": [
+          "casual"
+        ],
+        "note": "Among friends: 学生？ with a rising tone, no か."
+      },
+      {
+        "form": "… ですか？",
+        "register": [
+          "polite"
+        ],
+        "note": "Same question with a question mark, common in messages."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:question-words",
+    "pattern": "なん／なに・どこ・どちら・どれ・いくつ・いくら + ですか",
+    "title": "Question words",
+    "explanation": "The question word sits where the answer will go: **これは何ですか** → これは**ラーメン**です. 何 is read **なん** before です, で, の and counters, and **なに** before が, を and most other words.",
+    "variants": [
+      {
+        "form": "なに？ / どこ？",
+        "from": "なんですか / どこですか",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain questions among friends."
+      },
+      {
+        "form": "どちら",
+        "from": "どこ / どっち",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite version of どこ (where) and どっち (which of two)."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self",
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:ka-question"
+    ],
+    "registers": [
+      "neutral",
+      "polite"
+    ]
+  },
+  {
+    "id": "g:wa-question-back",
+    "pattern": "N は？",
+    "title": "\"And …?\" / \"What about …?\" with は",
+    "explanation": "A topic with は and a rising tone is a complete question: **お名前は？** (your name?), **お仕事は？** (your job?), **田中さんは？** (and you, Tanaka-san?). Use it to ask the same question back.",
+    "variants": [
+      {
+        "form": "N はどうですか",
+        "register": [
+          "polite"
+        ],
+        "note": "A fuller version: \"how about N?\""
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "neutral",
+      "polite"
+    ]
+  },
+  {
+    "id": "g:no-possession",
+    "pattern": "N1 の N2",
+    "title": "の: \"N1's N2\" / \"N2 of N1\"",
+    "explanation": "の links two nouns: the first describes the second. **日本のアニメ** (Japanese anime), **英語のメニュー** (an English menu), **IT の会社** (an IT company).",
+    "variants": [],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:mo-also",
+    "pattern": "N も",
+    "title": "も: \"also, too\"",
+    "explanation": "も replaces は, が or を to mean \"also\": **私も学生です** (I'm a student too), **餃子も一つ** (one gyoza too). **私もです** on its own means \"me too\".",
+    "variants": [
+      {
+        "form": "私も！",
+        "from": "私もです",
+        "register": [
+          "casual"
+        ],
+        "note": "Casual \"me too\"."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:kara-kimashita",
+    "pattern": "PLACE から来ました",
+    "title": "\"I'm from …\" (came from)",
+    "explanation": "Literally \"I came from PLACE\". Learn it as a chunk for introductions. **〜からです** and **〜出身です** are equally natural.",
+    "variants": [
+      {
+        "form": "PLACE からです",
+        "from": "PLACE から来ました",
+        "register": [
+          "polite"
+        ],
+        "note": "Shorter and very common."
+      },
+      {
+        "form": "PLACE 出身です",
+        "register": [
+          "polite"
+        ],
+        "note": "Literally \"my origin is PLACE\"; also used for cities."
+      },
+      {
+        "form": "PLACE から来た",
+        "from": "PLACE から来ました",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain style."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:ga-suki-desu",
+    "pattern": "N が好きです",
+    "title": "\"I like N\"",
+    "explanation": "好き is an adjective, so the thing you like takes **が**, not を. Ask with **〜が好きですか** or **どんな〜が好きですか** (what kind of … do you like?).",
+    "variants": [
+      {
+        "form": "N、好きです",
+        "from": "N が好きです",
+        "register": [
+          "polite"
+        ],
+        "note": "が is often dropped in speech."
+      },
+      {
+        "form": "N が好き",
+        "from": "N が好きです",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain style among friends."
+      },
+      {
+        "form": "N が大好きです",
+        "register": [
+          "polite"
+        ],
+        "note": "\"I love N / I really like N\"."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:wo-shite-imasu",
+    "pattern": "JOB をしています",
+    "title": "\"I work as …\"",
+    "explanation": "Literally \"I am doing JOB\". Common for jobs: **エンジニアをしています**. You can also simply say **エンジニアです**.",
+    "variants": [
+      {
+        "form": "JOB をしてます",
+        "from": "JOB をしています",
+        "register": [
+          "polite",
+          "casual"
+        ],
+        "note": "い is dropped in normal speech; still polite with です/ます."
+      },
+      {
+        "form": "JOB です",
+        "register": [
+          "polite"
+        ],
+        "note": "Simpler and equally fine."
+      }
+    ],
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:kore-sore-are",
+    "pattern": "これ／それ／あれ",
+    "title": "This, that, that over there",
+    "explanation": "**これ**: near me. **それ**: near you, or the thing just mentioned. **あれ**: away from both of us. Pointing plus **これください** is enough to order almost anything.",
+    "variants": [
+      {
+        "form": "こちら／そちら／あちら",
+        "from": "これ／それ／あれ",
+        "register": [
+          "polite",
+          "service"
+        ],
+        "note": "Polite versions; staff say こちら constantly."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:wo-kudasai",
+    "pattern": "N をください",
+    "title": "\"N, please\" (asking for things)",
+    "explanation": "Ask for something by naming it and adding **ください**. In speech the を is very often dropped: **これください**, **お水ください**.",
+    "variants": [
+      {
+        "form": "N ください",
+        "from": "N をください",
+        "register": [
+          "polite"
+        ],
+        "note": "を dropped: the most common spoken form."
+      },
+      {
+        "form": "N をお願いします",
+        "register": [
+          "polite"
+        ],
+        "note": "Slightly softer; interchangeable when ordering."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:kore-sore-are"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:wo-onegaishimasu",
+    "pattern": "N をお願いします",
+    "title": "\"N, please\" with お願いします",
+    "explanation": "**お願いします** works for ordering, accepting offers and asking for the bill. It is slightly softer than ください. を is often dropped: **メニューお願いします**.",
+    "variants": [
+      {
+        "form": "N お願いします",
+        "from": "N をお願いします",
+        "register": [
+          "polite"
+        ],
+        "note": "を dropped in speech."
+      },
+      {
+        "form": "N ください",
+        "register": [
+          "polite"
+        ],
+        "note": "Also fine for ordering."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:counter-tsu",
+    "pattern": "N を NUMBER つ ください",
+    "title": "Counting things: 一つ〜十 (native counter)",
+    "explanation": "For most food and objects use **ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお**. The number usually goes **after を and before the verb**: **コーヒーを二つください**.",
+    "variants": [
+      {
+        "form": "N、NUMBER つ",
+        "from": "N を NUMBER つ ください",
+        "register": [
+          "polite"
+        ],
+        "note": "Minimal order: コーヒー、二つ."
+      },
+      {
+        "form": "N を NUMBER つ お願いします",
+        "register": [
+          "polite"
+        ],
+        "note": "Same with お願いします."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:wo-kudasai"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:counter-nin",
+    "pattern": "NUMBER 人 です／何名様",
+    "title": "Counting people",
+    "explanation": "**一人** (ひとり) and **二人** (ふたり) are irregular; from three it is NUMBER + 人 (にん): 三人, 四人 (よにん). Staff use the polite counter **名様** (めいさま): 何名様ですか → 二人です.",
+    "variants": [
+      {
+        "form": "NUMBER 名です",
+        "from": "NUMBER 人です",
+        "register": [
+          "polite"
+        ],
+        "note": "Customers sometimes answer with 名, e.g. 三名です; either is fine."
+      },
+      {
+        "form": "お NUMBER 人様",
+        "register": [
+          "service",
+          "honorific"
+        ],
+        "note": "Staff confirming: お二人様ですね."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:masu-ka",
+    "pattern": "V ますか",
+    "title": "Polite questions with verbs",
+    "explanation": "Add か to a polite verb: **温めますか** (shall I heat it?), **カード使えますか** (can I use a card?), **英語わかりますか** (do you understand English?).",
+    "variants": [
+      {
+        "form": "V る？ / V える？",
+        "from": "V ますか",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain form with rising intonation among friends."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:ka-question"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:wa-arimasu-ka",
+    "pattern": "N はありますか",
+    "title": "\"Do you have N?\" / \"Is there N?\"",
+    "explanation": "Ask whether something exists or is available: **英語のメニューはありますか**. は marks what you are asking about; in speech it is often dropped.",
+    "variants": [
+      {
+        "form": "N ありますか",
+        "from": "N はありますか",
+        "register": [
+          "polite"
+        ],
+        "note": "は dropped in speech."
+      },
+      {
+        "form": "N ってありますか",
+        "from": "N はありますか",
+        "register": [
+          "casual",
+          "polite"
+        ],
+        "note": "Softer, conversational; still polite with ます."
+      },
+      {
+        "form": "N はございますか",
+        "from": "N はありますか",
+        "register": [
+          "service",
+          "honorific"
+        ],
+        "note": "Staff wording; recognise only."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:masu-ka"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:ni-shimasu",
+    "pattern": "N にします",
+    "title": "\"I'll have N\" / \"I'll go with N\"",
+    "explanation": "Announce a choice: **カレーにします**, **じゃあ、それにします** (OK, I'll have that). Staff ask **どれにしますか** / **何になさいますか**.",
+    "variants": [
+      {
+        "form": "N にする",
+        "from": "N にします",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain style."
+      },
+      {
+        "form": "N になさいますか",
+        "from": "N にしますか",
+        "register": [
+          "service",
+          "honorific"
+        ],
+        "note": "Staff asking what you will have."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:x-wa-y-desu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:de-onegaishimasu",
+    "pattern": "N でお願いします",
+    "title": "\"N, please\" for options: by card, to go, large…",
+    "explanation": "で marks the option or way: **カードで** (by card), **持ち帰りで** (to go), **店内で** (for here), **大盛りで** (large), **別々で** (separately). With staff, the bare **〜で。** is a polite-enough short answer.",
+    "variants": [
+      {
+        "form": "N で。",
+        "from": "N でお願いします",
+        "register": [
+          "polite"
+        ],
+        "note": "Minimal answer to a staff question; natural and polite enough."
+      },
+      {
+        "form": "N でいいです",
+        "register": [
+          "polite"
+        ],
+        "note": "\"N is fine.\""
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:wo-onegaishimasu"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:nani-ga",
+    "pattern": "何が／どれが … ですか",
+    "title": "Question word + が",
+    "explanation": "A question word cannot be the topic, so as the subject it takes **が**: **何がおすすめですか**, **どれが人気ですか**. Compare **おすすめは何ですか**, where おすすめ is the topic. Both ask for a recommendation.",
+    "variants": [
+      {
+        "form": "おすすめは何ですか",
+        "register": [
+          "polite"
+        ],
+        "note": "Same request with おすすめ as the topic."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [
+      "g:question-words"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:service-keigo",
+    "pattern": "お〜ですか／〜でよろしいですか",
+    "title": "Staff keigo (recognise only)",
+    "explanation": "Staff speak with honorific and humble forms: **店内でお召し上がりですか**, **以上でよろしいですか**, **ポイントカードはお持ちですか**. You do not need to produce these; answer in plain polite Japanese.",
+    "variants": [
+      {
+        "form": "〜でよろしいでしょうか",
+        "from": "〜でよろしいですか",
+        "register": [
+          "service",
+          "honorific"
+        ],
+        "note": "Even more polite."
+      }
+    ],
+    "milestones": [
+      "m:order-food"
+    ],
+    "prerequisites": [],
+    "registers": [
+      "service",
+      "honorific"
+    ]
+  }
+]

@@ -1,0 +1,3552 @@
+[
+  {
+    "id": "v:hajimemashite",
+    "written": "はじめまして",
+    "reading": "はじめまして",
+    "meanings": [
+      "nice to meet you (first meeting)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "greetings",
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.95,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "When someone introduces themselves to you for the first time.",
+    "sayWhen": "At the very start of your self-introduction.",
+    "notes": "Only for a first meeting; you do not say it again to the same person.",
+    "kanji": [],
+    "alternates": [
+      "初めまして"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yoroshiku-onegaishimasu",
+    "written": "よろしくお願いします",
+    "reading": "よろしくおねがいします",
+    "meanings": [
+      "nice to meet you (closing an introduction)",
+      "I look forward to working with you",
+      "thanks in advance"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "greetings",
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.95,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "At the end of introductions, and whenever someone starts working with you or asks a favour.",
+    "sayWhen": "To close your self-introduction, or when asking someone for help.",
+    "notes": "Casual with friends: よろしく / よろしくね. More formal: どうぞよろしくお願いいたします.",
+    "kanji": [
+      "k:願"
+    ],
+    "alternates": [
+      "よろしくおねがいします",
+      "どうぞよろしくお願いします"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:watashi",
+    "written": "私",
+    "reading": "わたし",
+    "meanings": [
+      "I, me"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "In introductions; otherwise it is often left out.",
+    "sayWhen": "Sparingly. Leave it out when it is obvious you mean yourself.",
+    "notes": "Neutral for everyone. 僕 and 俺 are more casual. Avoid addressing people as あなた; use their name + さん.",
+    "kanji": [
+      "k:私"
+    ],
+    "alternates": [
+      "わたし"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:namae",
+    "written": "名前",
+    "reading": "なまえ",
+    "meanings": [
+      "name"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "お名前は？ when meeting people, at reception, when booking.",
+    "sayWhen": "Rarely about yourself; you just say 〜です.",
+    "notes": "お名前 is the polite form used for someone else's name.",
+    "kanji": [
+      "k:名",
+      "k:前"
+    ],
+    "alternates": [
+      "お名前"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:san",
+    "written": "さん",
+    "reading": "さん",
+    "meanings": [
+      "Mr./Ms. (polite name suffix)"
+    ],
+    "pos": "suffix",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite",
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "After people's names, constantly.",
+    "sayWhen": "After other people's names. Never after your own.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:to-moushimasu",
+    "written": "と申します",
+    "reading": "ともうします",
+    "meanings": [
+      "my name is … (humble)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "humble",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.3,
+      "personalInterest": 0.1
+    },
+    "hearWhen": "Business introductions, phone calls, staff introducing themselves.",
+    "sayWhen": "Not needed yet; 〜です is enough.",
+    "notes": "Humble (kenjōgo). Recognise it; you do not need to say it.",
+    "kanji": [
+      "k:申"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:dochira",
+    "written": "どちら",
+    "reading": "どちら",
+    "meanings": [
+      "where (polite)",
+      "which one (of two)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro",
+      "question-words"
+    ],
+    "intent": "passive",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "どちらからですか (where are you from?); どちらにしますか (which will you have?).",
+    "sayWhen": "Asking politely where someone is from.",
+    "notes": "Polite counterpart of どこ (where) and どっち (which of two).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:amerika",
+    "written": "アメリカ",
+    "reading": "アメリカ",
+    "meanings": [
+      "America, the USA"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro",
+      "countries"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "When people ask where you are from.",
+    "sayWhen": "In your self-introduction (swap in your own country).",
+    "notes": "Other countries: イギリス (UK), カナダ, オーストラリア.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nihon",
+    "written": "日本",
+    "reading": "にほん",
+    "meanings": [
+      "Japan"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "countries"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Everywhere.",
+    "sayWhen": "Talking about coming to or living in Japan.",
+    "notes": "にっぽん also exists (sports, formal names); にほん is the everyday reading.",
+    "kanji": [
+      "k:日",
+      "k:本"
+    ],
+    "alternates": [
+      "にほん",
+      "にっぽん"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kuni",
+    "written": "国",
+    "reading": "くに",
+    "meanings": [
+      "country"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "countries"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.5,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "お国はどちらですか (a polite way to ask where you are from).",
+    "sayWhen": "Rarely in introductions.",
+    "kanji": [
+      "k:国"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shusshin",
+    "written": "出身",
+    "reading": "しゅっしん",
+    "meanings": [
+      "hometown, where someone is from"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "ご出身はどちらですか (where are you from?).",
+    "sayWhen": "〜出身です (I'm from …).",
+    "notes": "ご出身 is the polite form for someone else.",
+    "kanji": [
+      "k:出",
+      "k:身"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shigoto",
+    "written": "仕事",
+    "reading": "しごと",
+    "meanings": [
+      "work, job"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro",
+      "work"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "お仕事は？ (and your work?).",
+    "sayWhen": "Talking about your job.",
+    "notes": "お仕事 is the polite form for someone else's job.",
+    "kanji": [
+      "k:仕",
+      "k:事"
+    ],
+    "alternates": [
+      "お仕事"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:enjinia",
+    "written": "エンジニア",
+    "reading": "エンジニア",
+    "meanings": [
+      "engineer"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "work",
+      "tech"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.7
+    },
+    "hearWhen": "Job talk.",
+    "sayWhen": "エンジニアをしています (swap in your own job).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kaishain",
+    "written": "会社員",
+    "reading": "かいしゃいん",
+    "meanings": [
+      "company employee, office worker"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "work"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "A very common, safe answer about someone's job.",
+    "sayWhen": "When you do not want to go into detail about your job.",
+    "kanji": [
+      "k:会",
+      "k:社",
+      "k:員"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gakusei",
+    "written": "学生",
+    "reading": "がくせい",
+    "meanings": [
+      "student"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "work"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Job or status talk.",
+    "sayWhen": "If you are studying.",
+    "notes": "University students often say 大学生です.",
+    "kanji": [
+      "k:学",
+      "k:生"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shumi",
+    "written": "趣味",
+    "reading": "しゅみ",
+    "meanings": [
+      "hobby, interest"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "hobbies"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "趣味は何ですか (what are your hobbies?).",
+    "sayWhen": "趣味は〜です (my hobby is …).",
+    "kanji": [
+      "k:趣",
+      "k:味"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:suki",
+    "written": "好き",
+    "reading": "すき",
+    "meanings": [
+      "like, be fond of"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "hobbies"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "〜が好きですか (do you like …?).",
+    "sayWhen": "〜が好きです (I like …).",
+    "notes": "Grammatically an adjective: the thing you like takes が. 大好き means \"love, really like\".",
+    "kanji": [
+      "k:好"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:anime",
+    "written": "アニメ",
+    "reading": "アニメ",
+    "meanings": [
+      "anime, animation"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "hobbies",
+      "anime-manga"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.95
+    },
+    "hearWhen": "Hobby talk.",
+    "sayWhen": "Hobby talk.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:manga",
+    "written": "漫画",
+    "reading": "まんが",
+    "meanings": [
+      "manga, comics"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "hobbies",
+      "anime-manga"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.95
+    },
+    "hearWhen": "Hobby talk.",
+    "sayWhen": "Hobby talk.",
+    "notes": "Often written マンガ as well.",
+    "kanji": [
+      "k:漫",
+      "k:画"
+    ],
+    "alternates": [
+      "マンガ",
+      "まんが"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:geemu",
+    "written": "ゲーム",
+    "reading": "ゲーム",
+    "meanings": [
+      "game, video games"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "hobbies",
+      "gaming"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.7,
+      "personalInterest": 0.95
+    },
+    "hearWhen": "Hobby talk.",
+    "sayWhen": "Hobby talk: ゲームをします, ゲームが好きです.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ongaku",
+    "written": "音楽",
+    "reading": "おんがく",
+    "meanings": [
+      "music"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "hobbies",
+      "music"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.85
+    },
+    "hearWhen": "Hobby talk.",
+    "sayWhen": "Hobby talk.",
+    "kanji": [
+      "k:音",
+      "k:楽"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:pasokon",
+    "written": "パソコン",
+    "reading": "パソコン",
+    "meanings": [
+      "computer (PC, laptop)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "tech",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.85
+    },
+    "hearWhen": "Daily life and work.",
+    "sayWhen": "Talking about work or tech.",
+    "notes": "The everyday word for a personal computer; コンピューター sounds more technical.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nihongo",
+    "written": "日本語",
+    "reading": "にほんご",
+    "meanings": [
+      "Japanese (language)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication",
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "日本語、上手ですね (your Japanese is good). You will hear this a lot.",
+    "sayWhen": "日本語を勉強しています (I'm studying Japanese).",
+    "kanji": [
+      "k:日",
+      "k:本",
+      "k:語"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:eigo",
+    "written": "英語",
+    "reading": "えいご",
+    "meanings": [
+      "English (language)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "英語、大丈夫ですか (is English OK?).",
+    "sayWhen": "Asking whether someone speaks English.",
+    "kanji": [
+      "k:英",
+      "k:語"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:benkyou",
+    "written": "勉強",
+    "reading": "べんきょう",
+    "meanings": [
+      "study, studying"
+    ],
+    "pos": "noun-suru",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Talk about school and learning.",
+    "sayWhen": "日本語を勉強しています.",
+    "notes": "Becomes a verb with する: 勉強する / 勉強しています.",
+    "kanji": [
+      "k:勉",
+      "k:強"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sukoshi",
+    "written": "少し",
+    "reading": "すこし",
+    "meanings": [
+      "a little, a bit"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "少しだけ (just a little).",
+    "sayWhen": "日本語は少しだけ… (describing your Japanese modestly).",
+    "notes": "Slightly more polite than ちょっと.",
+    "kanji": [
+      "k:少"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:chotto",
+    "written": "ちょっと",
+    "reading": "ちょっと",
+    "meanings": [
+      "a little, a bit",
+      "(softens a refusal) \"that's a bit…\""
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual",
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Everywhere, and as a soft \"no\" (それはちょっと…).",
+    "sayWhen": "ちょっと待ってください; trailing off to decline politely.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hai",
+    "written": "はい",
+    "reading": "はい",
+    "meanings": [
+      "yes",
+      "I'm listening / OK"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Constantly, also as a backchannel meaning \"I'm listening\".",
+    "sayWhen": "Agreeing or acknowledging.",
+    "notes": "はい does not always mean agreement; often it just means \"I hear you\".",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:iie",
+    "written": "いいえ",
+    "reading": "いいえ",
+    "meanings": [
+      "no",
+      "not at all (modest reply)"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Modest replies to praise: いいえ、まだまだです.",
+    "sayWhen": "Politely saying no, or deflecting praise.",
+    "notes": "A flat いいえ can sound stiff in conversation; people often say いえ or rephrase. Casual: いや / ううん.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ee",
+    "written": "ええ",
+    "reading": "ええ",
+    "meanings": [
+      "yes (soft)",
+      "yeah"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "passive",
+    "registers": [
+      "polite",
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.4,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Adults in conversation, as a softer はい.",
+    "sayWhen": "Optional.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:un",
+    "written": "うん",
+    "reading": "うん",
+    "meanings": [
+      "yeah, uh-huh"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "passive",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.95,
+      "usefulness": 0.5,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Among friends, in anime, on TV. One of the most common words in speech.",
+    "sayWhen": "With friends (casual conversation, milestone 5).",
+    "notes": "Casual. With strangers and staff use はい. ううん means \"no\" (casual).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sou-desu",
+    "written": "そうです",
+    "reading": "そうです",
+    "meanings": [
+      "that's right, yes"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Confirming.",
+    "sayWhen": "Confirming what someone said about you.",
+    "notes": "Casual: そう / そうだよ.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sou-desu-ka",
+    "written": "そうですか",
+    "reading": "そうですか",
+    "meanings": [
+      "I see",
+      "oh, really?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Reacting to information.",
+    "sayWhen": "Reacting to something new.",
+    "notes": "そうなんですか sounds more interested. Casual: そうなんだ / そっか.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ohayou-gozaimasu",
+    "written": "おはようございます",
+    "reading": "おはようございます",
+    "meanings": [
+      "good morning"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "greetings"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Mornings. At work it is also the first greeting of a shift, at any hour.",
+    "sayWhen": "Mornings, to anyone.",
+    "notes": "Casual: おはよう.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:konnichiwa",
+    "written": "こんにちは",
+    "reading": "こんにちは",
+    "meanings": [
+      "hello, good afternoon"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "greetings"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Daytime greetings, shops, acquaintances.",
+    "sayWhen": "Greeting strangers or acquaintances during the day.",
+    "notes": "Written with は but pronounced わ. Rarely used with family or close friends.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:konbanwa",
+    "written": "こんばんは",
+    "reading": "こんばんは",
+    "meanings": [
+      "good evening"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "greetings"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "In the evening.",
+    "sayWhen": "Greeting someone in the evening.",
+    "notes": "Written with は but pronounced わ.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sumimasen",
+    "written": "すみません",
+    "reading": "すみません",
+    "meanings": [
+      "excuse me",
+      "sorry",
+      "thank you (for the trouble)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self",
+      "m:order-food"
+    ],
+    "topics": [
+      "communication",
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Constantly: apologies, getting attention, thanks.",
+    "sayWhen": "Calling staff over, getting past people, apologising.",
+    "notes": "Calling すみません！ to get a server's attention is normal in Japan.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:arigatou-gozaimasu",
+    "written": "ありがとうございます",
+    "reading": "ありがとうございます",
+    "meanings": [
+      "thank you"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self",
+      "m:order-food"
+    ],
+    "topics": [
+      "greetings"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Everyone, constantly. Staff say ありがとうございました as you leave.",
+    "sayWhen": "Thanking anyone.",
+    "notes": "Casual: ありがとう.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mou-ichido-onegaishimasu",
+    "written": "もう一度お願いします",
+    "reading": "もういちどおねがいします",
+    "meanings": [
+      "one more time, please"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Teachers; staff checking your order.",
+    "sayWhen": "When you did not catch something.",
+    "notes": "もう一回お願いします is a little more casual and very common.",
+    "kanji": [
+      "k:一",
+      "k:度",
+      "k:願"
+    ],
+    "alternates": [
+      "もう一回お願いします",
+      "もういっかいおねがいします"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yukkuri-onegaishimasu",
+    "written": "ゆっくりお願いします",
+    "reading": "ゆっくりおねがいします",
+    "meanings": [
+      "slowly, please"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "sayWhen": "When someone speaks too fast for you.",
+    "notes": "More explicit: ゆっくり話してください.",
+    "kanji": [
+      "k:願"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:wakarimasen",
+    "written": "わかりません",
+    "reading": "わかりません",
+    "meanings": [
+      "I don't understand",
+      "I don't know"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "When someone cannot answer you.",
+    "sayWhen": "Honestly saying you did not understand.",
+    "notes": "Polite negative of わかる. Casual: わからない / わかんない.",
+    "kanji": [],
+    "alternates": [
+      "分かりません"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:wakarimashita",
+    "written": "わかりました",
+    "reading": "わかりました",
+    "meanings": [
+      "understood, OK, got it"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Someone confirming your request.",
+    "sayWhen": "Confirming instructions.",
+    "notes": "Staff often say かしこまりました (very polite) instead.",
+    "kanji": [],
+    "alternates": [
+      "分かりました"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:douzo",
+    "written": "どうぞ",
+    "reading": "どうぞ",
+    "meanings": [
+      "please (go ahead)",
+      "here you are"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:introduce-self",
+      "m:order-food"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Offering a seat, handing things over, letting you go first.",
+    "sayWhen": "Offering something, or letting someone go first.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sunde-imasu",
+    "written": "住んでいます",
+    "reading": "すんでいます",
+    "meanings": [
+      "live (in a place)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "どこに住んでいますか (where do you live?).",
+    "sayWhen": "〜に住んでいます (I live in …).",
+    "notes": "The place takes に. In speech: 住んでます.",
+    "kanji": [
+      "k:住"
+    ],
+    "alternates": [
+      "住んでます",
+      "すんでます"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nani",
+    "written": "何",
+    "reading": "なに",
+    "meanings": [
+      "what"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:introduce-self",
+      "m:order-food"
+    ],
+    "topics": [
+      "question-words"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "何ですか, 何にしますか.",
+    "sayWhen": "Asking what something is.",
+    "notes": "Read なん before です, で, の and counters (何ですか, 何名); なに elsewhere (何が, 何を). Both readings are accepted.",
+    "kanji": [
+      "k:何"
+    ],
+    "alternates": [
+      "なに",
+      "なん"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:doko",
+    "written": "どこ",
+    "reading": "どこ",
+    "meanings": [
+      "where"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "question-words"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Directions, places.",
+    "sayWhen": "Asking where something is.",
+    "notes": "どちら is the polite version.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:jouzu",
+    "written": "上手",
+    "reading": "じょうず",
+    "meanings": [
+      "skilled, good at"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "日本語、上手ですね: a common compliment, even after a few words.",
+    "sayWhen": "About other people, not yourself.",
+    "notes": "Modest reply: いえいえ、まだまだです.",
+    "kanji": [
+      "k:上",
+      "k:手"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:daijoubu",
+    "written": "大丈夫",
+    "reading": "だいじょうぶ",
+    "meanings": [
+      "OK, all right",
+      "no thanks (polite decline)"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:introduce-self",
+      "m:order-food"
+    ],
+    "topics": [
+      "communication",
+      "konbini"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "大丈夫ですか (are you OK? / is that OK?).",
+    "sayWhen": "大丈夫です: \"I'm fine\", or to an offer from staff, \"no thanks\".",
+    "notes": "大丈夫です can mean yes or no depending on the question and tone. To an offer (a bag? heat it up?) it usually means \"no thanks\".",
+    "kanji": [
+      "k:大",
+      "k:丈",
+      "k:夫"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:boku",
+    "written": "僕",
+    "reading": "ぼく",
+    "meanings": [
+      "I (casual, usually male)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro",
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.3,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "Casual speech, songs, anime. Common for boys and men.",
+    "sayWhen": "Optional; 私 is the safe choice in introductions.",
+    "kanji": [
+      "k:僕"
+    ],
+    "alternates": [
+      "ぼく"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ore",
+    "written": "俺",
+    "reading": "おれ",
+    "meanings": [
+      "I (rough, masculine)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "topics": [
+      "self-intro",
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "rough",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.2,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Anime, games, between close male friends.",
+    "sayWhen": "Avoid in introductions: too rough.",
+    "notes": "Very common in anime; much less appropriate in real first meetings.",
+    "kanji": [
+      "k:俺"
+    ],
+    "alternates": [
+      "おれ",
+      "オレ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:irasshaimase",
+    "written": "いらっしゃいませ",
+    "reading": "いらっしゃいませ",
+    "meanings": [
+      "welcome (staff greeting)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "konbini",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Entering any shop or restaurant.",
+    "sayWhen": "Never: it is staff-only. No reply is needed; a nod is fine.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nanmei-sama",
+    "written": "何名様ですか",
+    "reading": "なんめいさまですか",
+    "meanings": [
+      "how many people (in your party)?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "At a restaurant entrance.",
+    "sayWhen": "Not said by customers. Answer with 一人です, 二人です….",
+    "notes": "名 is the polite counter for people and 様 is honorific. Also 何名様でしょうか.",
+    "kanji": [
+      "k:何",
+      "k:名",
+      "k:様"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hitori",
+    "written": "一人",
+    "reading": "ひとり",
+    "meanings": [
+      "one person",
+      "alone"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers",
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "何名様ですか? (how many?).",
+    "sayWhen": "Telling staff you are on your own: 一人です.",
+    "notes": "Irregular reading. 一人で means \"by myself\".",
+    "kanji": [
+      "k:一",
+      "k:人"
+    ],
+    "alternates": [
+      "ひとり",
+      "1人"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:futari",
+    "written": "二人",
+    "reading": "ふたり",
+    "meanings": [
+      "two people"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers",
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "何名様ですか? (how many?).",
+    "sayWhen": "Telling staff there are two of you.",
+    "notes": "Irregular reading. Staff say お二人様.",
+    "kanji": [
+      "k:二",
+      "k:人"
+    ],
+    "alternates": [
+      "ふたり",
+      "2人"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nin",
+    "written": "人",
+    "reading": "にん",
+    "meanings": [
+      "counter for people (three or more)"
+    ],
+    "pos": "counter",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Party sizes: 三人, 四人….",
+    "sayWhen": "Telling staff your group size: 三人です.",
+    "notes": "一人 (ひとり) and 二人 (ふたり) are irregular. From three: 三人 さんにん, 四人 よにん, 五人 ごにん. Staff use the polite counter 名 (めい).",
+    "kanji": [
+      "k:人"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kochira-e-douzo",
+    "written": "こちらへどうぞ",
+    "reading": "こちらへどうぞ",
+    "meanings": [
+      "this way, please"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Being shown to your seat.",
+    "sayWhen": "Only when you are guiding someone yourself.",
+    "notes": "Also こちらにどうぞ.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:menyuu",
+    "written": "メニュー",
+    "reading": "メニュー",
+    "meanings": [
+      "menu"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "こちらがメニューです (here is the menu).",
+    "sayWhen": "Asking for a menu: メニューお願いします.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kore",
+    "written": "これ",
+    "reading": "これ",
+    "meanings": [
+      "this (near me)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff pointing at things: これでよろしいですか.",
+    "sayWhen": "Pointing at a menu photo: これください.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sore",
+    "written": "それ",
+    "reading": "それ",
+    "meanings": [
+      "that (near you)",
+      "that (thing just mentioned)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Constantly in conversation.",
+    "sayWhen": "Pointing at something near the other person; agreeing to a suggestion: じゃあ、それにします.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:are",
+    "written": "あれ",
+    "reading": "あれ",
+    "meanings": [
+      "that (over there)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Pointing at something far from both people.",
+    "sayWhen": "Pointing at a sign or another table's food.",
+    "notes": "On its own, あれ？ also means \"Huh?\".",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kudasai",
+    "written": "ください",
+    "reading": "ください",
+    "meanings": [
+      "please (give me)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.95,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff requests: 少々お待ちください (please wait).",
+    "sayWhen": "Ordering or asking for things: これください.",
+    "notes": "After a verb in て-form it means \"please do …\": 待ってください.",
+    "kanji": [],
+    "alternates": [
+      "下さい"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:onegaishimasu",
+    "written": "お願いします",
+    "reading": "おねがいします",
+    "meanings": [
+      "please (request)",
+      "yes, please"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "konbini"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.95,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Everywhere.",
+    "sayWhen": "Ordering, and accepting offers: はい、お願いします.",
+    "notes": "Slightly softer than ください, and fine in almost any request to staff.",
+    "kanji": [
+      "k:願"
+    ],
+    "alternates": [
+      "おねがいします"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gochuumon",
+    "written": "ご注文はお決まりですか",
+    "reading": "ごちゅうもんはおきまりですか",
+    "meanings": [
+      "are you ready to order?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "A server at your table.",
+    "sayWhen": "Not said by customers. Reply はい, or もう少し待ってください.",
+    "kanji": [
+      "k:注",
+      "k:文",
+      "k:決"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:osusume",
+    "written": "おすすめ",
+    "reading": "おすすめ",
+    "meanings": [
+      "recommendation",
+      "recommended"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.9,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "本日のおすすめ (today's special) on menus; staff recommending.",
+    "sayWhen": "おすすめは何ですか (what do you recommend?).",
+    "notes": "Also written オススメ and お勧め.",
+    "kanji": [],
+    "alternates": [
+      "オススメ",
+      "お勧め",
+      "お薦め"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hitotsu",
+    "written": "一つ",
+    "reading": "ひとつ",
+    "meanings": [
+      "one (thing)"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Quantity checks: お一つですね.",
+    "sayWhen": "Ordering one of something.",
+    "kanji": [
+      "k:一"
+    ],
+    "alternates": [
+      "ひとつ",
+      "1つ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:futatsu",
+    "written": "二つ",
+    "reading": "ふたつ",
+    "meanings": [
+      "two (things)"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Quantity checks.",
+    "sayWhen": "Ordering two of something.",
+    "kanji": [
+      "k:二"
+    ],
+    "alternates": [
+      "ふたつ",
+      "2つ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mittsu",
+    "written": "三つ",
+    "reading": "みっつ",
+    "meanings": [
+      "three (things)"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Quantity checks.",
+    "sayWhen": "Ordering three of something.",
+    "kanji": [
+      "k:三"
+    ],
+    "alternates": [
+      "みっつ",
+      "3つ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yottsu",
+    "written": "四つ",
+    "reading": "よっつ",
+    "meanings": [
+      "four (things)"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Quantity checks.",
+    "sayWhen": "Ordering four of something.",
+    "kanji": [
+      "k:四"
+    ],
+    "alternates": [
+      "よっつ",
+      "4つ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:itsutsu",
+    "written": "五つ",
+    "reading": "いつつ",
+    "meanings": [
+      "five (things)"
+    ],
+    "pos": "numeral",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.5,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Quantity checks.",
+    "sayWhen": "Ordering five of something.",
+    "notes": "From six: むっつ, ななつ, やっつ, ここのつ, とお.",
+    "kanji": [
+      "k:五"
+    ],
+    "alternates": [
+      "いつつ",
+      "5つ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ikutsu",
+    "written": "いくつ",
+    "reading": "いくつ",
+    "meanings": [
+      "how many"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "question-words",
+      "numbers"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Staff or friends asking how many you want.",
+    "sayWhen": "Asking how many.",
+    "notes": "お幾つ (おいくつ) also means \"how old?\" (polite).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mizu",
+    "written": "水",
+    "reading": "みず",
+    "meanings": [
+      "water"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "drinks"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Water is usually free in restaurants: お水どうぞ.",
+    "sayWhen": "お水ください (water, please).",
+    "notes": "With customers and staff it is almost always お水.",
+    "kanji": [
+      "k:水"
+    ],
+    "alternates": [
+      "お水",
+      "おみず"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ocha",
+    "written": "お茶",
+    "reading": "おちゃ",
+    "meanings": [
+      "tea, green tea"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "drinks"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Often served free in Japanese restaurants.",
+    "sayWhen": "Ordering tea.",
+    "notes": "Without a qualifier it usually means Japanese green tea.",
+    "kanji": [
+      "k:茶"
+    ],
+    "alternates": [
+      "おちゃ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:koohii",
+    "written": "コーヒー",
+    "reading": "コーヒー",
+    "meanings": [
+      "coffee"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "drinks"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Cafés.",
+    "sayWhen": "Ordering at a café.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:biiru",
+    "written": "ビール",
+    "reading": "ビール",
+    "meanings": [
+      "beer"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "drinks"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "とりあえずビール: \"beer to start\", the classic first order at an izakaya.",
+    "sayWhen": "Ordering drinks.",
+    "notes": "Draft beer is 生ビール (なまビール), often just 生.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hotto",
+    "written": "ホット",
+    "reading": "ホット",
+    "meanings": [
+      "hot (drink)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "drinks",
+      "service-phrases"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "ホットとアイス、どちらになさいますか (hot or iced?).",
+    "sayWhen": "Choosing a hot drink: ホットで.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:aisu",
+    "written": "アイス",
+    "reading": "アイス",
+    "meanings": [
+      "iced (drink)",
+      "ice cream"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "drinks"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "ホットとアイス、どちらになさいますか (hot or iced?).",
+    "sayWhen": "Choosing an iced drink: アイスで / アイスコーヒー.",
+    "notes": "On its own アイス often means ice cream; in drink orders it means iced.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:saizu",
+    "written": "サイズ",
+    "reading": "サイズ",
+    "meanings": [
+      "size"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "drinks",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "サイズはいかがなさいますか (what size would you like?).",
+    "sayWhen": "Choosing a size: Mサイズで.",
+    "notes": "Sizes are often S/M/L, read エス, エム, エル.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shoushou-omachi-kudasai",
+    "written": "少々お待ちください",
+    "reading": "しょうしょうおまちください",
+    "meanings": [
+      "please wait a moment"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "From staff, constantly.",
+    "sayWhen": "Not needed: you would say ちょっと待ってください.",
+    "kanji": [
+      "k:少",
+      "k:待"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:omatase-shimashita",
+    "written": "お待たせしました",
+    "reading": "おまたせしました",
+    "meanings": [
+      "sorry to keep you waiting",
+      "here you are (food arriving)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "When food arrives, or when it is your turn at a counter.",
+    "sayWhen": "Later, when you have kept a friend waiting (casual: お待たせ).",
+    "kanji": [
+      "k:待"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ijou-de-yoroshii-desu-ka",
+    "written": "以上でよろしいですか",
+    "reading": "いじょうでよろしいですか",
+    "meanings": [
+      "will that be all?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "At the end of ordering.",
+    "sayWhen": "Not said by customers. Reply はい, or はい、大丈夫です.",
+    "notes": "Even more polite: ご注文は以上でよろしいでしょうか.",
+    "kanji": [
+      "k:以",
+      "k:上"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tennai",
+    "written": "店内",
+    "reading": "てんない",
+    "meanings": [
+      "inside the shop",
+      "eat-in (for here)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "konbini"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "店内でお召し上がりですか (will you eat here?).",
+    "sayWhen": "店内で (for here, please).",
+    "kanji": [
+      "k:店",
+      "k:内"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tennai-de-omeshiagari-desu-ka",
+    "written": "店内でお召し上がりですか",
+    "reading": "てんないでおめしあがりですか",
+    "meanings": [
+      "will you be eating here?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "honorific"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Fast food places, cafés, bakeries.",
+    "sayWhen": "Not said by customers. Reply 店内で or 持ち帰りで.",
+    "notes": "お召し上がり is honorific for eating or drinking. Staff may also say こちらでお召し上がりですか.",
+    "kanji": [
+      "k:店",
+      "k:内",
+      "k:召",
+      "k:上"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mochikaeri",
+    "written": "持ち帰り",
+    "reading": "もちかえり",
+    "meanings": [
+      "take-out, to go"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "お持ち帰りですか (is that to go?).",
+    "sayWhen": "持ち帰りで (to go, please).",
+    "notes": "テイクアウト is also common.",
+    "kanji": [
+      "k:持",
+      "k:帰"
+    ],
+    "alternates": [
+      "お持ち帰り",
+      "テイクアウト"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:atatamemasu-ka",
+    "written": "温めますか",
+    "reading": "あたためますか",
+    "meanings": [
+      "shall I heat it up?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "konbini",
+      "service-phrases"
+    ],
+    "intent": "passive",
+    "registers": [
+      "service",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "At a konbini register when you buy a bentō or frozen food.",
+    "sayWhen": "Not said by customers. Reply はい、お願いします, or 大丈夫です.",
+    "kanji": [
+      "k:温"
+    ],
+    "alternates": [
+      "あたためますか"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:okaikei-onegaishimasu",
+    "written": "お会計お願いします",
+    "reading": "おかいけいおねがいします",
+    "meanings": [
+      "the bill, please",
+      "check, please"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.95,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Customers at other tables.",
+    "sayWhen": "Asking for the bill at your table, or at the register.",
+    "notes": "With the particle: お会計をお願いします. In many restaurants you pay at the register by the door.",
+    "kanji": [
+      "k:会",
+      "k:計",
+      "k:願"
+    ],
+    "alternates": [
+      "お会計をお願いします"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kaado",
+    "written": "カード",
+    "reading": "カード",
+    "meanings": [
+      "card, credit card"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "カードでよろしいですか (by card?).",
+    "sayWhen": "カードで (by card).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:genkin",
+    "written": "現金",
+    "reading": "げんきん",
+    "meanings": [
+      "cash"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "現金のみ: \"cash only\" signs and staff.",
+    "sayWhen": "現金で (in cash).",
+    "kanji": [
+      "k:現",
+      "k:金"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tsukaemasu-ka",
+    "written": "使えますか",
+    "reading": "つかえますか",
+    "meanings": [
+      "can I use …?",
+      "is … accepted?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Other customers asking about payment.",
+    "sayWhen": "カード使えますか (can I pay by card?), before ordering or at the register.",
+    "notes": "Polite question form of 使える (can use). The particle is usually dropped in speech: カード使えますか.",
+    "kanji": [
+      "k:使"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:en",
+    "written": "円",
+    "reading": "えん",
+    "meanings": [
+      "yen"
+    ],
+    "pos": "counter",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "payment",
+      "numbers"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Totals at the register: 七百八十円です.",
+    "sayWhen": "Rarely: you hear prices more than you say them.",
+    "kanji": [
+      "k:円"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:itadakimasu",
+    "written": "いただきます",
+    "reading": "いただきます",
+    "meanings": [
+      "(said before eating) thank you for the food"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Before meals.",
+    "sayWhen": "Before you start eating, even in restaurants (quietly).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gochisousama-deshita",
+    "written": "ごちそうさまでした",
+    "reading": "ごちそうさまでした",
+    "meanings": [
+      "thank you for the meal (after eating)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "After meals.",
+    "sayWhen": "When you finish eating, or to staff as you leave a small restaurant, or after being treated.",
+    "notes": "Casual: ごちそうさま.",
+    "kanji": [],
+    "alternates": [
+      "ごちそうさま",
+      "ご馳走様でした"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:raamen",
+    "written": "ラーメン",
+    "reading": "ラーメン",
+    "meanings": [
+      "ramen"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "food",
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.7,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Ramen shops.",
+    "sayWhen": "Ordering.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:oomori",
+    "written": "大盛り",
+    "reading": "おおもり",
+    "meanings": [
+      "large portion"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "food",
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.6,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Ramen and rice shops: 大盛り無料 (large size free).",
+    "sayWhen": "ラーメン、大盛りで (ramen, large please).",
+    "kanji": [
+      "k:大",
+      "k:盛"
+    ],
+    "alternates": [
+      "大盛",
+      "おおもり"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gyouza",
+    "written": "餃子",
+    "reading": "ぎょうざ",
+    "meanings": [
+      "gyoza (dumplings)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "food"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "Ramen shops and Chinese restaurants.",
+    "sayWhen": "Ordering a side.",
+    "notes": "Menus also write ギョーザ or ぎょうざ.",
+    "kanji": [
+      "k:餃",
+      "k:子"
+    ],
+    "alternates": [
+      "ギョーザ",
+      "ぎょうざ",
+      "ギョウザ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shokken",
+    "written": "食券",
+    "reading": "しょっけん",
+    "meanings": [
+      "meal ticket (from a ticket machine)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.7,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Ramen and set-meal shops with a ticket machine: 先に食券をお買い求めください.",
+    "sayWhen": "Rarely; you buy it at the machine and hand it to staff.",
+    "notes": "The ticket machine is 券売機 (けんばいき).",
+    "kanji": [
+      "k:食",
+      "k:券"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:oishii",
+    "written": "おいしい",
+    "reading": "おいしい",
+    "meanings": [
+      "delicious, tasty"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "food"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Everyone eating.",
+    "sayWhen": "Saying the food is good.",
+    "notes": "Past: おいしかった. Casual alternative: うまい (common among men).",
+    "kanji": [],
+    "alternates": [
+      "美味しい"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:karai",
+    "written": "辛い",
+    "reading": "からい",
+    "meanings": [
+      "spicy (hot)"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "food"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Asking about or warning about spicy food.",
+    "sayWhen": "Asking if something is spicy: 辛いですか.",
+    "notes": "The same kanji is read つらい (painful, hard); context decides.",
+    "kanji": [
+      "k:辛"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ohashi",
+    "written": "お箸",
+    "reading": "おはし",
+    "meanings": [
+      "chopsticks"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "food",
+      "konbini"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "お箸はおつけしますか (would you like chopsticks?) at a konbini.",
+    "sayWhen": "Asking for chopsticks.",
+    "kanji": [
+      "k:箸"
+    ],
+    "alternates": [
+      "おはし",
+      "箸"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:betsubetsu",
+    "written": "別々",
+    "reading": "べつべつ",
+    "meanings": [
+      "separately (split bill)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "お会計はご一緒ですか、別々ですか (together or separately?).",
+    "sayWhen": "別々でお願いします (separately, please).",
+    "kanji": [
+      "k:別"
+    ],
+    "alternates": [
+      "べつべつ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:issho",
+    "written": "一緒",
+    "reading": "いっしょ",
+    "meanings": [
+      "together"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "payment"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "ご一緒でよろしいですか (all on one bill?).",
+    "sayWhen": "一緒でお願いします (together, please).",
+    "notes": "一緒に means \"together with\": 一緒に行きましょう.",
+    "kanji": [
+      "k:一",
+      "k:緒"
+    ],
+    "alternates": [
+      "いっしょ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:fukuro",
+    "written": "袋",
+    "reading": "ふくろ",
+    "meanings": [
+      "bag"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "konbini",
+      "shopping"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "袋はご利用ですか (do you need a bag?). Plastic bags cost a few yen.",
+    "sayWhen": "袋は大丈夫です (no bag, thanks), or 袋お願いします.",
+    "notes": "A plastic shopping bag is レジ袋.",
+    "kanji": [
+      "k:袋"
+    ],
+    "alternates": [
+      "レジ袋"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:reshiito",
+    "written": "レシート",
+    "reading": "レシート",
+    "meanings": [
+      "receipt"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "konbini",
+      "payment"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.5,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Being handed the receipt: レシートです.",
+    "sayWhen": "レシートください, if you want one.",
+    "notes": "A formal receipt for expenses is 領収書 (りょうしゅうしょ).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:pointo-kaado",
+    "written": "ポイントカード",
+    "reading": "ポイントカード",
+    "meanings": [
+      "point card, loyalty card"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "konbini"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.3,
+      "usefulness": 0.6,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "ポイントカードはお持ちですか, at almost every register.",
+    "sayWhen": "Rarely. Reply ないです or 大丈夫です.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:toriaezu",
+    "written": "とりあえず",
+    "reading": "とりあえず",
+    "meanings": [
+      "for now, to start with"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant",
+      "drinks"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "とりあえずビール: the classic first order at an izakaya.",
+    "sayWhen": "Ordering the first round of drinks.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ninki",
+    "written": "人気",
+    "reading": "にんき",
+    "meanings": [
+      "popular",
+      "popularity"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "一番人気 (most popular) on menus and from staff.",
+    "sayWhen": "Asking what is popular: どれが人気ですか.",
+    "kanji": [
+      "k:人",
+      "k:気"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ichiban",
+    "written": "一番",
+    "reading": "いちばん",
+    "meanings": [
+      "number one",
+      "the most"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "restaurant"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "一番人気 (most popular).",
+    "sayWhen": "Asking which is the most popular or best.",
+    "kanji": [
+      "k:一",
+      "k:番"
+    ],
+    "alternates": [
+      "いちばん"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:dore",
+    "written": "どれ",
+    "reading": "どれ",
+    "meanings": [
+      "which one (of three or more)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "question-words"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Being asked to choose.",
+    "sayWhen": "Asking which one: どれがおすすめですか.",
+    "notes": "For two options people use どっち (casual) or どちら (polite).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:konbini",
+    "written": "コンビニ",
+    "reading": "コンビニ",
+    "meanings": [
+      "convenience store"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "konbini",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.7,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Daily life.",
+    "sayWhen": "Asking where one is, or saying where you bought something.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:bentou",
+    "written": "弁当",
+    "reading": "べんとう",
+    "meanings": [
+      "bentō, boxed meal"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "food",
+      "konbini"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Konbini and supermarkets: お弁当、温めますか.",
+    "sayWhen": "Buying lunch.",
+    "notes": "Usually said with お: お弁当.",
+    "kanji": [
+      "k:弁",
+      "k:当"
+    ],
+    "alternates": [
+      "お弁当"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ikura",
+    "written": "いくら",
+    "reading": "いくら",
+    "meanings": [
+      "how much (price)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:order-food"
+    ],
+    "topics": [
+      "payment",
+      "question-words"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "Rarely; staff tell you the price.",
+    "sayWhen": "これはいくらですか (how much is this?).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  }
+]

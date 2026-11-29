@@ -1,0 +1,754 @@
+[
+  {
+    "id": "m:introduce-self",
+    "order": 1,
+    "title": "Introduce myself",
+    "summary": "Greet people, say who you are, where you are from, what you do and what you like, ask the same back, and cope when you do not understand.",
+    "canDos": [
+      {
+        "id": "m:introduce-self/cd1",
+        "statement": "I can greet people appropriately for the time of day.",
+        "evidence": [
+          {
+            "itemId": "v:ohayou-gozaimasu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:konnichiwa",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:konbanwa",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:ohayou-gozaimasu",
+            "skill": "listening"
+          }
+        ]
+      },
+      {
+        "id": "m:introduce-self/cd2",
+        "statement": "I can give a short self-introduction: my name, where I am from, my job or studies, and a hobby.",
+        "evidence": [
+          {
+            "itemId": "v:hajimemashite",
+            "skill": "spoken_production"
+          },
+          {
+            "itemId": "g:x-wa-y-desu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:kara-kimashita",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:wo-shite-imasu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:ga-suki-desu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:shumi",
+            "skill": "written_production"
+          }
+        ]
+      },
+      {
+        "id": "m:introduce-self/cd3",
+        "statement": "I can understand the usual first-meeting questions (name, where from, job, hobby) at natural speed.",
+        "evidence": [
+          {
+            "itemId": "v:namae",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:dochira",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:shigoto",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:shumi",
+            "skill": "listening"
+          },
+          {
+            "itemId": "g:wa-question-back",
+            "skill": "listening"
+          }
+        ]
+      },
+      {
+        "id": "m:introduce-self/cd4",
+        "statement": "I can ask the other person the same questions back.",
+        "evidence": [
+          {
+            "itemId": "g:wa-question-back",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:question-words",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:san",
+            "skill": "written_production"
+          }
+        ]
+      },
+      {
+        "id": "m:introduce-self/cd5",
+        "statement": "I can say when I do not understand, and ask someone to repeat or slow down.",
+        "evidence": [
+          {
+            "itemId": "v:mou-ichido-onegaishimasu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:yukkuri-onegaishimasu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:wakarimasen",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:sumimasen",
+            "skill": "recall"
+          }
+        ]
+      },
+      {
+        "id": "m:introduce-self/cd6",
+        "statement": "I can close a first meeting politely.",
+        "evidence": [
+          {
+            "itemId": "v:yoroshiku-onegaishimasu",
+            "skill": "spoken_production"
+          },
+          {
+            "itemId": "v:yoroshiku-onegaishimasu",
+            "skill": "written_production"
+          }
+        ]
+      }
+    ],
+    "grammarIds": [
+      "g:x-wa-y-desu",
+      "g:ja-nai-desu",
+      "g:ka-question",
+      "g:question-words",
+      "g:wa-question-back",
+      "g:no-possession",
+      "g:mo-also",
+      "g:kara-kimashita",
+      "g:ga-suki-desu",
+      "g:wo-shite-imasu"
+    ],
+    "vocabIds": [
+      "v:hajimemashite",
+      "v:yoroshiku-onegaishimasu",
+      "v:watashi",
+      "v:namae",
+      "v:san",
+      "v:to-moushimasu",
+      "v:dochira",
+      "v:amerika",
+      "v:nihon",
+      "v:kuni",
+      "v:shusshin",
+      "v:shigoto",
+      "v:enjinia",
+      "v:kaishain",
+      "v:gakusei",
+      "v:shumi",
+      "v:suki",
+      "v:anime",
+      "v:manga",
+      "v:geemu",
+      "v:ongaku",
+      "v:pasokon",
+      "v:nihongo",
+      "v:eigo",
+      "v:benkyou",
+      "v:sukoshi",
+      "v:chotto",
+      "v:hai",
+      "v:iie",
+      "v:ee",
+      "v:un",
+      "v:sou-desu",
+      "v:sou-desu-ka",
+      "v:ohayou-gozaimasu",
+      "v:konnichiwa",
+      "v:konbanwa",
+      "v:sumimasen",
+      "v:arigatou-gozaimasu",
+      "v:mou-ichido-onegaishimasu",
+      "v:yukkuri-onegaishimasu",
+      "v:wakarimasen",
+      "v:wakarimashita",
+      "v:douzo",
+      "v:sunde-imasu",
+      "v:nani",
+      "v:doko",
+      "v:jouzu",
+      "v:daijoubu",
+      "v:boku",
+      "v:ore"
+    ],
+    "scenarioIds": [
+      "sc:first-meeting"
+    ]
+  },
+  {
+    "id": "m:order-food",
+    "order": 2,
+    "title": "Order food and drinks",
+    "summary": "Get through restaurants, cafés, ramen shops and the konbini: party size, ordering with quantities, recommendations, staff questions, paying and meal courtesies.",
+    "canDos": [
+      {
+        "id": "m:order-food/cd1",
+        "statement": "I can understand the entrance greeting and tell staff how many people are in my group.",
+        "evidence": [
+          {
+            "itemId": "v:irasshaimase",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:nanmei-sama",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:hitori",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:futari",
+            "skill": "recall"
+          },
+          {
+            "itemId": "g:counter-nin",
+            "skill": "grammar_application"
+          }
+        ]
+      },
+      {
+        "id": "m:order-food/cd2",
+        "statement": "I can order two or more items with quantities.",
+        "evidence": [
+          {
+            "itemId": "g:wo-kudasai",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:wo-onegaishimasu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:counter-tsu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:futatsu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:kore",
+            "skill": "recall"
+          }
+        ]
+      },
+      {
+        "id": "m:order-food/cd3",
+        "statement": "I can ask whether they have something, and ask for a recommendation.",
+        "evidence": [
+          {
+            "itemId": "g:wa-arimasu-ka",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:osusume",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "g:nani-ga",
+            "skill": "grammar_application"
+          }
+        ]
+      },
+      {
+        "id": "m:order-food/cd4",
+        "statement": "I can understand the common staff questions (ready to order? eat in? hot or iced? size? anything else?) and answer them.",
+        "evidence": [
+          {
+            "itemId": "v:gochuumon",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:tennai-de-omeshiagari-desu-ka",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:ijou-de-yoroshii-desu-ka",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:hotto",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:saizu",
+            "skill": "listening"
+          },
+          {
+            "itemId": "g:de-onegaishimasu",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:mochikaeri",
+            "skill": "recall"
+          }
+        ]
+      },
+      {
+        "id": "m:order-food/cd5",
+        "statement": "I can ask for the bill and ask whether I can pay by card.",
+        "evidence": [
+          {
+            "itemId": "v:okaikei-onegaishimasu",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:tsukaemasu-ka",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:kaado",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:genkin",
+            "skill": "recall"
+          }
+        ]
+      },
+      {
+        "id": "m:order-food/cd6",
+        "statement": "I can use the meal courtesies before and after eating.",
+        "evidence": [
+          {
+            "itemId": "v:itadakimasu",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:gochisousama-deshita",
+            "skill": "recall"
+          }
+        ]
+      },
+      {
+        "id": "m:order-food/cd7",
+        "statement": "I can get through a convenience-store checkout: heating, bag, point card and payment.",
+        "evidence": [
+          {
+            "itemId": "v:atatamemasu-ka",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:fukuro",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:pointo-kaado",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:daijoubu",
+            "skill": "recall"
+          }
+        ]
+      }
+    ],
+    "grammarIds": [
+      "g:question-words",
+      "g:kore-sore-are",
+      "g:wo-kudasai",
+      "g:wo-onegaishimasu",
+      "g:counter-tsu",
+      "g:counter-nin",
+      "g:masu-ka",
+      "g:wa-arimasu-ka",
+      "g:ni-shimasu",
+      "g:de-onegaishimasu",
+      "g:nani-ga",
+      "g:service-keigo"
+    ],
+    "vocabIds": [
+      "v:sumimasen",
+      "v:arigatou-gozaimasu",
+      "v:douzo",
+      "v:nani",
+      "v:daijoubu",
+      "v:irasshaimase",
+      "v:nanmei-sama",
+      "v:hitori",
+      "v:futari",
+      "v:nin",
+      "v:kochira-e-douzo",
+      "v:menyuu",
+      "v:kore",
+      "v:sore",
+      "v:are",
+      "v:kudasai",
+      "v:onegaishimasu",
+      "v:gochuumon",
+      "v:osusume",
+      "v:hitotsu",
+      "v:futatsu",
+      "v:mittsu",
+      "v:yottsu",
+      "v:itsutsu",
+      "v:ikutsu",
+      "v:mizu",
+      "v:ocha",
+      "v:koohii",
+      "v:biiru",
+      "v:hotto",
+      "v:aisu",
+      "v:saizu",
+      "v:shoushou-omachi-kudasai",
+      "v:omatase-shimashita",
+      "v:ijou-de-yoroshii-desu-ka",
+      "v:tennai",
+      "v:tennai-de-omeshiagari-desu-ka",
+      "v:mochikaeri",
+      "v:atatamemasu-ka",
+      "v:okaikei-onegaishimasu",
+      "v:kaado",
+      "v:genkin",
+      "v:tsukaemasu-ka",
+      "v:en",
+      "v:itadakimasu",
+      "v:gochisousama-deshita",
+      "v:raamen",
+      "v:oomori",
+      "v:gyouza",
+      "v:shokken",
+      "v:oishii",
+      "v:karai",
+      "v:ohashi",
+      "v:betsubetsu",
+      "v:issho",
+      "v:fukuro",
+      "v:reshiito",
+      "v:pointo-kaado",
+      "v:toriaezu",
+      "v:ninki",
+      "v:ichiban",
+      "v:dore",
+      "v:konbini",
+      "v:bentou",
+      "v:ikura"
+    ],
+    "scenarioIds": [
+      "sc:ramen-shop",
+      "sc:cafe-order",
+      "sc:konbini-checkout",
+      "sc:asking-recommendation"
+    ]
+  },
+  {
+    "id": "m:shop",
+    "order": 3,
+    "title": "Shop and make purchases",
+    "summary": "Ask prices, sizes and colours, ask to try things on, handle the checkout script and decline politely. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:shop/cd1",
+        "statement": "I can ask the price and understand prices up to ¥99,999 spoken aloud.",
+        "evidence": []
+      },
+      {
+        "id": "m:shop/cd2",
+        "statement": "I can ask for an item, size or colour.",
+        "evidence": []
+      },
+      {
+        "id": "m:shop/cd3",
+        "statement": "I can ask to try something on or take a look.",
+        "evidence": []
+      },
+      {
+        "id": "m:shop/cd4",
+        "statement": "I can handle the checkout script: bag, point card, receipt, tax-free and payment method.",
+        "evidence": []
+      },
+      {
+        "id": "m:shop/cd5",
+        "statement": "I can decline politely.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  },
+  {
+    "id": "m:navigate",
+    "order": 4,
+    "title": "Navigate Japan",
+    "summary": "Ask where places are, follow simple directions, buy tickets, find the right train and platform, and pick out key words in announcements. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:navigate/cd1",
+        "statement": "I can ask where a place is and follow two-step directions.",
+        "evidence": []
+      },
+      {
+        "id": "m:navigate/cd2",
+        "statement": "I can buy or top up a ticket or IC card and recognise key station signs.",
+        "evidence": []
+      },
+      {
+        "id": "m:navigate/cd3",
+        "statement": "I can ask which train or platform goes where I want.",
+        "evidence": []
+      },
+      {
+        "id": "m:navigate/cd4",
+        "statement": "I can ask how long or how far.",
+        "evidence": []
+      },
+      {
+        "id": "m:navigate/cd5",
+        "statement": "I can pick out the next stop, door side and transfers in announcements.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  },
+  {
+    "id": "m:casual-conversation",
+    "order": 5,
+    "title": "Casual conversation",
+    "summary": "Switch to plain style with peers, keep a conversation going with backchannels, talk about likes and recent activities, and follow common contractions. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:casual-conversation/cd1",
+        "statement": "I can switch to plain style with a peer who invites it, and back to polite style with strangers.",
+        "evidence": []
+      },
+      {
+        "id": "m:casual-conversation/cd2",
+        "statement": "I can use and understand backchannels to keep a conversation going.",
+        "evidence": []
+      },
+      {
+        "id": "m:casual-conversation/cd3",
+        "statement": "I can talk about likes and dislikes and ask follow-up questions.",
+        "evidence": []
+      },
+      {
+        "id": "m:casual-conversation/cd4",
+        "statement": "I can describe a recent activity in three or more casual sentences.",
+        "evidence": []
+      },
+      {
+        "id": "m:casual-conversation/cd5",
+        "statement": "I can understand common casual contractions in slow natural speech.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  },
+  {
+    "id": "m:make-friends",
+    "order": 6,
+    "title": "Make friends and arrange plans",
+    "summary": "Invite people and respond to invitations, agree a day, time and place, swap contacts, change plans and close warmly. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:make-friends/cd1",
+        "statement": "I can invite someone, and accept or softly refuse an invitation.",
+        "evidence": []
+      },
+      {
+        "id": "m:make-friends/cd2",
+        "statement": "I can propose and negotiate a day, time and place.",
+        "evidence": []
+      },
+      {
+        "id": "m:make-friends/cd3",
+        "statement": "I can exchange contacts and understand basic messaging style.",
+        "evidence": []
+      },
+      {
+        "id": "m:make-friends/cd4",
+        "statement": "I can confirm and change plans.",
+        "evidence": []
+      },
+      {
+        "id": "m:make-friends/cd5",
+        "statement": "I can thank someone and close the meeting.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  },
+  {
+    "id": "m:daily-life",
+    "order": 7,
+    "title": "Talk about daily life",
+    "summary": "Describe a typical day, how often you do things, your work or study (including tech), and home life, in both polite and casual style. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:daily-life/cd1",
+        "statement": "I can describe a typical day with times and sequence.",
+        "evidence": []
+      },
+      {
+        "id": "m:daily-life/cd2",
+        "statement": "I can say how often I do things.",
+        "evidence": []
+      },
+      {
+        "id": "m:daily-life/cd3",
+        "statement": "I can describe my work or study, including computer and tech terms.",
+        "evidence": []
+      },
+      {
+        "id": "m:daily-life/cd4",
+        "statement": "I can talk about my home, chores and neighbourhood.",
+        "evidence": []
+      },
+      {
+        "id": "m:daily-life/cd5",
+        "statement": "I can follow a two-minute everyday monologue at learner-podcast speed.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  },
+  {
+    "id": "m:handle-problems",
+    "order": 8,
+    "title": "Handle common problems",
+    "summary": "Describe symptoms, report lost items, ask for help, sort out a wrong order and recognise emergency words. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:handle-problems/cd1",
+        "statement": "I can say I am sick and describe symptoms at a pharmacy or clinic.",
+        "evidence": []
+      },
+      {
+        "id": "m:handle-problems/cd2",
+        "statement": "I can report a lost item and describe it.",
+        "evidence": []
+      },
+      {
+        "id": "m:handle-problems/cd3",
+        "statement": "I can politely ask for help or for someone who speaks English.",
+        "evidence": []
+      },
+      {
+        "id": "m:handle-problems/cd4",
+        "statement": "I can deal with a wrong order or a problem in a shop or hotel.",
+        "evidence": []
+      },
+      {
+        "id": "m:handle-problems/cd5",
+        "statement": "I can recognise emergency and warning words.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  },
+  {
+    "id": "m:opinions-experiences",
+    "order": 9,
+    "title": "Explain opinions and experiences",
+    "summary": "Give opinions with reasons, talk about past experiences, compare things, recommend media and hedge or disagree softly. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:opinions-experiences/cd1",
+        "statement": "I can give an opinion with a reason.",
+        "evidence": []
+      },
+      {
+        "id": "m:opinions-experiences/cd2",
+        "statement": "I can talk about past experiences and tell a short story in sequence.",
+        "evidence": []
+      },
+      {
+        "id": "m:opinions-experiences/cd3",
+        "statement": "I can compare things.",
+        "evidence": []
+      },
+      {
+        "id": "m:opinions-experiences/cd4",
+        "statement": "I can recommend a show, game or book and explain why.",
+        "evidence": []
+      },
+      {
+        "id": "m:opinions-experiences/cd5",
+        "statement": "I can agree, disagree softly and hedge.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  },
+  {
+    "id": "m:natural-conversation",
+    "order": 10,
+    "title": "Natural conversation",
+    "summary": "Sustain longer conversations with natural backchannels and fillers, repair misunderstandings, follow native-to-native talk and shift register within one interaction. Content not authored yet.",
+    "canDos": [
+      {
+        "id": "m:natural-conversation/cd1",
+        "statement": "I can sustain a ten-minute conversation on familiar topics.",
+        "evidence": []
+      },
+      {
+        "id": "m:natural-conversation/cd2",
+        "statement": "I can repair a breakdown: paraphrase, ask what a word means, check understanding.",
+        "evidence": []
+      },
+      {
+        "id": "m:natural-conversation/cd3",
+        "statement": "I can follow the gist of a casual native-to-native exchange on TV.",
+        "evidence": []
+      },
+      {
+        "id": "m:natural-conversation/cd4",
+        "statement": "I can shift register appropriately within one interaction.",
+        "evidence": []
+      },
+      {
+        "id": "m:natural-conversation/cd5",
+        "statement": "I can use common fillers and discourse markers naturally.",
+        "evidence": []
+      }
+    ],
+    "grammarIds": [],
+    "vocabIds": [],
+    "scenarioIds": []
+  }
+]

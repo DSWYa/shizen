@@ -1,0 +1,907 @@
+[
+  {
+    "id": "sc:first-meeting",
+    "title": "Meeting someone for the first time",
+    "milestones": [
+      "m:introduce-self"
+    ],
+    "setting": "A language-exchange meetup in Tokyo. Sato-san, about your age, comes over to say hello. Use polite style (です／ます).",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "はじめまして。佐藤です。",
+        "en": "Nice to meet you. I'm Sato."
+      },
+      {
+        "speaker": "learner",
+        "en": "Greet them and give your name.",
+        "accepted": [
+          {
+            "ja": "はじめまして。{name}です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "The standard pattern. Do not add さん to your own name."
+          },
+          {
+            "ja": "{name}です。はじめまして。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Same thing in the other order; equally natural."
+          },
+          {
+            "ja": "はじめまして。{name}といいます。",
+            "registers": [
+              "polite"
+            ],
+            "note": "〜といいます (\"I'm called …\") is a little more formal than 〜です."
+          },
+          {
+            "ja": "はじめまして。{name}と申します。",
+            "registers": [
+              "humble",
+              "polite"
+            ],
+            "note": "Humble and formal: fine, but more business-like than this setting needs."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "どちらからですか。",
+        "en": "Where are you from?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say where you are from.",
+        "accepted": [
+          {
+            "ja": "{country}から来ました。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Literally \"I came from …\"."
+          },
+          {
+            "ja": "{country}からです。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Shorter and very natural."
+          },
+          {
+            "ja": "{country}出身です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "\"My hometown is …\"; works for cities too."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "へえ、そうなんですね。お仕事は？",
+        "en": "Oh, really? And what do you do?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say what you do for work or study.",
+        "accepted": [
+          {
+            "ja": "{job}をしています。",
+            "registers": [
+              "polite"
+            ],
+            "note": "The usual way to talk about a job."
+          },
+          {
+            "ja": "{job}をしてます。",
+            "registers": [
+              "polite"
+            ],
+            "note": "い dropped, as in normal speech. Still polite."
+          },
+          {
+            "ja": "{job}です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Simple and fine."
+          },
+          {
+            "ja": "学生です。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "会社員です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "A safe, general answer."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "趣味は何ですか。",
+        "en": "What are your hobbies?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Talk about one hobby or something you like.",
+        "accepted": [
+          {
+            "ja": "趣味は{hobby}です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Direct answer to the question."
+          },
+          {
+            "ja": "{hobby}が好きです。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Says what you like; が marks the thing liked."
+          },
+          {
+            "ja": "{hobby}、好きです。",
+            "registers": [
+              "polite"
+            ],
+            "note": "が dropped, as often in speech."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "いいですね。私もアニメ、好きですよ。",
+        "en": "Nice! I like anime too."
+      },
+      {
+        "speaker": "learner",
+        "en": "Close the introduction politely.",
+        "accepted": [
+          {
+            "ja": "よろしくお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "The standard closing."
+          },
+          {
+            "ja": "どうぞよろしくお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "A little more formal."
+          },
+          {
+            "ja": "これからよろしくお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "\"I look forward to getting to know you from now on.\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc:ramen-shop",
+    "title": "Ordering at a ramen shop",
+    "milestones": [
+      "m:order-food"
+    ],
+    "setting": "A small ramen shop with counter seats where you order with the staff. (Many ramen shops use a ticket machine instead: buy a 食券 and hand it over.)",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "いらっしゃいませ！何名様ですか。",
+        "en": "Welcome! How many in your party?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Tell them you are on your own.",
+        "accepted": [
+          {
+            "ja": "一人です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Holding up one finger at the same time is normal."
+          },
+          {
+            "ja": "ひとりです。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "こちらへどうぞ。ご注文はお決まりですか。",
+        "en": "This way, please. Are you ready to order?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Order one ramen, large portion.",
+        "accepted": [
+          {
+            "ja": "ラーメンを一つ、大盛りでお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Item, quantity, then the option with で."
+          },
+          {
+            "ja": "ラーメン、大盛りでお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Quantity left out; one is assumed."
+          },
+          {
+            "ja": "ラーメンの大盛りを一つください。",
+            "registers": [
+              "polite"
+            ],
+            "note": "\"One large ramen\"."
+          },
+          {
+            "ja": "ラーメン大盛りで。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Minimal but polite enough with staff."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "大盛りですね。餃子もいかがですか。",
+        "en": "Large, got it. Would you like some gyoza as well?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say yes, one plate of gyoza too.",
+        "accepted": [
+          {
+            "ja": "じゃあ、餃子も一つお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "じゃあ (\"well then\") makes it sound natural."
+          },
+          {
+            "ja": "はい、餃子もお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "餃子も一つください。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "以上でよろしいですか。",
+        "en": "Will that be all?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Confirm that is everything.",
+        "accepted": [
+          {
+            "ja": "はい。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "はい、大丈夫です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Here 大丈夫です means \"yes, that's fine\"."
+          },
+          {
+            "ja": "はい、お願いします。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "お待たせしました。ラーメン大盛りと餃子です。",
+        "en": "Sorry for the wait. Large ramen and gyoza."
+      },
+      {
+        "speaker": "learner",
+        "en": "Say the phrase before eating.",
+        "accepted": [
+          {
+            "ja": "いただきます。",
+            "registers": [
+              "neutral",
+              "polite"
+            ],
+            "note": "Usually said quietly to yourself."
+          }
+        ]
+      },
+      {
+        "speaker": "learner",
+        "en": "Call the staff and ask for the bill.",
+        "accepted": [
+          {
+            "ja": "すみません、お会計お願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "すみません gets attention first."
+          },
+          {
+            "ja": "お会計お願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "すみません、お会計をお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "With を; slightly more careful."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "千四百円です。",
+        "en": "That's 1,400 yen."
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask whether you can pay by card.",
+        "accepted": [
+          {
+            "ja": "カード使えますか。",
+            "registers": [
+              "polite"
+            ],
+            "note": "The particle is normally dropped."
+          },
+          {
+            "ja": "カードは使えますか。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "カードでお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Assumes cards are accepted; ask first if unsure."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、大丈夫です。",
+        "en": "Yes, that's fine."
+      },
+      {
+        "speaker": "learner",
+        "en": "Thank them for the meal as you leave.",
+        "accepted": [
+          {
+            "ja": "ごちそうさまでした。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Normal to say to the staff on your way out."
+          },
+          {
+            "ja": "ごちそうさまでした。おいしかったです。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Adds \"it was delicious\"."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc:cafe-order",
+    "title": "Ordering at a café counter",
+    "milestones": [
+      "m:order-food"
+    ],
+    "setting": "A chain café. You order at the counter; staff ask about size, eat-in or take-out, and whether that is everything.",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "いらっしゃいませ。ご注文をどうぞ。",
+        "en": "Welcome. What would you like?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Order one iced coffee.",
+        "accepted": [
+          {
+            "ja": "アイスコーヒーを一つお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "アイスコーヒーをお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "アイスコーヒーください。",
+            "registers": [
+              "polite"
+            ],
+            "note": "を dropped, as in everyday speech."
+          },
+          {
+            "ja": "アイスコーヒーを一つください。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "サイズはいかがなさいますか。",
+        "en": "What size would you like?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Choose medium.",
+        "accepted": [
+          {
+            "ja": "Mでお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Sizes are read エス, エム, エル."
+          },
+          {
+            "ja": "Mサイズでお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "Mサイズで。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Short and polite enough."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "店内でお召し上がりですか。",
+        "en": "Will you be having it here?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say it is to go.",
+        "accepted": [
+          {
+            "ja": "持ち帰りで。",
+            "registers": [
+              "polite"
+            ],
+            "note": "The standard short answer."
+          },
+          {
+            "ja": "持ち帰りでお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "テイクアウトで。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Also common."
+          },
+          {
+            "ja": "いえ、持ち帰りで。",
+            "registers": [
+              "polite"
+            ],
+            "note": "いえ politely says \"no\" first."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "以上でよろしいですか。",
+        "en": "Will that be all?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Confirm.",
+        "accepted": [
+          {
+            "ja": "はい。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "はい、大丈夫です。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "四百五十円です。",
+        "en": "That's 450 yen."
+      },
+      {
+        "speaker": "learner",
+        "en": "Pay by card.",
+        "accepted": [
+          {
+            "ja": "カードでお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "カードで。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc:konbini-checkout",
+    "title": "Convenience store checkout",
+    "milestones": [
+      "m:order-food"
+    ],
+    "setting": "You bring a bentō and a drink to the register at a konbini. The clerk runs through the usual questions quickly.",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "いらっしゃいませ。お弁当、温めますか。",
+        "en": "Hello. Would you like your bentō heated?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say yes, please heat it.",
+        "accepted": [
+          {
+            "ja": "はい、お願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "お願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "温めてください。",
+            "registers": [
+              "polite"
+            ],
+            "note": "More explicit; also fine."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "お箸はおつけしますか。",
+        "en": "Would you like chopsticks?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say yes, please.",
+        "accepted": [
+          {
+            "ja": "はい、お願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "お願いします。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "袋はご利用ですか。",
+        "en": "Do you need a bag?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Decline the bag politely.",
+        "accepted": [
+          {
+            "ja": "大丈夫です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "The usual polite \"no thanks\"."
+          },
+          {
+            "ja": "いえ、大丈夫です。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "袋は大丈夫です。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "いらないです。",
+            "registers": [
+              "polite",
+              "casual"
+            ],
+            "note": "Understood, but more blunt than 大丈夫です."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "ポイントカードはお持ちですか。",
+        "en": "Do you have a point card?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you do not have one.",
+        "accepted": [
+          {
+            "ja": "ないです。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Short and natural."
+          },
+          {
+            "ja": "持ってないです。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "いいえ、ありません。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Correct, a bit stiffer."
+          },
+          {
+            "ja": "大丈夫です。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Also works here as \"no, that's OK\"."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "七百八十円です。",
+        "en": "That's 780 yen."
+      },
+      {
+        "speaker": "learner",
+        "en": "Pay by card.",
+        "accepted": [
+          {
+            "ja": "カードでお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "カードで。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "ありがとうございました。",
+        "en": "Thank you very much."
+      }
+    ]
+  },
+  {
+    "id": "sc:asking-recommendation",
+    "title": "Asking for a recommendation",
+    "milestones": [
+      "m:order-food"
+    ],
+    "setting": "An izakaya (Japanese pub) with friends. You call a server over and ask what is good.",
+    "turns": [
+      {
+        "speaker": "learner",
+        "en": "Get the server's attention.",
+        "accepted": [
+          {
+            "ja": "すみません！",
+            "registers": [
+              "polite"
+            ],
+            "note": "Calling out is normal; raise your hand slightly."
+          },
+          {
+            "ja": "すみません。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "はい、お伺いします。",
+        "en": "Yes, what can I get you?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask what they recommend.",
+        "accepted": [
+          {
+            "ja": "おすすめは何ですか。",
+            "registers": [
+              "polite"
+            ],
+            "note": "おすすめ is the topic: \"As for recommendations, what are they?\""
+          },
+          {
+            "ja": "何がおすすめですか。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Question word as the subject takes が: \"What is recommended?\""
+          },
+          {
+            "ja": "おすすめを教えてください。",
+            "registers": [
+              "polite"
+            ],
+            "note": "\"Please tell me your recommendation\": a request, not a question."
+          },
+          {
+            "ja": "おすすめはありますか。",
+            "registers": [
+              "polite"
+            ],
+            "note": "\"Do you have any recommendations?\": softer, yes/no form."
+          },
+          {
+            "ja": "どれがおすすめですか。",
+            "registers": [
+              "polite"
+            ],
+            "note": "Use when pointing at a few options on the menu."
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "今日のおすすめは唐揚げです。一番人気ですよ。",
+        "en": "Today's recommendation is the karaage (fried chicken). It's our most popular."
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you will have that.",
+        "accepted": [
+          {
+            "ja": "じゃあ、それにします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "〜にします: \"I'll go with …\"."
+          },
+          {
+            "ja": "じゃあ、それをお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "じゃあ、唐揚げを一つください。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "唐揚げにします。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "お飲み物はいかがですか。",
+        "en": "Anything to drink?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Order a beer to start.",
+        "accepted": [
+          {
+            "ja": "とりあえずビールでお願いします。",
+            "registers": [
+              "polite"
+            ],
+            "note": "The classic first order."
+          },
+          {
+            "ja": "とりあえずビールで。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ビールを一つお願いします。",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "ビールをください。",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "かしこまりました。少々お待ちください。",
+        "en": "Certainly. Just a moment, please."
+      }
+    ]
+  }
+]
