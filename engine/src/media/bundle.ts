@@ -1,0 +1,160 @@
+/**
+ * Import bundles (`*.shizen.json`) written by the local Python pipeline
+ * (scripts/media: `shizen-media tokenize`). See docs/architecture/media.md.
+ */
+import type { MediaRow, SentenceToken } from '../types';
+import { buildLinker, kataToHira } from './link';
+import { cleanCueText } from './normalize';
+import type { LexiconEntry, ParsedSegment } from './types';
+
+export const BUNDLE_KIND = 'shizen-media-bundle';
+export const BUNDLE_VERSION = 1;
+
+export interface BundleToken {
+  surface: string;
+  /** Hiragana reading of the surface. */
+  reading?: string;
+  /** Dictionary form (SudachiPy dictionary_form). */
+  lemma?: string;
+  /** Hiragana reading of the lemma, when known. */
+  lemma_reading?: string;
+  /** Coarse part of speech (first Sudachi POS field, e.g. 動詞). */
+  pos?: string;
+}
+
+export interface BundleSegment {
+  idx: number;
+  start_ms: number | null;
+  end_ms: number | null;
+  text: string;
+  speaker: string | null;
+  tokens: BundleToken[] | null;
+}
+
+export interface MediaBundle {
+  kind: typeof BUNDLE_KIND;
+  version: number;
+  generator: string;
+  tokenizer: string | null;
+  source: { file: string; format: NonNullable<MediaRow['transcript_format']> };
+  /** True when the text came from speech recognition (may contain errors / hallucinations). */
+  machine_transcript: boolean;
+  segments: BundleSegment[];
+}
+
+export type BundleParse = { ok: true; bundle: MediaBundle } | { ok: false; error: string };
+
+const FORMATS = new Set(['srt', 'vtt', 'ass', 'txt', 'whisper']);
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const numOrNull = (x: unknown) => x === null || x === undefined || (typeof x === 'number' && Number.isFinite(x));
+
+/** Validate a parsed JSON value (or a JSON string) as a MediaBundle. */
+export function parseBundle(input: unknown): BundleParse {
+  let data = input;
+  if (typeof input === 'string') {
+    try { data = JSON.parse(input.replace(/^﻿/, '')); } catch { return { ok: false, error: 'Not valid JSON.' }; }
+  }
+  if (!isObj(data) || data.kind !== BUNDLE_KIND) return { ok: false, error: `Not a SHIZEN media bundle (expected kind "${BUNDLE_KIND}").` };
+  if (data.version !== BUNDLE_VERSION) return { ok: false, error: `Unsupported bundle version ${String(data.version)} (this app reads version ${BUNDLE_VERSION}).` };
+  const source = data.source;
+  if (!isObj(source) || typeof source.file !== 'string' || !FORMATS.has(String(source.format))) return { ok: false, error: 'Bundle "source" is missing or has an unknown format.' };
+  if (!Array.isArray(data.segments)) return { ok: false, error: 'Bundle has no "segments" array.' };
+  const segments: BundleSegment[] = [];
+  for (const [i, s] of data.segments.entries()) {
+    if (!isObj(s) || typeof s.text !== 'string' || !numOrNull(s.start_ms) || !numOrNull(s.end_ms)) {
+      return { ok: false, error: `Segment ${i} is malformed.` };
+    }
+    let tokens: BundleToken[] | null = null;
+    if (Array.isArray(s.tokens)) {
+      tokens = [];
+      for (const t of s.tokens) {
+        if (!isObj(t) || typeof t.surface !== 'string') return { ok: false, error: `Segment ${i} has a malformed token.` };
+        const str = (k: string) => (typeof t[k] === 'string' ? (t[k] as string) : undefined);
+        tokens.push({ surface: t.surface, reading: str('reading'), lemma: str('lemma'), lemma_reading: str('lemma_reading'), pos: str('pos') });
+      }
+    }
+    segments.push({
+      idx: typeof s.idx === 'number' ? s.idx : i,
+      start_ms: (s.start_ms as number | null | undefined) ?? null,
+      end_ms: (s.end_ms as number | null | undefined) ?? null,
+      text: s.text,
+      speaker: typeof s.speaker === 'string' && s.speaker ? s.speaker : null,
+      tokens,
+    });
+  }
+  return {
+    ok: true,
+    bundle: {
+      kind: BUNDLE_KIND,
+      version: BUNDLE_VERSION,
+      generator: typeof data.generator === 'string' ? data.generator : 'unknown',
+      tokenizer: typeof data.tokenizer === 'string' ? data.tokenizer : null,
+      source: { file: source.file.split(/[\\/]/).pop()!, format: source.format as MediaBundle['source']['format'] },
+      machine_transcript: data.machine_transcript === true || source.format === 'whisper',
+      segments,
+    },
+  };
+}
+
+/** Lemma-based lookup: Sudachi lemmas make inflected forms link exactly. */
+export function buildLemmaIndex(lexicon: readonly LexiconEntry[]) {
+  const byWritten = new Map<string, string>();
+  const byReading = new Map<string, Set<string>>();
+  for (const e of lexicon) {
+    for (const w of [e.written, ...(e.alternates ?? [])]) {
+      const k = kataToHira(w);
+      if (!byWritten.has(k)) byWritten.set(k, e.id);
+    }
+    const r = kataToHira(e.reading);
+    byReading.set(r, (byReading.get(r) ?? new Set()).add(e.id));
+  }
+  return (lemma: string | undefined, lemmaReading: string | undefined): string | undefined => {
+    if (lemma) {
+      const hit = byWritten.get(kataToHira(lemma));
+      if (hit) return hit;
+    }
+    for (const r of [lemmaReading, lemma]) {
+      if (!r) continue;
+      const ids = byReading.get(kataToHira(r));
+      if (ids && ids.size === 1) return [...ids][0];
+    }
+    return undefined;
+  };
+}
+
+export interface BundleImport {
+  segments: (ParsedSegment & { tokens: SentenceToken[] })[];
+  /** Segments whose bundle tokens did not reproduce the text and were re-linked with the lexicon linker. */
+  relinked: number;
+}
+
+/**
+ * Turn bundle segments into segments with linked SentenceTokens.
+ * Sudachi tokens are linked by lemma; segments without usable tokens fall
+ * back to the in-browser lexicon linker.
+ */
+export function importBundleSegments(bundle: MediaBundle, lexicon: readonly LexiconEntry[]): BundleImport {
+  const lookup = buildLemmaIndex(lexicon);
+  const linker = buildLinker(lexicon);
+  let relinked = 0;
+  const segments = [...bundle.segments]
+    .sort((a, b) => (a.start_ms ?? Infinity) - (b.start_ms ?? Infinity) || a.idx - b.idx)
+    .map((s, idx) => {
+      const nonDialogue = cleanCueText(s.text).nonDialogue;
+      let tokens: SentenceToken[];
+      if (s.tokens && s.tokens.map((t) => t.surface).join('') === s.text) {
+        tokens = s.tokens.map((t) => {
+          const vocabId = lookup(t.lemma, t.lemma_reading);
+          const tok: SentenceToken = { surface: t.surface };
+          if (t.reading) tok.reading = kataToHira(t.reading);
+          if (vocabId) tok.vocabId = vocabId;
+          return tok;
+        });
+      } else {
+        relinked++;
+        tokens = linker.link(s.text);
+      }
+      return { idx, start_ms: s.start_ms, end_ms: s.end_ms, text: s.text, speaker: s.speaker, nonDialogue, tokens };
+    });
+  return { segments, relinked };
+}
