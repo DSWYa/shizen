@@ -12,7 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import __version__
-from .audio import audio_tracks, choose_japanese, extract_audio
+from .audio import audio_tracks, choose_japanese, extract_audio, make_audio_pack
 from .bundle import build_bundle, write_bundle
 from .clip import ClipError, make_clip, make_proxy, parse_time
 from .paths import PathError, Workspace, find_repo_root
@@ -158,7 +158,7 @@ def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
     if not entries:
         print("No media found there. Put episodes under media/ (see media/README.md).")
         return 0
-    ready: list[tuple[str, str, str | None]] = []
+    ready: list[tuple[str, str, str | None, str | None]] = []
     failed = 0
     for i, e in enumerate(entries, 1):
         media = ws.root / e.path
@@ -219,14 +219,19 @@ def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
                 out, cached = make_proxy(ws, media, audio_index=japanese_audio())
                 proxy = ws.rel(out)
                 print(f"    video copy: {proxy}{' (already made)' if cached else ''}")
-            ready.append((e.path, ws.rel(bundle), proxy))
+            pack = None
+            if not args.no_audio_pack:
+                out, cached = make_audio_pack(ws, media, japanese_audio())
+                pack = ws.rel(out)
+                print(f"    lesson audio: {pack} ({out.stat().st_size / 1e6:.1f} MB){' (already made)' if cached else ''}")
+            ready.append((e.path, ws.rel(bundle), proxy, pack))
         except (ClipError, SudachiUnavailable, WhisperUnavailable, ValueError, OSError) as exc:
             failed += 1
             print(f"    failed: {exc}", file=sys.stderr)
     if ready:
         print("\nReady to import (SHIZEN → Media → Add media):")
-        for path, bundle, proxy in ready:
-            print(f"  {path}\n    transcript: {bundle}" + (f"\n    video:      {proxy}" if proxy else ""))
+        for path, bundle, proxy, pack in ready:
+            print(f"  {path}\n    transcript: {bundle}" + (f"\n    video:      {proxy}" if proxy else "") + (f"\n    audio:      {pack}" if pack else ""))
     return 1 if failed else 0
 
 
@@ -292,6 +297,7 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--retranscribe", action="store_true", help="ignore an existing machine transcript")
     pr.add_argument("--no-proxy", action="store_true", help="skip the browser-friendly video copy")
     pr.add_argument("--no-sudachi", action="store_true")
+    pr.add_argument("--no-audio-pack", action="store_true", help="skip the small lesson-audio file")
     pr.add_argument("--no-dictionary", action="store_true", help="don't add JMdict meanings")
     pr.add_argument("--no-translations", action="store_true", help="don't attach English subtitle lines")
     pr.add_argument("--no-sync", action="store_true", help="keep a subtitle file's own timing")

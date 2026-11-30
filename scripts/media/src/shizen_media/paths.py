@@ -50,6 +50,10 @@ class Workspace:
         return self.generated / "audio"
 
     @property
+    def audio_packs(self) -> Path:
+        return self.generated / "audio-packs"
+
+    @property
     def proxies(self) -> Path:
         return self.generated / "proxies"
 

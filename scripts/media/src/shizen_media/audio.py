@@ -79,3 +79,28 @@ def extract_audio(ws: Workspace, media: Path, index: int, ffmpeg: str | None = N
         raise ClipError(f"FFmpeg failed: {proc.stderr.strip()[-500:]}")
     tmp.replace(out)
     return out
+
+
+def make_audio_pack(ws: Workspace, media: Path, index: int, *, bitrate: str = "48k", ffmpeg: str | None = None) -> tuple[Path, bool]:
+    """A small mono AAC file of the Japanese track (about 9 MB per 24-minute episode).
+
+    The app stores it on the device so lessons and reviews can play real lines
+    without reopening the video. Same timeline as the episode. Returns (path, was_cached).
+    """
+    exe = ffmpeg or shutil.which("ffmpeg")
+    if not exe:
+        raise ClipError("FFmpeg not found on PATH.")
+    st = media.stat()
+    key = hashlib.sha256(f"{media.name}|{st.st_size}|{st.st_mtime_ns}|a{index}|{bitrate}|pack-v1".encode()).hexdigest()[:12]
+    out = ws.mirror(ws.audio_packs, media) / f"{media.stem}.{key}.m4a"
+    if out.exists() and out.stat().st_size > 0:
+        return out, True
+    tmp = out.with_name(out.stem + ".part.m4a")
+    cmd = [exe, "-hide_banner", "-loglevel", "error", "-y", "-i", str(media), "-map", f"0:a:{index}", "-vn",
+           "-ac", "1", "-c:a", "aac", "-b:a", bitrate, "-movflags", "+faststart", str(tmp)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        tmp.unlink(missing_ok=True)
+        raise ClipError(f"FFmpeg failed: {proc.stderr.strip()[-500:]}")
+    tmp.replace(out)
+    return out, False
