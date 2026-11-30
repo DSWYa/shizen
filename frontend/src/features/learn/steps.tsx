@@ -4,6 +4,8 @@ import { content } from '@shizen/engine/content';
 import { Button, Card, cx, ListenButton, Pill, ProvenanceBadge, RegisterTag } from '../../components';
 import { useJapaneseVoice } from '../../hooks/use-japanese-voice';
 import { itemsUsed } from './items-used';
+import type { SceneLine } from '@shizen/engine';
+import { LinePlayButton, sourceLabel, useMediaRows } from './scene/media';
 
 const INTENT_LABEL: Record<VocabularyItem['intent'], { label: string; hint: string }> = {
   active: { label: 'For speaking', hint: 'You will want to say this yourself.' },
@@ -150,7 +152,7 @@ export function IntroduceStep({ itemId, onDone }: { itemId: string; onDone: () =
   );
 }
 
-function VocabIntro({ v }: { v: VocabularyItem }) {
+export function VocabIntro({ v }: { v: VocabularyItem }) {
   const intent = INTENT_LABEL[v.intent];
   const hasKanji = v.written !== v.reading;
   return (
@@ -189,7 +191,7 @@ function VocabIntro({ v }: { v: VocabularyItem }) {
   );
 }
 
-function GrammarIntro({ g }: { g: GrammarPoint }) {
+export function GrammarIntro({ g }: { g: GrammarPoint }) {
   return (
     <div className="space-y-4">
       <div>
@@ -227,20 +229,32 @@ function GrammarIntro({ g }: { g: GrammarPoint }) {
 // Produce: write something of your own.
 // ---------------------------------------------------------------------------
 
+/** Ways to play with a new word or pattern once the first sentence is written. */
+const EXPERIMENTS = [
+  'change who or what it is about, and say it again.',
+  'turn it into a question (add か, or in casual speech just raise your voice: ？).',
+  'switch the style: polite (です／ます) to casual, or the other way round.',
+  'make it negative, or put it in the past.',
+  'write what someone in your show might say back.',
+];
+
 export function ProduceStep({
   itemIds,
   modelSentenceIds,
+  modelLines = [],
   onSave,
   onSkip,
 }: {
   itemIds: string[];
   modelSentenceIds: string[];
+  modelLines?: SceneLine[];
   onSave: (text: string, prompt: string, self: 'confident' | 'unsure') => Promise<void>;
   onSkip: () => void;
 }) {
   const [text, setText] = useState('');
   const [checking, setChecking] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState<string[]>([]);
   const targets = itemIds.map((id) => {
     const v = content.vocab.get(id);
     const g = content.grammar.get(id);
@@ -249,17 +263,31 @@ export function ProduceStep({
   const prompt = `Write a sentence of your own using ${targets.map((t) => t.label).join(' / ')}.`;
   const used = new Set(itemsUsed(text, itemIds));
   const models = modelSentenceIds.map((id) => content.sentences.get(id)).filter((s): s is Sentence => !!s);
+  const lineMedia = useMediaRows(modelLines.map((l) => l.mediaId));
   const save = async (self: 'confident' | 'unsure') => {
     setSaving(true);
-    try { await onSave(text, prompt, self); } finally { setSaving(false); }
+    try {
+      await onSave(text, prompt, self);
+      setSaved((list) => [...list, text.trim()]);
+      setText('');
+      setChecking(false);
+    } finally { setSaving(false); }
   };
+  const idea = EXPERIMENTS[saved.length % EXPERIMENTS.length]!;
 
   return (
     <Card tone="raised" className="space-y-5">
-      <h2 className="text-lg font-semibold text-washi-50">Say something of your own</h2>
+      <h2 className="text-lg font-semibold text-washi-50">Make it yours</h2>
       <p className="text-washi-300">
-        Use at least one of these in a sentence about you. Something true is easier to remember than something made up.
+        {saved.length === 0
+          ? 'Use at least one of these in a sentence about you. Something true is easier to remember than something made up.'
+          : `Now experiment: ${idea}`}
       </p>
+      {saved.length > 0 && (
+        <ul className="space-y-1">
+          {saved.map((t, k) => <li key={k} lang="ja" className="text-washi-200">✓ {t}</li>)}
+        </ul>
+      )}
       <div className="flex flex-wrap gap-2">
         {targets.map((t) => (
           <span
@@ -287,7 +315,7 @@ export function ProduceStep({
       {!checking ? (
         <div className="flex flex-wrap gap-2">
           <Button disabled={!text.trim()} onClick={() => setChecking(true)}>Compare with examples</Button>
-          <Button variant="ghost" onClick={onSkip}>Skip for today</Button>
+          <Button variant={saved.length > 0 ? 'primary' : 'ghost'} onClick={onSkip}>{saved.length > 0 ? 'Done, continue' : 'Skip for today'}</Button>
         </div>
       ) : (
         <div className="space-y-4">
@@ -295,6 +323,24 @@ export function ProduceStep({
             SHIZEN can't reliably judge free sentences yet, so this is a self-check. Compare with these examples. Is your word
             order, particle and ending similar?
           </p>
+          {modelLines.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-sm font-medium text-washi-400">How it's said in your shows</h3>
+              <ul className="space-y-2">
+                {modelLines.map((l) => (
+                  <li key={`${l.mediaId}:${l.idx}`} className="flex items-start justify-between gap-3 rounded-(--radius-control) bg-sumi-850/70 px-3 py-2">
+                    <div>
+                      <p lang="ja" className="text-washi-50">{l.text}</p>
+                      {l.translation && <p className="text-sm text-washi-400">{l.translation}</p>}
+                      <p className="mt-1"><ProvenanceBadge provenance="authentic" source={sourceLabel(lineMedia.get(l.mediaId), l.start_ms)} /></p>
+                    </div>
+                    {l.playable && <LinePlayButton mediaId={l.mediaId} start_ms={l.start_ms} end_ms={l.end_ms} />}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="text-sm font-medium text-washi-400">Examples written for SHIZEN</h3>
+            </div>
+          )}
           <ul className="space-y-2">
             {models.map((s) => (
               <li key={s.id} className="rounded-(--radius-control) bg-sumi-850/70 px-3 py-2">

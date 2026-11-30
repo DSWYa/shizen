@@ -1,11 +1,14 @@
 /**
- * Daily lesson planning (Phase 3).
+ * Daily lesson planning.
  *
- * A lesson is a short, ordered list of steps that follows the brief's flow,
- * scaled by mode:
- *   encounter -> introduce (1-3 items, <= 1 grammar point) -> practice
- *   (retrieval exercises, recorded as real reviews) -> produce (an original
- *   sentence) -> optional due reviews.
+ * Every lesson is built around one scene: a real line from the learner's own
+ * episodes when one fits, otherwise one example sentence (see scene.ts and
+ * docs/research/LEARNING_RESEARCH.md). Scaled by mode:
+ *   scene (listen cold -> text -> meaning -> breakdown of every word)
+ *   -> introduce (new items the scene doesn't contain) -> practice (retrieval,
+ *   recorded as real reviews) -> ear training (other real lines with the same
+ *   words) -> gap-fill -> produce (an original sentence) -> hear the scene again
+ *   -> optional due reviews.
  *
  * Pure and deterministic: the caller supplies the learner's rows and the due
  * review tasks (from reviews/queue), so this module never touches storage.
@@ -24,8 +27,22 @@ import type {
 import { selectClips } from '../media/clips';
 import type { TokenizedSegment } from '../media/types';
 import { introducedItemIds, nextMilestone, selectNewItems } from './progression';
+import { buildCloze, grammarInLine, pickEarLines, type ClozeTask, type SceneLine, type SceneSegment } from './scene';
+
+/** The line a lesson is built around. */
+export type SceneAnchor =
+  | { kind: 'clip'; clip: LessonClip }
+  | { kind: 'sentence'; sentenceId: string };
 
 export type LessonStep =
+  /** The anchor: listen cold, then the text, the meaning and a breakdown of every word. */
+  | { kind: 'scene'; anchor: SceneAnchor; newItemIds: string[]; grammarIds: string[] }
+  /** Other real lines with the lesson's words: listen first, then check (many voices). */
+  | { kind: 'ear'; lines: SceneLine[]; sentenceIds: string[]; targetIds: string[] }
+  /** Which word fits the gap in a real line? */
+  | { kind: 'cloze'; tasks: ClozeTask[] }
+  /** Hear the anchor once more, at full speed, now that it's understood. */
+  | { kind: 'relisten'; anchor: SceneAnchor }
   /** Listen to a sentence first (no text), say what you caught, then see it explained. */
   | { kind: 'encounter'; sentenceId: string; newItemIds: string[] }
   /** The same, but with a real clip from the learner's own media. */
@@ -35,7 +52,7 @@ export type LessonStep =
   /** A graded retrieval exercise; recorded as a review so the item enters the SRS. */
   | { kind: 'exercise'; task: StudyTask }
   /** Write an original sentence using the new items (self-checked against models). */
-  | { kind: 'produce'; itemIds: string[]; modelSentenceIds: string[] }
+  | { kind: 'produce'; itemIds: string[]; modelSentenceIds: string[]; modelLines?: SceneLine[] }
   /** Due reviews folded into the lesson (bounded by mode). */
   | { kind: 'review'; tasks: StudyTask[] };
 
@@ -67,7 +84,9 @@ export function countMediaEncounters(media: readonly LessonMediaSource[]): Map<s
 
 export interface LessonMediaSource {
   mediaId: string;
-  segments: readonly TokenizedSegment[];
+  segments: readonly (TokenizedSegment & Partial<Pick<SceneSegment, 'translation' | 'speaker'>>)[];
+  /** True when this device can play the episode's audio (lesson audio or the media server). */
+  playable?: boolean;
 }
 
 export interface LessonPlan {
@@ -103,6 +122,9 @@ interface ModeShape {
   /** Skills practised per new vocab item, in order. */
   vocabSkills: (v: VocabularyItem) => Skill[];
   produce: boolean;
+  /** Real lines in ear training, and gap-fills. */
+  earLines: number;
+  clozes: number;
   maxReviews: number;
   /** When reviews are due, low energy does reviews instead of new material. */
   reviewsFirst: boolean;
@@ -115,6 +137,8 @@ const MODE: Record<DailyMode, ModeShape> = {
     encounters: 1,
     vocabSkills: () => ['recall'],
     produce: false,
+    earLines: 4,
+    clozes: 0,
     maxReviews: 3,
     reviewsFirst: true,
   },
@@ -124,6 +148,8 @@ const MODE: Record<DailyMode, ModeShape> = {
     encounters: 1,
     vocabSkills: (v) => (v.intent === 'active' ? ['recall', 'listening', 'written_production'] : ['recall', 'listening']),
     produce: true,
+    earLines: 6,
+    clozes: 2,
     maxReviews: 5,
     reviewsFirst: false,
   },
@@ -138,13 +164,17 @@ const MODE: Record<DailyMode, ModeShape> = {
           ? ['recall', 'listening', 'reading']
           : ['recall', 'reading'],
     produce: true,
+    earLines: 10,
+    clozes: 3,
     maxReviews: 15,
     reviewsFirst: false,
   },
 };
 
 /** Minutes per step kind, used only for the estimate shown to the learner. */
-const STEP_MINUTES: Record<LessonStep['kind'], number> = {
+const STEP_MINUTES: Record<Exclude<LessonStep['kind'], 'ear' | 'cloze'>, number> = {
+  scene: 2,
+  relisten: 0.5,
   encounter: 1.5,
   clip: 2,
   introduce: 0.75,
@@ -216,7 +246,7 @@ export function pickLessonClip(
   maxOtherUnknown = 4,
 ): LessonClip | null {
   const want = new Set(newItemIds);
-  let best: (LessonClip & { score: number }) | null = null;
+  let best: (LessonClip & { score: number; fragment: number }) | null = null;
   for (const src of sources) {
     const candidates = selectClips(src.segments, known, {
       minMs: 1200,
@@ -231,19 +261,35 @@ export function pickLessonClip(
       if (heard.length === 0) continue;
       const otherUnknown = c.unknown.length - heard.length;
       if (otherUnknown > maxOtherUnknown) continue;
+      const fragment = sceneFragmentPenalty(c.text, c.end_ms - c.start_ms);
       const better =
         !best ||
         heard.length > best.newItemIds.length ||
         (heard.length === best.newItemIds.length &&
-          (otherUnknown < best.otherUnknown || (otherUnknown === best.otherUnknown && c.score > best.score)));
+          (fragment < best.fragment ||
+            (fragment === best.fragment &&
+              (otherUnknown < best.otherUnknown || (otherUnknown === best.otherUnknown && c.score > best.score)))));
       if (better) {
-        best = { mediaId: src.mediaId, segmentIdxs: c.segmentIdxs, start_ms: c.start_ms, end_ms: c.end_ms, text: c.text, newItemIds: heard, otherUnknown, score: c.score };
+        best = { mediaId: src.mediaId, segmentIdxs: c.segmentIdxs, start_ms: c.start_ms, end_ms: c.end_ms, text: c.text, newItemIds: heard, otherUnknown, score: c.score, fragment };
       }
     }
   }
   if (!best) return null;
-  const { score: _score, ...clip } = best;
+  const { score: _score, fragment: _fragment, ...clip } = best;
   return clip;
+}
+
+/**
+ * 0 for a scene that sounds like a whole utterance; higher for a scrap: very
+ * short, or cut off after a particle or comma ("笹子さんは…"), which makes a
+ * poor centre for a lesson.
+ */
+export function sceneFragmentPenalty(text: string, durationMs: number): number {
+  const t = text.replace(/[\s」』）)\]！!？?。.…♪〜～ー]+$/u, '');
+  // "N は？" (what about N?) is a whole question; without the ？ it reads as cut off.
+  const cut = !/[？?]\s*$/u.test(text) && /[はがをにでとのもへや、,]$/u.test(t) ? 2 : 0;
+  const short = durationMs < 1800 ? 1 : 0;
+  return cut + short;
 }
 
 export function planLesson(input: PlanLessonInput): LessonPlan {
@@ -302,13 +348,29 @@ export function planLesson(input: PlanLessonInput): LessonPlan {
   const steps: LessonStep[] = [];
   if (newItemIds.length > 0) {
     const known = new Set(introduced);
-    const clip = input.media?.length ? pickLessonClip(input.media, newItemIds, known) : null;
-    if (clip) steps.push({ kind: 'clip', clip });
-    const sentenceEncounters = Math.max(0, shape.encounters - (clip ? 1 : 0));
-    for (const s of pickEncounterSentences(content, newItemIds, known, sentenceEncounters)) {
-      steps.push({ kind: 'encounter', sentenceId: s.id, newItemIds: newItemIds.filter((i) => [...s.vocabIds, ...s.grammarIds].includes(i)) });
+    const media = input.media ?? [];
+    // The scene: a real clip with a new word when one fits, else the best example sentence.
+    const clip = media.length ? pickLessonClip(media, newItemIds, known) : null;
+    const sentence = clip ? null : pickEncounterSentences(content, newItemIds, known, 1)[0] ?? null;
+    const anchor: SceneAnchor | null = clip ? { kind: 'clip', clip } : sentence ? { kind: 'sentence', sentenceId: sentence.id } : null;
+    const anchorTokens = clip
+      ? (media.find((m) => m.mediaId === clip.mediaId)?.segments ?? [])
+        .filter((sg) => clip.segmentIdxs.includes(sg.idx))
+        .flatMap((sg) => sg.tokens ?? [])
+      : sentence?.tokens ?? [];
+    const anchorGrammar = grammarInLine(anchorTokens, content);
+    // Grammar spotted from endings is only shown, never taught from the scene: a
+    // new grammar point is "in" the scene only when the sentence was written for it.
+    const inAnchor = new Set([
+      ...anchorTokens.map((t) => t.vocabId).filter((v): v is string => !!v),
+      ...(sentence ? [...sentence.vocabIds, ...sentence.grammarIds] : []),
+    ]);
+    if (anchor) {
+      const grammarIds = [...new Set([...(sentence?.grammarIds ?? []), ...anchorGrammar])];
+      steps.push({ kind: 'scene', anchor, newItemIds: newItemIds.filter((id) => inAnchor.has(id)), grammarIds });
     }
-    for (const id of newItemIds) steps.push({ kind: 'introduce', itemId: id });
+    // New items the scene doesn't contain get their own introduction.
+    for (const id of newItemIds) if (!inAnchor.has(id)) steps.push({ kind: 'introduce', itemId: id });
 
     const perItem: StudyTask[][] = newItemIds.map((id) => {
       const v = content.vocab.get(id);
@@ -317,18 +379,57 @@ export function planLesson(input: PlanLessonInput): LessonPlan {
     });
     for (const task of interleaveBySkillRound(perItem)) steps.push({ kind: 'exercise', task });
 
+    // Ear training and gap-fills: other real lines with the lesson's words.
+    const vocabTargets = newItemIds.filter((id) => content.vocab.has(id));
+    const exclude = clip ? { mediaId: clip.mediaId, idxs: clip.segmentIdxs } : null;
+    const lines = vocabTargets.length && media.length
+      ? pickEarLines(media, vocabTargets, known, { exclude, limit: shape.earLines + shape.clozes })
+      : [];
+    const clozePool = [...newItemIds, ...introduced].filter((id) => id.startsWith('v:'));
+    const clozes: ClozeTask[] = [];
+    const usedForCloze = new Set<SceneLine>();
+    for (const id of vocabTargets) {
+      if (clozes.length >= shape.clozes) break;
+      // Prefer a line ear training won't play (the hardest ones), so the gap is in something new.
+      const line = [...lines].reverse().find((l) => l.targetIds.includes(id) && !usedForCloze.has(l));
+      const task = line ? buildCloze(line, id, content, clozePool) : null;
+      if (task && line) {
+        clozes.push(task);
+        usedForCloze.add(line);
+      }
+    }
+    const earLines = lines.filter((l) => !usedForCloze.has(l)).slice(0, shape.earLines);
+    // Without enough real lines, example sentences with the words fill in (read, or heard with a voice).
+    const sentenceIds = earLines.length >= 3
+      ? []
+      : pickEncounterSentences(content, newItemIds, known, 4)
+        .map((s) => s.id)
+        .filter((id) => id !== sentence?.id)
+        .slice(0, 3 - earLines.length);
+    if (earLines.length + sentenceIds.length > 0) steps.push({ kind: 'ear', lines: earLines, sentenceIds, targetIds: newItemIds });
+    if (clozes.length > 0) steps.push({ kind: 'cloze', tasks: clozes });
+
     if (shape.produce) {
       const modelSentenceIds = newItemIds
         .flatMap((id) => (content.sentencesByItem.get(id) ?? []).slice(0, 2).map((s) => s.id))
         .filter((id, i, a) => a.indexOf(id) === i)
         .slice(0, 3);
-      steps.push({ kind: 'produce', itemIds: newItemIds, modelSentenceIds });
+      const modelLines = vocabTargets
+        .map((id) => earLines.find((l) => l.targetIds.includes(id)))
+        .filter((l, i, a): l is SceneLine => !!l && a.indexOf(l) === i)
+        .slice(0, 2);
+      steps.push({ kind: 'produce', itemIds: newItemIds, modelSentenceIds, ...(modelLines.length ? { modelLines } : {}) });
     }
+    if (anchor) steps.push({ kind: 'relisten', anchor });
   }
   if (due.length > 0) steps.push({ kind: 'review', tasks: due });
 
   const minutes =
-    steps.reduce((m, s) => m + (s.kind === 'review' ? s.tasks.length * 0.6 : STEP_MINUTES[s.kind]), 0);
+    steps.reduce((m, s) => m + (
+      s.kind === 'review' ? s.tasks.length * 0.6
+        : s.kind === 'ear' ? (s.lines.length + s.sentenceIds.length) * 0.4
+          : s.kind === 'cloze' ? s.tasks.length * 0.5
+            : STEP_MINUTES[s.kind]), 0);
   return {
     mode,
     milestoneId,

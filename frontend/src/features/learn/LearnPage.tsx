@@ -9,28 +9,30 @@ import { ButtonLink, Button, Card, cx, PageHeader } from '../../components';
 import { db, getCurrentUserId } from '../../services/db';
 import { useReviewData } from '../review/use-review-data';
 import { LessonPlayer } from './LessonPlayer';
+import { usePlayableMedia } from './scene/media';
 
 const isMode = (m: string | null): m is DailyMode => m === 'low_energy' || m === 'normal' || m === 'deep_dive';
 
-function useLearnerExtras() {
+function useLearnerExtras(playableIds: ReadonlySet<string> | null) {
   const userId = getCurrentUserId();
+  const playableKey = playableIds ? [...playableIds].sort().join(',') : '';
   return useLiveQuery(async () => {
     const [userVocabulary, goals, prefs, mediaRows] = await Promise.all([
       db.user_vocabulary.where('user_id').equals(userId).filter((r) => !r.deleted_at).toArray(),
       db.learning_goals.where('user_id').equals(userId).filter((g) => !g.deleted_at && g.status === 'active').toArray(),
       db.user_preferences.where('user_id').equals(userId).filter((p) => !p.deleted_at).first(),
-      // Only titles with a video/audio file attached on this device can provide clips.
+      // Titles linked to a file on this device or on the media server can provide scenes.
       db.media.where('user_id').equals(userId).filter((m) => !m.deleted_at && !!m.local_key).toArray(),
     ]);
     goals.sort((a, b) => a.created_at.localeCompare(b.created_at));
     const media: LessonMediaSource[] = [];
     for (const m of mediaRows) {
       const segments = await db.media_segments.where('media_id').equals(m.id).filter((s) => !s.deleted_at).toArray();
-      if (segments.length) media.push({ mediaId: m.id, segments });
+      if (segments.length) media.push({ mediaId: m.id, segments, playable: playableIds?.has(m.id) ?? false });
     }
     const mediaTitles = new Map(mediaRows.map((m) => [m.id, m.part_label ? `${m.title} · ${m.part_label}` : m.title]));
     return { userVocabulary, activeGoal: goals[0] ?? null, prefs: prefs ?? null, media, mediaTitles };
-  }, [userId]);
+  }, [userId, playableKey]);
 }
 
 function itemLabel(id: string) {
@@ -44,7 +46,8 @@ export function LearnPage() {
   const [params, setParams] = useSearchParams();
   const [openedAt] = useState(() => new Date());
   const data = useReviewData(openedAt);
-  const extras = useLearnerExtras();
+  const playable = usePlayableMedia();
+  const extras = useLearnerExtras(playable);
   const [active, setActive] = useState<LessonPlan | null>(null);
 
   const requested = params.get('mode');
@@ -174,9 +177,13 @@ export function LearnPage() {
           ) : (
             <p className="text-washi-300">Nothing new today, just a few things worth keeping fresh.</p>
           )}
-          {plan.steps[0]?.kind === 'clip' && (
+          {plan.steps[0]?.kind === 'scene' && (
             <p className="text-sm text-washi-300">
-              Starts with a real clip from <span className="text-washi-50">{extras?.mediaTitles.get(plan.steps[0].clip.mediaId) || 'your media'}</span>.
+              {plan.steps[0].anchor.kind === 'clip' ? (
+                <>Built around a real scene from <span className="text-washi-50">{extras?.mediaTitles.get(plan.steps[0].anchor.clip.mediaId) || 'your media'}</span>: hear it, break it down word by word, train your ear on the same words in other lines, then make your own sentences.</>
+              ) : (
+                <>Built around one example sentence (none of your episodes has a line with today's words yet): hear it, break it down word by word, then make your own sentences.</>
+              )}
             </p>
           )}
           {reviewCount > 0 && (

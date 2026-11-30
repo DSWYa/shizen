@@ -10,9 +10,9 @@ export interface DailyModeInfo {
 
 /** The three daily lesson sizes from the product brief. Minutes are approximate. */
 export const DAILY_MODES: DailyModeInfo[] = [
-  { mode: 'low_energy', label: 'Low energy', minutes: 2, kanji: '軽', summary: 'One small listening or vocab bit and a couple of recall questions.' },
-  { mode: 'normal', label: 'Normal', minutes: 7, kanji: '常', summary: 'A real piece of Japanese, a short explanation, questions and one thing to produce.' },
-  { mode: 'deep_dive', label: 'Deep dive', minutes: 20, kanji: '深', summary: 'Longer media, grammar, more listening, and writing or speaking.' },
+  { mode: 'low_energy', label: 'Low energy', minutes: 4, kanji: '軽', summary: 'One short scene, one new word, a few lines to listen to.' },
+  { mode: 'normal', label: 'Normal', minutes: 12, kanji: '常', summary: 'A real scene broken down word by word, recall, ear training on the same words in other lines, and your own sentences.' },
+  { mode: 'deep_dive', label: 'Deep dive', minutes: 20, kanji: '深', summary: 'The same with more new items, more lines to listen to, more gap-fills and reviews.' },
 ];
 
 export const learnHref = (mode: DailyMode) => `/learn?mode=${mode}`;

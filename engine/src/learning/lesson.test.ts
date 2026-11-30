@@ -13,16 +13,21 @@ const row = (item_id: string): ReviewScheduleRow => ({
 });
 
 describe('planLesson', () => {
-  it('starts a brand-new learner on the first milestone with encounter → introduce → practice → produce', () => {
+  it('starts a brand-new learner on the first milestone with scene → practice → ear → produce → relisten', () => {
     const plan = planLesson({ content, mode: 'normal', schedule: [] });
     expect(plan.milestoneId).toBe(content.milestonesInOrder[0]!.id);
     expect(plan.newItemIds.length).toBeGreaterThanOrEqual(1);
     expect(plan.newItemIds.length).toBeLessThanOrEqual(3);
     expect(plan.newItemIds.filter((id) => id.startsWith('g:')).length).toBeLessThanOrEqual(1);
     const kinds = plan.steps.map((s) => s.kind);
-    expect(kinds[0]).toBe('encounter');
-    expect(kinds.indexOf('introduce')).toBeLessThan(kinds.indexOf('exercise'));
-    expect(kinds.at(-1)).toBe('produce');
+    expect(kinds[0]).toBe('scene');
+    expect(kinds.indexOf('scene')).toBeLessThan(kinds.indexOf('exercise'));
+    expect(kinds.indexOf('exercise')).toBeLessThan(kinds.indexOf('produce'));
+    expect(kinds.at(-1)).toBe('relisten');
+    // Every new item is taught: in the scene's breakdown or in its own introduction.
+    const scene = plan.steps[0]!;
+    const taught = new Set([...(scene.kind === 'scene' ? scene.newItemIds : []), ...plan.steps.flatMap((s) => (s.kind === 'introduce' ? [s.itemId] : []))]);
+    for (const id of plan.newItemIds) expect(taught.has(id), id).toBe(true);
     expect(plan.estimatedMinutes).toBeGreaterThanOrEqual(3);
     expect(plan.estimatedMinutes).toBeLessThanOrEqual(12);
   });
@@ -91,7 +96,7 @@ describe('media clips in lessons', () => {
     tokens: vocab.map((v, i) => ({ surface: `${text}-${i}`, ...(v ? { vocabId: v } : {}) })),
   });
 
-  it('replaces the first encounter with a clip that contains a new word', async () => {
+  it('builds the scene around a clip that contains a new word', async () => {
     const { pickLessonClip } = await import('./lesson');
     const first = planLesson({ content, mode: 'normal', schedule: [] });
     const target = first.newItemIds.find((id) => id.startsWith('v:'))!;
@@ -107,19 +112,60 @@ describe('media clips in lessons', () => {
     expect(clip).toMatchObject({ mediaId: 'm1', segmentIdxs: [1], start_ms: 10_000, end_ms: 13_000, newItemIds: [target], otherUnknown: 1 });
 
     const plan = planLesson({ content, mode: 'normal', schedule: [], media });
-    expect(plan.steps[0]).toMatchObject({ kind: 'clip', clip: { mediaId: 'm1' } });
-    expect(plan.steps.filter((s) => s.kind === 'encounter')).toHaveLength(0);
+    expect(plan.steps[0]).toMatchObject({ kind: 'scene', anchor: { kind: 'clip', clip: { mediaId: 'm1' } } });
+    expect(plan.steps[0]).toMatchObject({ newItemIds: [target] });
+    expect(plan.steps.at(-1)).toMatchObject({ kind: 'relisten', anchor: { kind: 'clip' } });
   });
 
   it('falls back to example sentences when no clip fits', () => {
     const media = [{ mediaId: 'm1', segments: [seg(0, 0, 3000, 'nothing useful', [null])] }];
     const plan = planLesson({ content, mode: 'normal', schedule: [], media });
-    expect(plan.steps[0]?.kind).toBe('encounter');
+    expect(plan.steps[0]).toMatchObject({ kind: 'scene', anchor: { kind: 'sentence' } });
   });
 
   it('ignores clips that are too long or have too many unknown words', async () => {
     const { pickLessonClip } = await import('./lesson');
     const media = [{ mediaId: 'm1', segments: [seg(0, 0, 30_000, 'long', ['v:x', null])] }];
     expect(pickLessonClip(media, ['v:x'], new Set())).toBeNull();
+  });
+});
+
+describe('ear training and gap-fills in the plan', () => {
+  const lineSeg = (idx: number, vocab: string, extra: (string | null)[] = []) => ({
+    idx, start_ms: idx * 10_000, end_ms: idx * 10_000 + 2500, text: `line ${idx}`, translation: `en ${idx}`,
+    tokens: [{ surface: `w${idx}`, vocabId: vocab }, ...extra.map((v, i) => ({ surface: `x${idx}-${i}`, ...(v ? { vocabId: v } : {}) }))],
+  });
+
+  it('uses other real lines with the new words, never the anchor', () => {
+    const first = planLesson({ content, mode: 'normal', schedule: [] });
+    const target = first.newItemIds.find((id) => id.startsWith('v:'))!;
+    const media = [
+      { mediaId: 'm1', playable: true, segments: Array.from({ length: 8 }, (_, i) => lineSeg(i, target)) },
+      { mediaId: 'm2', playable: true, segments: Array.from({ length: 4 }, (_, i) => lineSeg(i, target)) },
+    ];
+    const plan = planLesson({ content, mode: 'normal', schedule: [], media });
+    const scene = plan.steps[0]!;
+    expect(scene.kind).toBe('scene');
+    const anchor = scene.kind === 'scene' && scene.anchor.kind === 'clip' ? scene.anchor.clip : null;
+    const ear = plan.steps.find((s) => s.kind === 'ear');
+    expect(ear && ear.kind === 'ear' ? ear.lines.length : 0).toBe(6);
+    if (ear?.kind === 'ear') {
+      for (const l of ear.lines) expect(anchor && l.mediaId === anchor.mediaId && anchor.segmentIdxs.includes(l.idx)).toBeFalsy();
+      expect(new Set(ear.lines.map((l) => l.mediaId)).size).toBe(2); // more than one episode
+    }
+    const cloze = plan.steps.find((s) => s.kind === 'cloze');
+    expect(cloze?.kind === 'cloze' && cloze.tasks.length).toBeGreaterThan(0);
+    const produce = plan.steps.find((s) => s.kind === 'produce');
+    expect(produce?.kind === 'produce' && produce.modelLines?.length).toBeGreaterThan(0);
+  });
+});
+
+describe('sceneFragmentPenalty', () => {
+  it('prefers whole utterances over scraps', async () => {
+    const { sceneFragmentPenalty } = await import('./lesson');
+    expect(sceneFragmentPenalty('笹子さんは', 1200)).toBe(3);
+    expect(sceneFragmentPenalty('笹子さんは？', 2500)).toBe(0);
+    expect(sceneFragmentPenalty('いらっしゃいませ！', 2500)).toBe(0);
+    expect(sceneFragmentPenalty('そうだね', 1500)).toBe(1);
   });
 });

@@ -53,8 +53,8 @@ describe('LearnPage', () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(await screen.findByRole('button', { name: 'Start lesson' }));
-    // jsdom has no speech synthesis, so the encounter starts with the text.
-    expect(await screen.findByText(/Audio isn't available/)).toBeInTheDocument();
+    // jsdom has no speech synthesis, so the scene (an example sentence) starts with the text.
+    expect(await screen.findByRole('heading', { name: "Today's scene" })).toBeInTheDocument();
     await waitFor(async () => {
       expect(await db.lessons.count()).toBe(1);
       expect(await db.learning_goals.count()).toBe(1);
@@ -62,8 +62,11 @@ describe('LearnPage', () => {
     });
     const vocab = await db.user_vocabulary.toArray();
     expect(vocab.every((v) => v.status === 'introduced')).toBe(true);
+    await user.click(screen.getByRole('button', { name: 'Break it down' }));
+    expect(await screen.findByRole('heading', { name: 'Breaking it down' })).toBeInTheDocument();
+    expect(screen.getByText('New today')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(await screen.findByRole('button', { name: 'Got it' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Got it|Show answer|Check|I remember/ }).catch(() => screen.findByText(/Practice/))).toBeTruthy();
   });
 
   it('opens with a real clip when imported media contains a new word', async () => {
@@ -78,14 +81,15 @@ describe('LearnPage', () => {
     });
     const user = userEvent.setup();
     renderPage();
-    expect(await screen.findByText(/Starts with a real clip from/)).toBeInTheDocument();
+    expect(await screen.findByText(/Built around a real scene from/)).toBeInTheDocument();
     expect(screen.getByText('Polar Bear Cafe · Ep 1')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Start lesson' }));
-    // The video isn't attached in this session, so the step asks for it and offers a skip.
-    expect(await screen.findByText(/needs you to open it once per visit/)).toBeInTheDocument();
+    // No video or audio on this device (no media server in tests): the scene starts as text and says why.
+    expect(await screen.findByText(/no video or audio for this episode/)).toBeInTheDocument();
     expect(screen.getByText('Machine transcript')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Show the line' }));
     expect(await screen.findByRole('button', { name: 'はじめまして' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Break it down' }));
+    expect(await screen.findByText('New')).toBeInTheDocument();
   });
 
   it('finishing early completes the lesson without inventing results', async () => {

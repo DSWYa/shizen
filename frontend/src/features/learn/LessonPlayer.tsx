@@ -10,6 +10,12 @@ import { ensureActiveGoal, finishLesson, markVocabularyMet, saveProduction, star
 import { ClipStep } from './ClipStep';
 import { segmentPlan } from './segments';
 import { EncounterStep, IntroduceStep, ProduceStep } from './steps';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { ClozeStep } from './scene/ClozeStep';
+import { EarStep } from './scene/EarStep';
+import { usePlayableMedia } from './scene/media';
+import { RelistenStep } from './scene/RelistenStep';
+import { SceneStep } from './scene/SceneStep';
 
 async function scheduleSnapshot(): Promise<Map<string, ReviewScheduleRow>> {
   const rows = await db.review_schedule.where('user_id').equals(getCurrentUserId()).filter((r) => !r.deleted_at).toArray();
@@ -64,6 +70,21 @@ export function LessonPlayer({ plan, recentEvents, params, onExit }: LessonPlaye
   const [graded, setGraded] = useState(0);
   const [wrote, setWrote] = useState(0);
   const started = useRef(false);
+  const playable = usePlayableMedia();
+  // Items met in earlier lessons (today's new ones excluded), for "met before" in breakdowns.
+  const knownRows = useLiveQuery(async () => {
+    const uid = getCurrentUserId();
+    const [rows, met] = await Promise.all([
+      db.review_schedule.where('user_id').equals(uid).filter((r) => !r.deleted_at).toArray(),
+      db.user_vocabulary.where('user_id').equals(uid).filter((r) => !r.deleted_at).toArray(),
+    ]);
+    return [...rows.map((r) => r.item_id), ...met.map((r) => r.item_id)];
+  }, []);
+  const known = useMemo(() => {
+    const fresh = new Set(plan.newItemIds);
+    return new Set((knownRows ?? []).filter((id) => !fresh.has(id)));
+  }, [knownRows, plan.newItemIds]);
+  const sceneClip = plan.steps.find((s) => s.kind === 'scene' && s.anchor.kind === 'clip');
 
   useEffect(() => {
     if (started.current) return;
@@ -110,7 +131,7 @@ export function LessonPlayer({ plan, recentEvents, params, onExit }: LessonPlaye
         <p className="text-washi-300">
           {plan.newItemIds.length > 0 && `${plan.newItemIds.length} new ${plan.newItemIds.length === 1 ? 'item' : 'items'} · `}
           {graded} {graded === 1 ? 'answer' : 'answers'} practised
-          {wrote > 0 && ` · ${wrote} sentence written`}
+          {wrote > 0 && ` · ${wrote} ${wrote === 1 ? 'sentence' : 'sentences'} written`}
         </p>
         <p className="text-sm text-washi-400">
           {plan.newItemIds.length > 0
@@ -119,6 +140,9 @@ export function LessonPlayer({ plan, recentEvents, params, onExit }: LessonPlaye
           {milestone && ` You're working toward: ${milestone.title}.`}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
+          {sceneClip?.kind === 'scene' && sceneClip.anchor.kind === 'clip' && (
+            <ButtonLink to={`/media/${sceneClip.anchor.clip.mediaId}`} variant="secondary">Watch the scene in the episode</ButtonLink>
+          )}
           <ButtonLink to="/">Back home</ButtonLink>
           <Button variant="secondary" onClick={onExit}>Another lesson</Button>
         </div>
@@ -141,6 +165,16 @@ export function LessonPlayer({ plan, recentEvents, params, onExit }: LessonPlaye
           onDone={next}
         />
       )}
+      {seg.kind === 'step' && seg.step.kind === 'scene' && (
+        <SceneStep key={index} anchor={seg.step.anchor} newItemIds={seg.step.newItemIds} grammarIds={seg.step.grammarIds} known={known} playable={playable} onDone={next} />
+      )}
+      {seg.kind === 'step' && seg.step.kind === 'ear' && (
+        <EarStep key={index} lines={seg.step.lines} sentenceIds={seg.step.sentenceIds} targetIds={seg.step.targetIds} onDone={next} />
+      )}
+      {seg.kind === 'step' && seg.step.kind === 'cloze' && <ClozeStep key={index} tasks={seg.step.tasks} onDone={next} />}
+      {seg.kind === 'step' && seg.step.kind === 'relisten' && (
+        <RelistenStep key={index} anchor={seg.step.anchor} known={known} playable={playable} onDone={next} />
+      )}
       {seg.kind === 'step' && seg.step.kind === 'clip' && <ClipStep key={index} clip={seg.step.clip} onDone={next} />}
       {seg.kind === 'step' && seg.step.kind === 'introduce' && <IntroduceStep key={index} itemId={seg.step.itemId} onDone={next} />}
       {seg.kind === 'step' && seg.step.kind === 'produce' && (
@@ -148,11 +182,11 @@ export function LessonPlayer({ plan, recentEvents, params, onExit }: LessonPlaye
           key={index}
           itemIds={seg.step.itemIds}
           modelSentenceIds={seg.step.modelSentenceIds}
+          modelLines={seg.step.modelLines}
           onSkip={next}
           onSave={async (text, prompt, self) => {
             await saveProduction({ prompt, original: text, itemIds: seg.step.kind === 'produce' ? seg.step.itemIds : [], selfAssessment: self });
             setWrote((w) => w + 1);
-            next();
           }}
         />
       )}
