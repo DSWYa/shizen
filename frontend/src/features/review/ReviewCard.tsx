@@ -3,6 +3,9 @@ import type { AnswerCheck, ErrorCategory, Exercise, Grade } from '@shizen/engine
 import { capGradeForHint, type IntervalPreview } from '@shizen/engine/reviews/index';
 import { ExercisePrompt } from './ExercisePrompt';
 import { GradeButtons, isTypingTarget } from './GradeButtons';
+import { useScript } from '../../hooks/use-script';
+
+const HAS_KANJI = /[㐀-䶿一-鿿々]/;
 
 export interface ReviewOutcome {
   grade: Grade;
@@ -22,6 +25,10 @@ const HINT_LOCKED = new Set<Grade>(['good', 'easy']);
 
 /** One exercise: answer (or attempt), check or reveal, then grade. */
 export function ReviewCard({ exercise, previews, check, onDone, busy }: ReviewCardProps) {
+  // Kana first: while the word is still shown in kana, show its answers in kana too.
+  const script = useScript();
+  const kanaAnswers = exercise.answers.filter((a) => !HAS_KANJI.test(a));
+  const shownAnswers = (exercise.scriptStage === 'kana' || exercise.scriptStage === 'kana_kanji') && kanaAnswers.length > 0 ? kanaAnswers : exercise.answers;
   const grading = exercise.grading !== 'self' && exercise.answers.length === 0 ? 'self' : exercise.grading;
   const [input, setInput] = useState('');
   const [hinted, setHinted] = useState(false);
@@ -153,7 +160,7 @@ export function ReviewCard({ exercise, previews, check, onDone, busy }: ReviewCa
           {exercise.answers.length > 0 && (
             <p className="text-xl">
               <span className="text-sm opacity-60">Answer: </span>
-              <span lang="ja">{exercise.answers.join(' / ')}</span>
+              <span lang="ja">{shownAnswers.join(' / ')}</span>
             </p>
           )}
           {result?.errors.map((e, i) => (
@@ -163,7 +170,7 @@ export function ReviewCard({ exercise, previews, check, onDone, busy }: ReviewCa
           ))}
           {exercise.sentence && (
             <div className="space-y-1 border-t border-white/10 pt-2 text-sm">
-              <p lang="ja">{exercise.sentence.ja}</p>
+              <p lang="ja">{script.text(exercise.sentence.tokens)}</p>
               <p className="opacity-70">{exercise.sentence.en}</p>
             </div>
           )}

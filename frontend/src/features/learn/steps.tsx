@@ -6,6 +6,8 @@ import { useJapaneseVoice } from '../../hooks/use-japanese-voice';
 import { itemsUsed } from './items-used';
 import type { SceneLine } from '@shizen/engine';
 import { LinePlayButton, sourceLabel, useMediaRows } from './scene/media';
+import { renderPiece, useScript } from '../../hooks/use-script';
+import { LearnerWord } from './LearnerWord';
 
 const INTENT_LABEL: Record<VocabularyItem['intent'], { label: string; hint: string }> = {
   active: { label: 'For speaking', hint: 'You will want to say this yourself.' },
@@ -18,6 +20,7 @@ const INTENT_LABEL: Record<VocabularyItem['intent'], { label: string; hint: stri
 // ---------------------------------------------------------------------------
 
 export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sentence; newItemIds: string[]; onDone: () => void }) {
+  const script = useScript();
   const voice = useJapaneseVoice();
   const audio = voice === 'available' || voice === 'loading';
   const [phase, setPhase] = useState<'listen' | 'reveal'>('listen');
@@ -61,7 +64,7 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
             {sentence.tokens.map((t, i) => {
               const linked = !!t.vocabId || !!t.grammarIds?.length;
               const isNew = (t.vocabId && newSet.has(t.vocabId)) || t.grammarIds?.some((g) => newSet.has(g));
-              if (!linked) return <span key={i}>{t.surface}</span>;
+              if (!linked) return <span key={i}>{renderPiece(script.token(t))}</span>;
               return (
                 <button
                   key={i}
@@ -74,7 +77,7 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
                     selected === i && 'bg-fuji-900/60',
                   )}
                 >
-                  {t.surface}
+                  {renderPiece(script.token(t))}
                 </button>
               );
             })}
@@ -89,8 +92,7 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
             {token ? (
               <div className="space-y-1">
                 <p lang="ja" className="text-base text-washi-50">
-                  {token.surface}
-                  {tokenVocab && tokenVocab.reading !== token.surface && <span className="ml-2 text-washi-400">{tokenVocab.reading}</span>}
+                  <LearnerWord token={{ ...token, reading: token.reading ?? tokenVocab?.reading }} />
                 </p>
                 {tokenVocab && <p className="text-washi-200">{tokenVocab.meanings.join('; ')}</p>}
                 {tokenGrammar.map((g) => (
@@ -106,7 +108,7 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
           <div className="flex flex-wrap items-start gap-2">
             <ListenButton text={sentence.ja} label="Replay" />
             {newItemIds.map((id) => content.vocab.get(id)).filter((v): v is VocabularyItem => !!v).map((v) => (
-              <ListenButton key={v.id} text={v.reading} vocabId={v.id} label={`Hear ${v.written} in your shows`} realOnly />
+              <ListenButton key={v.id} text={v.reading} vocabId={v.id} label={`Hear ${script.word(v).text} in your shows`} realOnly />
             ))}
             <Button onClick={onDone}>Continue</Button>
           </div>
@@ -121,6 +123,7 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
 // ---------------------------------------------------------------------------
 
 export function IntroduceStep({ itemId, onDone }: { itemId: string; onDone: () => void }) {
+  const script = useScript();
   const vocab = content.vocab.get(itemId);
   const grammar = content.grammar.get(itemId);
   const examples = (content.sentencesByItem.get(itemId) ?? []).slice(0, 2);
@@ -136,7 +139,7 @@ export function IntroduceStep({ itemId, onDone }: { itemId: string; onDone: () =
           {examples.map((s) => (
             <div key={s.id} className="flex items-start justify-between gap-3 rounded-(--radius-control) bg-sumi-850/70 px-3 py-2">
               <div>
-                <p lang="ja" className="text-lg text-washi-50">{s.ja}</p>
+                <p lang="ja" className="text-lg text-washi-50">{s.tokens.map((t, i) => renderPiece(script.token(t), i))}</p>
                 <p className="text-sm text-washi-400">{s.en}</p>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1">
@@ -162,7 +165,8 @@ export function VocabIntro({ v }: { v: VocabularyItem }) {
         <p lang="ja" className="text-3xl leading-snug text-washi-50 sm:text-4xl">{v.reading}</p>
         {hasKanji && (
           <p className="mt-1 text-sm text-washi-400">
-            Usually written <span lang="ja" className="text-base text-washi-200">{v.written}</span>
+            This word also has a kanji spelling. SHIZEN shows it in kana until you read it well in reviews, then
+            brings the kanji in gradually, with the kana alongside.
           </p>
         )}
         <p className="mt-3 text-lg text-washi-200">{v.meanings.join('; ')}</p>
@@ -251,6 +255,7 @@ export function ProduceStep({
   onSave: (text: string, prompt: string, self: 'confident' | 'unsure') => Promise<void>;
   onSkip: () => void;
 }) {
+  const script = useScript();
   const [text, setText] = useState('');
   const [checking, setChecking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -330,7 +335,7 @@ export function ProduceStep({
                 {modelLines.map((l) => (
                   <li key={`${l.mediaId}:${l.idx}`} className="flex items-start justify-between gap-3 rounded-(--radius-control) bg-sumi-850/70 px-3 py-2">
                     <div>
-                      <p lang="ja" className="text-washi-50">{l.text}</p>
+                      <p lang="ja" className="text-washi-50">{l.tokens.map((t, i) => renderPiece(script.token(t), i))}</p>
                       {l.translation && <p className="text-sm text-washi-400">{l.translation}</p>}
                       <p className="mt-1"><ProvenanceBadge provenance="authentic" source={sourceLabel(lineMedia.get(l.mediaId), l.start_ms)} /></p>
                     </div>
@@ -344,7 +349,7 @@ export function ProduceStep({
           <ul className="space-y-2">
             {models.map((s) => (
               <li key={s.id} className="rounded-(--radius-control) bg-sumi-850/70 px-3 py-2">
-                <p lang="ja" className="text-washi-50">{s.ja}</p>
+                <p lang="ja" className="text-washi-50">{s.tokens.map((t, i) => renderPiece(script.token(t), i))}</p>
                 <p className="text-sm text-washi-400">{s.en}</p>
               </li>
             ))}

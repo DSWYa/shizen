@@ -10,6 +10,7 @@ import { db, getCurrentUserId } from '../../services/db';
 import { useReviewData } from '../review/use-review-data';
 import { LessonPlayer } from './LessonPlayer';
 import { usePlayableMedia } from './scene/media';
+import { useScript, type Script } from '../../hooks/use-script';
 
 const isMode = (m: string | null): m is DailyMode => m === 'low_energy' || m === 'normal' || m === 'deep_dive';
 
@@ -35,14 +36,15 @@ function useLearnerExtras(playableIds: ReadonlySet<string> | null) {
   }, [userId, playableKey]);
 }
 
-function itemLabel(id: string) {
+function itemLabel(id: string, script: Script) {
   const v = content.vocab.get(id);
-  if (v) return { ja: v.written, en: v.meanings[0] ?? '' };
+  if (v) return { ja: script.word(v).text, en: v.meanings[0] ?? '' };
   const g = content.grammar.get(id);
   return { ja: g?.pattern ?? id, en: g?.title ?? '' };
 }
 
 export function LearnPage() {
+  const script = useScript();
   const [params, setParams] = useSearchParams();
   const [openedAt] = useState(() => new Date());
   const data = useReviewData(openedAt);
@@ -164,7 +166,7 @@ export function LearnPage() {
               <p className="text-sm text-washi-400">You'll meet</p>
               <div className="flex flex-wrap gap-2">
                 {plan.newItemIds.map((id) => {
-                  const l = itemLabel(id);
+                  const l = itemLabel(id, script);
                   return (
                     <span key={id} className="inline-flex max-w-full items-baseline gap-2 rounded-2xl border border-fuji-700/60 bg-fuji-950/60 px-3 py-1.5 text-sm">
                       <span lang="ja" className="text-base text-fuji-200">{l.ja}</span>

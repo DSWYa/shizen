@@ -8,6 +8,7 @@
 import { toRomaji } from 'wanakana';
 import { lookupItem, sentencesForItem, type ContentIndex } from '../content-index';
 import { effectiveScriptStage, type ScriptThresholds } from '../learning/progression';
+import { tokenPiece, type ReadingRecalls } from '../learning/script';
 import type {
   Exercise,
   ExerciseType,
@@ -35,11 +36,35 @@ export interface BuildContext {
   /** successful_recalls of the item's 'reading' row; drives the script stage. */
   readingRecalls?: number;
   scriptThresholds?: Partial<ScriptThresholds> | null;
+  /**
+   * Reading recalls of every word (vocab id → count). When given, the rest of
+   * each sentence is written kana first too (learning/script.ts): kanji only
+   * for words this learner reads well. Without it sentences are shown as written.
+   */
+  wordRecalls?: ReadingRecalls;
   /** Force an exercise type when it is valid for the item and skill. */
   preferType?: ExerciseType;
 }
 
 const isPunct = (t: SentenceToken) => normalizeSurface(t.surface).length === 0;
+
+/** How to write one token of context for this learner (kana first when the learner's recalls are known). */
+export type TokenWriter = (t: SentenceToken) => string;
+
+function contextWriter(ctx: Pick<BuildContext, 'wordRecalls' | 'scriptThresholds'>): TokenWriter {
+  const recalls = ctx.wordRecalls;
+  return recalls ? (t) => tokenPiece(t, recalls, ctx.scriptThresholds).text : (t) => t.surface;
+}
+
+/** A sentence for this learner; tokens in `range` (the tested item) are written by `target`. */
+function writeSentence(s: Sentence, ctx: BuildContext, range: [number, number] | null = null, target: TokenWriter = (t) => t.surface): string {
+  if (!ctx.wordRecalls && !range) return s.ja;
+  const write = contextWriter(ctx);
+  return s.tokens.map((t, i) => (range && i >= range[0] && i < range[1] ? target(t) : write(t))).join('');
+}
+
+/** Kana for the tested word until its kanji are introduced (kana and kana_kanji stages). */
+const inKana = (stage: ScriptStage) => stage === 'kana' || stage === 'kana_kanji';
 
 // ---------------------------------------------------------------------------
 // Sentence selection
@@ -105,7 +130,7 @@ export interface Cloze {
 }
 
 /** Replace the item's tokens with the gap marker. Answers: the gap surface and its reading. */
-export function makeCloze(sentence: Sentence, itemId: string, content: ContentIndex): Cloze | null {
+export function makeCloze(sentence: Sentence, itemId: string, content: ContentIndex, write: TokenWriter = (t) => t.surface): Cloze | null {
   let range = targetTokenRange(sentence, itemId, content);
   if (!range) return null;
   if (itemId.startsWith('g:')) {
@@ -125,7 +150,7 @@ export function makeCloze(sentence: Sentence, itemId: string, content: ContentIn
   if (gapTokens.filter((t) => !isPunct(t)).length >= contentTokens.length) return null;
   const surface = gapTokens.map((t) => t.surface).join('');
   const reading = gapTokens.map((t) => t.reading ?? t.surface).join('');
-  const ja = [...sentence.tokens.slice(0, range[0]).map((t) => t.surface), GAP, ...sentence.tokens.slice(range[1]).map((t) => t.surface)].join('');
+  const ja = [...sentence.tokens.slice(0, range[0]).map(write), GAP, ...sentence.tokens.slice(range[1]).map(write)].join('');
   const answers = [surface];
   if (reading !== surface) answers.push(reading);
   const vocab = gapTokens.length === 1 && gapTokens[0]!.vocabId ? content.vocab.get(gapTokens[0]!.vocabId) : undefined;
@@ -276,7 +301,7 @@ const meaningHint = (v: VocabularyItem) => v.meanings.slice(0, 2).join('; ');
 
 function buildVocab(task: StudyTask, v: VocabularyItem, type: ExerciseType, ctx: BuildContext): Exercise | null {
   const stage = effectiveScriptStage(v, ctx.readingRecalls ?? 0, ctx.scriptThresholds);
-  const shown = stage === 'kana' ? v.reading : v.written;
+  const shown = inKana(stage) ? v.reading : v.written;
   const content = ctx.content;
   switch (type) {
     case 'meaning_recall': {
@@ -304,7 +329,7 @@ function buildVocab(task: StudyTask, v: VocabularyItem, type: ExerciseType, ctx:
     case 'cloze_produce': {
       const s = selectSentence(v.id, ctx, (x) => makeCloze(x, v.id, content) !== null);
       if (!s) return buildVocab(task, v, 'form_recall', ctx);
-      const cloze = makeCloze(s, v.id, content)!;
+      const cloze = makeCloze(s, v.id, content, contextWriter(ctx))!;
       return base(task, type, s, {
         instruction: 'Fill in the gap.',
         prompt: { ja: cloze.ja, en: s.en },
@@ -332,7 +357,7 @@ function buildVocab(task: StudyTask, v: VocabularyItem, type: ExerciseType, ctx:
       const range = s ? targetTokenRange(s, v.id, content) : null;
       return base(task, type, s, {
         instruction: 'Read it. What does it mean? Then check.',
-        prompt: { ja: s ? renderForStage(s, range, stage) : shown },
+        prompt: { ja: s ? writeSentence(s, ctx, range, (t) => (inKana(stage) ? t.reading ?? t.surface : t.surface)) : shown },
         answers: [],
         grading: 'self',
         scriptStage: stage,
@@ -357,7 +382,7 @@ function buildVocab(task: StudyTask, v: VocabularyItem, type: ExerciseType, ctx:
       const reading = tok?.reading ?? v.reading;
       return base(task, type, s, {
         instruction: `How do you read 「${surface}」?`,
-        prompt: { ja: s ? s.ja : v.written, ...(s ? { en: s.en } : {}) },
+        prompt: { ja: s ? writeSentence(s, ctx, range) : v.written, ...(s ? { en: s.en } : {}) },
         answers: [...new Set([reading, ...(surface === v.written ? [v.reading] : [])])],
         grading: 'auto',
         scriptStage: 'kanji',
@@ -384,7 +409,7 @@ function buildGrammar(task: StudyTask, g: GrammarPoint, type: ExerciseType, ctx:
     case 'cloze_produce': {
       const s = selectSentence(g.id, ctx, (x) => makeCloze(x, g.id, content) !== null);
       if (!s) return buildGrammar(task, g, 'translate_en_ja', ctx);
-      const cloze = makeCloze(s, g.id, content)!;
+      const cloze = makeCloze(s, g.id, content, contextWriter(ctx))!;
       return base(task, type, s, {
         instruction: 'Fill in the gap.',
         prompt: { ja: cloze.ja, en: s.en },
@@ -423,7 +448,7 @@ function buildGrammar(task: StudyTask, g: GrammarPoint, type: ExerciseType, ctx:
       if (!s) return null;
       return base(task, type, s, {
         instruction: type === 'read_comprehend' ? 'Read it. What does it mean? Then check.' : 'Listen. What does it mean? Then check.',
-        prompt: type === 'read_comprehend' ? { ja: s.ja } : { audioText: s.ja },
+        prompt: type === 'read_comprehend' ? { ja: writeSentence(s, ctx) } : { audioText: s.ja },
         answers: [],
         grading: 'self',
         scriptStage: stage,
@@ -456,12 +481,13 @@ function buildKanji(task: StudyTask, k: KanjiInfo, type: ExerciseType, ctx: Buil
   if (!vocab) return null;
   const exact = (x: Sentence) => x.tokens.some((t) => t.vocabId === vocab.id && t.surface === vocab.written);
   const s = selectSentence(vocab.id, ctx, exact);
-  const tok = s?.tokens.find((t) => t.vocabId === vocab.id && t.surface === vocab.written);
+  const tokIdx = s ? s.tokens.findIndex((t) => t.vocabId === vocab.id && t.surface === vocab.written) : -1;
+  const tok = s && tokIdx >= 0 ? s.tokens[tokIdx] : undefined;
   const surface = tok?.surface ?? vocab.written;
   const reading = tok?.reading ?? vocab.reading;
   return base(task, 'kanji_reading', s, {
     instruction: `How do you read 「${surface}」?`,
-    prompt: { ja: s ? s.ja : vocab.written, ...(s ? { en: s.en } : {}) },
+    prompt: { ja: s ? writeSentence(s, ctx, tokIdx >= 0 ? [tokIdx, tokIdx + 1] : null) : vocab.written, ...(s ? { en: s.en } : {}) },
     answers: [...new Set([reading, ...(surface === vocab.written ? [vocab.reading] : [])])],
     grading: 'auto',
     scriptStage: 'kanji',

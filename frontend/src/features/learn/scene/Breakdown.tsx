@@ -5,6 +5,7 @@ import { content } from '@shizen/engine/content';
 import { cx, Pill, RegisterTag } from '../../../components';
 import { DICTIONARY_CREDIT } from '../../media/dictionary-credit';
 import { GrammarIntro, VocabIntro } from '../steps';
+import { renderPiece, useScript } from '../../../hooks/use-script';
 
 /**
  * Every word in the scene, one row each. New words and new grammar get the full
@@ -24,6 +25,7 @@ export function Breakdown({ tokens, known, newItemIds, grammarIds }: {
   const newGrammar = grammar.filter((g) => newSet.has(g.id));
   const otherGrammar = grammar.filter((g) => !newSet.has(g.id));
   const hasGloss = rows.some((r) => r.kind === 'gloss');
+  const script = useScript();
 
   return (
     <div className="space-y-5">
@@ -33,15 +35,17 @@ export function Breakdown({ tokens, known, newItemIds, grammarIds }: {
           {rows.map((r, i) => (
             <li key={i} className={cx('flex flex-wrap items-baseline gap-x-3 gap-y-1 px-3 py-2', r.kind === 'vocab' && r.isNew && 'bg-fuji-950/50')}>
               <span lang="ja" className={cx('min-w-14 text-lg', r.kind === 'vocab' && r.isNew ? 'text-fuji-200' : 'text-washi-50')}>
-                {r.surface}
-                {r.reading && <span className="ml-1.5 text-sm text-washi-400">{r.reading}</span>}
+                {(() => {
+                  const p = script.token({ surface: r.surface, reading: r.reading, vocabId: r.kind === 'vocab' ? r.item.id : undefined });
+                  return <>{renderPiece(p)}{r.reading && !p.kana && !p.ruby && <span className="ml-1.5 text-sm text-washi-400">{r.reading}</span>}</>;
+                })()}
               </span>
               {r.kind === 'vocab' && (
                 <>
                   <span className="text-washi-200">{r.item.meanings.slice(0, 2).join('; ')}</span>
                   {r.isNew ? <Pill tone="fuji">New</Pill> : r.known ? <Pill tone="wakatake">Met before</Pill> : <Pill tone="neutral" title="In SHIZEN's course, taught in a later lesson">Later lesson</Pill>}
-                  {r.surface !== r.item.written && r.surface !== r.item.reading && (
-                    <span className="text-xs text-washi-500">form of <span lang="ja">{r.item.written}</span></span>
+                  {r.surface !== r.item.written && r.surface !== r.item.reading && script.word(r.item).text !== script.token({ surface: r.surface, reading: r.reading, vocabId: r.item.id }).text && (
+                    <span className="text-xs text-washi-500">form of <span lang="ja">{script.word(r.item).text}</span></span>
                   )}
                 </>
               )}

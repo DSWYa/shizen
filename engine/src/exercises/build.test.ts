@@ -189,3 +189,26 @@ describe('cloze and variants helpers', () => {
     expect(q).toContain('英語のメニューありますか');
   });
 });
+
+describe('kana first in reviews', () => {
+  const KANJI = /[㐀-䶿一-鿿々]/;
+
+  it('writes the whole sentence in kana for a learner who reads none of its words yet', () => {
+    const fresh = ctx({ wordRecalls: new Map() });
+    for (const id of ['v:shigoto', 'v:koohii', 'v:watashi']) {
+      const reading = buildExercise(task(id, 'reading'), fresh)!;
+      expect(reading.prompt.ja).toBeTruthy();
+      expect(reading.prompt.ja).not.toMatch(KANJI);
+      const gap = buildExercise(task(id, 'written_production'), fresh)!;
+      if (gap.type === 'cloze_produce') expect(gap.prompt.ja).not.toMatch(KANJI);
+    }
+  });
+
+  it('brings kanji back for words the learner reads well', () => {
+    const e = buildExercise(task('v:shigoto', 'reading'), ctx({ wordRecalls: new Map() }))!;
+    const s = e.sentence!;
+    const all = new Map(s.tokens.filter((t) => t.vocabId).map((t) => [t.vocabId!, 99]));
+    const later = buildExercise(task('v:shigoto', 'reading'), ctx({ wordRecalls: all, readingRecalls: 99, preferType: 'read_comprehend' }))!;
+    expect(later.prompt.ja).toBe(later.sentence!.ja);
+  });
+});

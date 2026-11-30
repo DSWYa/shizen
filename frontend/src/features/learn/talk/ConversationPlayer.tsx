@@ -1,11 +1,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { checkScenarioResponse, type ConversationSessionRow, type Scenario, type ScenarioMatch } from '@shizen/engine';
-import { content } from '@shizen/engine/content';
+import { content, scenarioLineTokens } from '@shizen/engine/content';
+import { useScript } from '../../../hooks/use-script';
 import { Button, ButtonLink, Card, cx, RegisterTag, VoiceMissingNote } from '../../../components';
 import { useJapaneseVoice } from '../../../hooks/use-japanese-voice';
 import { speakJapanese } from '../speech';
 import { showSlots } from './slots';
 import { useSpeechInput } from './speech-input';
+
+/** Answers that look the same once written kana first (一人です / ひとりです) are listed once. */
+function uniqueShown<T extends { ja: string }>(answers: readonly T[], write: (ja: string) => string): T[] {
+  const seen = new Set<string>();
+  return answers.filter((a) => { const k = write(a.ja); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+/** Kana first: a conversation line written with kanji only for words the learner reads well. */
+function useLineWriter() {
+  const script = useScript();
+  return (ja: string) => {
+    const tokens = scenarioLineTokens(ja);
+    return tokens ? script.text(tokens) : ja;
+  };
+}
 import { saveConversation, startConversation, type Turn } from './talk-repo';
 
 type Phase =
@@ -15,6 +31,7 @@ type Phase =
 interface Bubble { speaker: 'partner' | 'learner'; ja: string; en?: string; ok?: boolean | null; note?: string }
 
 export function ConversationPlayer({ scenario, onExit }: { scenario: Scenario; onExit: () => void }) {
+  const write = useLineWriter();
   const [pos, setPos] = useState(0);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -124,7 +141,7 @@ export function ConversationPlayer({ scenario, onExit }: { scenario: Scenario; o
                 b.speaker === 'partner' ? 'rounded-bl-sm bg-sumi-750 text-washi-50' : 'rounded-br-sm bg-fuji-900/70 text-washi-50',
               )}
             >
-              <p lang="ja" className="text-lg">{b.ja}</p>
+              <p lang="ja" className="text-lg">{b.speaker === 'partner' ? write(b.ja) : b.ja}</p>
               {b.speaker === 'partner' && (
                 <div className="mt-1 flex flex-wrap items-center gap-3 text-xs">
                   {showEnglish.has(i) ? (
@@ -155,9 +172,9 @@ export function ConversationPlayer({ scenario, onExit }: { scenario: Scenario; o
             <>
               {phase.showHow && (
                 <ul className="space-y-1.5 rounded-(--radius-control) bg-sumi-850 px-3 py-2">
-                  {(learnerTurn.accepted ?? []).map((a) => (
+                  {uniqueShown(learnerTurn.accepted ?? [], write).map((a) => (
                     <li key={a.ja}>
-                      <span lang="ja" className="text-washi-50">{showSlots(a.ja)}</span>
+                      <span lang="ja" className="text-washi-50">{showSlots(write(a.ja))}</span>
                       {a.note && <span className="ml-2 text-xs text-washi-400">{a.note}</span>}
                     </li>
                   ))}
@@ -237,6 +254,7 @@ function Feedback({
   onAccept: (ok: boolean | null, label: string) => void;
   onRetry: () => void;
 }) {
+  const write = useLineWriter();
   const { match } = phase;
   const accepted = turn.accepted ?? [];
   const others = accepted.filter((_, i) => i !== match.matchedIndex);
@@ -268,9 +286,9 @@ function Feedback({
         <div>
           <p className="mb-1 text-sm text-washi-400">{ok ? 'Other natural ways to say it' : 'Ways to say it'}</p>
           <ul className="space-y-1.5">
-            {others.map((a) => (
+            {uniqueShown(others, write).map((a) => (
               <li key={a.ja} className="rounded-(--radius-control) bg-sumi-850 px-3 py-2">
-                <span lang="ja" className="text-washi-50">{showSlots(a.ja)}</span>
+                <span lang="ja" className="text-washi-50">{showSlots(write(a.ja))}</span>
                 {a.note && <span className="block text-xs text-washi-400">{a.note}</span>}
               </li>
             ))}

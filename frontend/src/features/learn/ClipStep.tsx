@@ -7,6 +7,8 @@ import { db } from '../../services/db';
 import { attachFile, getSessionUrl, reopenFromHandle, supportsFileHandles, MEDIA_ACCEPT } from '../media/local-files';
 import { GlossView } from '../media/Gloss';
 import { TokenText } from '../media/TokenText';
+import { useScript } from '../../hooks/use-script';
+import { LearnerWord } from './LearnerWord';
 import { getServerStatus, serverEpisodeId, serverFileUrl } from '../../services/media-server';
 
 const fmt = (ms: number) => {
@@ -67,6 +69,7 @@ export function ClipVideo({ url, clip, onPlayed }: { url: string; clip: Pick<Les
 }
 
 export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => void }) {
+  const script = useScript();
   const data = useLiveQuery(async () => {
     const media = await db.media.get(clip.mediaId);
     const segments = await db.media_segments
@@ -177,15 +180,14 @@ export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => voi
       ) : (
         <div className="space-y-4">
           <p lang="ja" className="text-2xl leading-relaxed text-washi-50">
-            <TokenText tokens={tokens} known={known} learning onToken={setSelected} />
+            <TokenText tokens={tokens} known={known} learning script={script} onToken={setSelected} />
           </p>
           {caught.trim() && <p className="text-sm text-washi-400">You caught: <span className="text-washi-200">{caught.trim()}</span></p>}
           <div className="min-h-12 rounded-(--radius-control) border border-sumi-600 bg-sumi-850 px-4 py-3 text-sm" aria-live="polite">
             {selected ? (
               <div className="space-y-1">
                 <p lang="ja" className="text-base text-washi-50">
-                  {selected.surface}
-                  {selected.reading && selected.reading !== selected.surface && <span className="ml-2 text-washi-400">{selected.reading}</span>}
+                  <LearnerWord token={selected} />
                 </p>
                 {vocab ? (
                   <p className="text-washi-200">

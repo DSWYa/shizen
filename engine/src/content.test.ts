@@ -221,3 +221,24 @@ describe('validateContent catches broken content', () => {
     expect(codes(b)).toContain('scenario-learner-no-accepted');
   });
 });
+
+describe('conversation readings (kana first)', () => {
+  it('has readings for every conversation line and answer with kanji', async () => {
+    const { contentBundle, scenarioLineTokens } = await import('./content');
+    const { learnerText } = await import('./learning/script');
+    const kanji = /[㐀-鿿々]/;
+    const missing: string[] = [];
+    for (const sc of contentBundle.scenarios) {
+      for (const t of sc.turns) {
+        for (const ja of [t.ja, ...(t.accepted ?? []).map((a) => (typeof a === 'string' ? a : a.ja))]) {
+          if (!ja || !kanji.test(ja)) continue;
+          const tokens = scenarioLineTokens(ja);
+          if (!tokens) missing.push(ja);
+          else expect(learnerText(tokens, new Map())).not.toMatch(kanji);
+        }
+      }
+    }
+    // If this fails, scenarios.json changed: rerun python -m shizen_media.scenario_readings.
+    expect(missing).toEqual([]);
+  });
+});

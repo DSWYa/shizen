@@ -4,6 +4,7 @@ import { content } from '@shizen/engine/content';
 import { Button, Card, cx, ListenButton, ProvenanceBadge, RegisterTag } from '../../../components';
 import { useJapaneseVoice } from '../../../hooks/use-japanese-voice';
 import { LinePlayButton, sourceLabel, useMediaRows } from './media';
+import { renderPiece, useScript } from '../../../hooks/use-script';
 
 type Item =
   | { kind: 'line'; line: SceneLine }
@@ -15,11 +16,12 @@ const label = (id: string) => {
 };
 
 function Highlighted({ tokens, targets }: { tokens: readonly SentenceToken[]; targets: ReadonlySet<string> }) {
+  const script = useScript();
   return (
     <>
       {tokens.map((t, i) => (
         <span key={i} className={cx(t.vocabId && targets.has(t.vocabId) && 'rounded bg-fuji-900/70 px-0.5 text-fuji-200 underline decoration-fuji-400 underline-offset-4')}>
-          {t.surface}
+          {renderPiece(script.token(t))}
         </span>
       ))}
     </>

@@ -6,7 +6,7 @@
  *
  */
 import { createContext, useContext, type ReactNode } from 'react';
-import { buildExercise, checkAnswer, type AnswerCheck, type Exercise, type StudyTask } from '@shizen/engine';
+import { buildExercise, checkAnswer, readingRecalls, type AnswerCheck, type Exercise, type StudyTask } from '@shizen/engine';
 import { content } from '@shizen/engine/content';
 import { db, getCurrentUserId } from '../../services/db';
 
@@ -49,7 +49,9 @@ export const defaultExerciseProvider: ExerciseProvider = {
       ? ctx.successfulRecalls
       : (await db.review_schedule.where('[user_id+item_id+skill]').equals([getCurrentUserId(), task.itemId, 'reading']).first())
           ?.successful_recalls ?? 0;
-    return buildExercise(task, { content, recentSentenceIds: ctx.recentSentenceIds, readingRecalls: reading });
+    // Kana first: the rest of the sentence uses kanji only for words the learner reads well.
+    const wordRecalls = readingRecalls(await db.review_schedule.where('[user_id+skill]').equals([getCurrentUserId(), 'reading']).toArray());
+    return buildExercise(task, { content, recentSentenceIds: ctx.recentSentenceIds, readingRecalls: reading, wordRecalls });
   },
   check: (exercise, input) => checkAnswer(exercise, input),
 };

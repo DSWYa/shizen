@@ -14,6 +14,7 @@ import { attachFile, forgetLocalFile, getLocalRecord, getSessionUrl, MEDIA_ACCEP
 import { GlossView } from './Gloss';
 import { LessonAudioPanel } from './LessonAudioPanel';
 import { TokenText } from './TokenText';
+import { useScript } from '../../hooks/use-script';
 import { serverEpisodeId, serverFileUrl, getServerStatus } from '../../services/media-server';
 
 type Mode = 'exploration' | 'learning' | 'challenge' | 'listening';
@@ -84,6 +85,7 @@ export function MediaDetailPage() {
   const stopAt = useRef<number | null>(null);
   const [now, setNow] = useState(-1);
   const [mode, setMode] = useState<Mode>('exploration');
+  const script = useScript();
   const [selected, setSelected] = useState<SentenceToken | null>(null);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
   const [showListeningTranscript, setShowListeningTranscript] = useState(false);
@@ -247,7 +249,7 @@ export function MediaDetailPage() {
               <div className="pointer-events-none absolute inset-x-0 bottom-14 flex flex-col items-center gap-1 px-4">
                 {overlayLines.map((s) => (
                   <p key={s.id} className="pointer-events-auto whitespace-pre-line rounded-lg bg-black/75 px-3 py-1 text-center text-xl leading-relaxed">
-                    <TokenText tokens={s.tokens} known={known} learning={mode === 'learning'} onToken={setSelected} />
+                    <TokenText tokens={s.tokens} known={known} learning={mode === 'learning'} script={mode === 'learning' ? script : undefined} onToken={setSelected} />
                   </p>
                 ))}
               </div>
@@ -290,7 +292,7 @@ export function MediaDetailPage() {
           ))}
         </div>
         <p className="text-xs text-violet-200/60">{MODES.find((x) => x.id === mode)!.blurb}</p>
-        {mode === 'learning' && <p className="text-xs text-violet-200/40">Readings follow your known vocabulary, not per-kanji knowledge (not built yet).</p>}
+        {mode === 'learning' && <p className="text-xs text-violet-200/40">Learning mode writes words in kana until you read them well in reviews; kanji come in gradually. Switch to native to see the subtitles as written.</p>}
         {(mode === 'learning' || mode === 'challenge') && !hasVideo && segments.length > 0 && (
           <p className="text-xs text-violet-200/40">Attach the video to see these subtitles over the picture; the transcript below uses the same mode.</p>
         )}
@@ -332,7 +334,7 @@ export function MediaDetailPage() {
                       known line hidden · show
                     </button>
                   ) : (
-                    <TokenText tokens={s.tokens} known={known} learning={mode === 'learning'} onToken={setSelected} />
+                    <TokenText tokens={s.tokens} known={known} learning={mode === 'learning'} script={mode === 'learning' ? script : undefined} onToken={setSelected} />
                   )}
                   {showEnglish && s.translation && !hidden && (
                     <p lang="en" className="mt-0.5 text-sm text-violet-200/60">{s.translation}</p>

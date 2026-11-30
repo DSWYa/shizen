@@ -37,7 +37,7 @@ describe('TalkPage', () => {
   it('plays a first meeting: accepts a slot answer, explains alternatives, saves the transcript', async () => {
     const user = userEvent.setup();
     renderAt('/learn/talk/first-meeting');
-    expect(await screen.findByText('はじめまして。佐藤です。')).toBeInTheDocument();
+    expect(await screen.findByText('はじめまして。さとうです。' /* kana first: a new learner reads no kanji yet */)).toBeInTheDocument();
     const input = await screen.findByRole('textbox', { name: 'Your reply in Japanese' });
     await user.type(input, 'はじめまして。ジョーです。');
     await user.click(screen.getByRole('button', { name: 'Reply' }));
@@ -74,7 +74,7 @@ describe('TalkPage', () => {
     const user = userEvent.setup();
     renderAt('/learn/talk/ramen-shop');
     await user.click(await screen.findByRole('button', { name: 'Show me how' }));
-    expect(screen.getByText('一人です。')).toBeInTheDocument();
+    expect(screen.getByText('ひとりです。')).toBeInTheDocument();
     await user.type(screen.getByRole('textbox', { name: 'Your reply in Japanese' }), 'ひとりです');
     await user.click(screen.getByRole('button', { name: 'Reply' }));
     await user.click(await screen.findByRole('button', { name: 'Continue' }));

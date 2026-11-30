@@ -2,6 +2,7 @@ import type { SceneAnchor } from '@shizen/engine';
 import { Button, Card, ListenButton } from '../../../components';
 import { useJapaneseVoice } from '../../../hooks/use-japanese-voice';
 import { TokenText } from '../../media/TokenText';
+import { useScript } from '../../../hooks/use-script';
 import { ScenePlayer } from './media';
 import { useAnchor } from './SceneStep';
 
@@ -9,6 +10,7 @@ import { useAnchor } from './SceneStep';
 export function RelistenStep({ anchor, known, playable, onDone }: {
   anchor: SceneAnchor; known: ReadonlySet<string>; playable: ReadonlySet<string> | null; onDone: () => void;
 }) {
+  const script = useScript();
   const a = useAnchor(anchor);
   const voice = useJapaneseVoice();
   if (a.loading) return <p className="py-12 text-center text-washi-400">Loading the scene…</p>;
@@ -29,7 +31,7 @@ export function RelistenStep({ anchor, known, playable, onDone }: {
       ) : null}
       <details className="text-washi-300">
         <summary className="cursor-pointer text-sm text-washi-400">Show the text</summary>
-        <p lang="ja" className="mt-2 text-2xl leading-relaxed text-washi-50"><TokenText tokens={a.tokens} known={known} /></p>
+        <p lang="ja" className="mt-2 text-2xl leading-relaxed text-washi-50"><TokenText tokens={a.tokens} known={known} script={script} /></p>
         {a.english && <p className="mt-1">{a.english}</p>}
       </details>
       <Button onClick={onDone}>Finish</Button>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { VoiceMissingNote } from '../../components';
 import { useJapaneseVoice } from '../../hooks/use-japanese-voice';
 import { speakJapanese } from '../../services/speech';
+import { useScript } from '../../hooks/use-script';
 import type { Exercise, Provenance, Register, Sentence } from '@shizen/engine';
 
 const PROVENANCE_LABEL: Record<Provenance, string> = {
@@ -59,7 +60,7 @@ function JaText({ text }: { text: string }) {
   );
 }
 
-function AudioPrompt({ text, revealed }: { text: string; revealed: boolean }) {
+function AudioPrompt({ text, shownText = text, revealed }: { text: string; shownText?: string; revealed: boolean }) {
   const voice = useJapaneseVoice();
   const [showText, setShowText] = useState(false);
   if (voice === 'unsupported' || voice === 'missing') {
@@ -67,7 +68,7 @@ function AudioPrompt({ text, revealed }: { text: string; revealed: boolean }) {
       <div className="space-y-2">
         {voice === 'missing' ? <VoiceMissingNote /> : <p className="text-sm opacity-70">Audio playback isn't available in this browser.</p>}
         {showText || revealed ? (
-          <JaText text={text} />
+          <JaText text={shownText} />
         ) : (
           <button type="button" className="rounded-xl border border-white/15 px-3 py-2 text-sm" onClick={() => setShowText(true)}>
             Show the text instead
@@ -85,7 +86,7 @@ function AudioPrompt({ text, revealed }: { text: string; revealed: boolean }) {
       >
         ▶ Play audio <span className="text-xs opacity-60">(device voice)</span>
       </button>
-      {revealed && <JaText text={text} />}
+      {revealed && <JaText text={shownText} />}
     </div>
   );
 }
@@ -93,10 +94,13 @@ function AudioPrompt({ text, revealed }: { text: string; revealed: boolean }) {
 /** The read-only part of an exercise: instruction, prompt and sentence context. */
 export function ExercisePrompt({ exercise, revealed }: { exercise: Exercise; revealed: boolean }) {
   const { prompt, sentence } = exercise;
+  const script = useScript();
+  // What was said, written kana first (the audio itself uses the real sentence).
+  const shownAudio = prompt.audioText && sentence && prompt.audioText === sentence.ja ? script.text(sentence.tokens) : prompt.audioText;
   return (
     <div className="space-y-4">
       <p className="text-sm uppercase tracking-wide text-violet-200/80">{exercise.instruction}</p>
-      {prompt.audioText && <AudioPrompt text={prompt.audioText} revealed={revealed} />}
+      {prompt.audioText && <AudioPrompt text={prompt.audioText} shownText={shownAudio} revealed={revealed} />}
       {prompt.ja && <JaText text={prompt.ja} />}
       {prompt.romaji && <p className="text-sm opacity-60">{prompt.romaji}</p>}
       {prompt.en && <p className="text-lg">{prompt.en}</p>}

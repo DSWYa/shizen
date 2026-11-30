@@ -5,6 +5,8 @@ import { Button, Card, ListenButton, Pill, ProvenanceBadge, RegisterTag } from '
 import { useJapaneseVoice } from '../../../hooks/use-japanese-voice';
 import { GlossView } from '../../media/Gloss';
 import { TokenText } from '../../media/TokenText';
+import { useScript } from '../../../hooks/use-script';
+import { LearnerWord } from '../LearnerWord';
 import { Breakdown } from './Breakdown';
 import { ScenePlayer, sourceLabel, useClipData } from './media';
 
@@ -38,6 +40,7 @@ export function SceneStep({ anchor, newItemIds, grammarIds, known, playable, onD
   playable: ReadonlySet<string> | null;
   onDone: () => void;
 }) {
+  const script = useScript();
   const a = useAnchor(anchor);
   const voice = useJapaneseVoice();
   const [rawPhase, setPhase] = useState<Phase>('listen');
@@ -99,7 +102,7 @@ export function SceneStep({ anchor, newItemIds, grammarIds, known, playable, onD
       ) : (
         <div className="space-y-4">
           <p lang="ja" className="text-2xl leading-relaxed text-washi-50 sm:text-3xl">
-            <TokenText tokens={a.tokens} known={known} learning onToken={setSelected} />
+            <TokenText tokens={a.tokens} known={known} learning script={script} onToken={setSelected} />
           </p>
           {caught.trim() && <p className="text-sm text-washi-400">You caught: <span className="text-washi-200">{caught.trim()}</span></p>}
 
@@ -108,8 +111,7 @@ export function SceneStep({ anchor, newItemIds, grammarIds, known, playable, onD
               {selected && (
                 <div className="rounded-(--radius-control) border border-sumi-600 bg-sumi-850 px-4 py-3 text-sm" aria-live="polite">
                   <p lang="ja" className="text-base text-washi-50">
-                    {selected.surface}
-                    {selected.reading && selected.reading !== selected.surface && <span className="ml-2 text-washi-400">{selected.reading}</span>}
+                    <LearnerWord token={selected} />
                   </p>
                   {selectedVocab ? <p className="text-washi-200">{selectedVocab.meanings.join('; ')}</p>
                     : selected.gloss ? <GlossView gloss={selected.gloss} />

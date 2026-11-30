@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { ClozeTask } from '@shizen/engine';
 import { Button, Card, cx, ProvenanceBadge } from '../../../components';
+import { content } from '@shizen/engine/content';
+import { useScript } from '../../../hooks/use-script';
 import { LinePlayButton, sourceLabel, useMediaRows } from './media';
 
 /**
@@ -16,6 +18,17 @@ export function ClozeStep({ tasks, onDone }: { tasks: ClozeTask[]; onDone: () =>
   const task = tasks[Math.min(i, tasks.length - 1)]!;
   const reveal = solved || wrong.length >= 2;
   const answer = task.options.find((o) => o.id === task.targetId)!;
+  // Kana first: the line and the choices as this learner should see them.
+  const script = useScript();
+  const cut = task.line.tokens.findIndex((t) => t.vocabId === task.targetId);
+  const before = cut >= 0 ? script.text(task.line.tokens.slice(0, cut)) : task.before;
+  const gap = cut >= 0 ? script.token(task.line.tokens[cut]!).text : task.gap;
+  const after = cut >= 0 ? script.text(task.line.tokens.slice(cut + 1)) : task.after;
+  const optionLabel = (id: string, fallback: string) => {
+    const v = content.vocab.get(id);
+    return v ? script.word(v).text : fallback;
+  };
+  const answerLabel = optionLabel(answer.id, answer.label);
 
   const choose = (id: string) => {
     if (reveal) return;
@@ -32,11 +45,11 @@ export function ClozeStep({ tasks, onDone }: { tasks: ClozeTask[]; onDone: () =>
       <ProvenanceBadge provenance="authentic" source={sourceLabel(media.get(task.line.mediaId), task.line.start_ms)} />
       <p className="text-washi-300">A real line from your shows. Which word goes in the gap? It may be said in a different form.</p>
       <p lang="ja" className="text-2xl leading-relaxed text-washi-50">
-        {task.before}
+        {before}
         <span className={cx('mx-1 inline-block min-w-16 rounded border-b-2 px-1 text-center', reveal ? 'border-wakatake-400 text-wakatake-200' : 'border-washi-400 text-transparent')}>
-          {reveal ? task.gap : '＿'}
+          {reveal ? gap : '＿'}
         </span>
-        {task.after}
+        {after}
       </p>
       <div className="flex flex-wrap gap-2">
         {task.options.map((o) => (
@@ -52,7 +65,7 @@ export function ClozeStep({ tasks, onDone }: { tasks: ClozeTask[]; onDone: () =>
                   : 'border-sumi-500 bg-sumi-700 hover:border-fuji-600',
             )}
           >
-            <span lang="ja" className="text-lg text-washi-50">{o.label}</span>
+            <span lang="ja" className="text-lg text-washi-50">{optionLabel(o.id, o.label)}</span>
             {reveal && <span className="text-sm text-washi-300">{o.meaning}</span>}
           </button>
         ))}
@@ -61,8 +74,8 @@ export function ClozeStep({ tasks, onDone }: { tasks: ClozeTask[]; onDone: () =>
         <div className="space-y-3">
           <p className="text-washi-200">
             {solved && wrong.length === 0 ? 'Yes: ' : 'It’s '}
-            <span lang="ja" className="text-fuji-200">{answer.label}</span> ({answer.meaning})
-            {task.gap !== answer.label && <>, said here as <span lang="ja" className="text-fuji-200">{task.gap}</span></>}.
+            <span lang="ja" className="text-fuji-200">{answerLabel}</span> ({answer.meaning})
+            {gap !== answerLabel && <>, said here as <span lang="ja" className="text-fuji-200">{gap}</span></>}.
           </p>
           {task.line.translation && <p className="text-washi-300">{task.line.translation}</p>}
           <div className="flex flex-wrap gap-2">
