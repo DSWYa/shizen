@@ -23,6 +23,29 @@ Facts marked **verified** were checked against the official source on the resear
 
 Then add **Yotsuba&!** volume 1 in Japanese as your first manga purchase (item 17 below).
 
+## To fill the gaps in real-clip audio (added 2026-11-30)
+
+Listen buttons now play real lines from your episodes. With the three episodes
+imported, 133 of 314 active course words have a real line. These shows target
+the words that don't. Each has Japanese subtitles on Jimaku (checked 2026-11-30),
+so timing is accurate after the media tool's auto-sync. Episode 1–3 of each is
+plenty to start.
+
+| Show | Jimaku | Fills these gaps |
+|---|---|---|
+| Polar Bear Café (more episodes) | [362](https://jimaku.cc/entry/362) | Café ordering and paying: ください, お願いします, ありがとうございます, いくら, sizes, hot/iced |
+| Yuru Camp△ | [681](https://jimaku.cc/entry/681) | Shopping (安い, 高い, いくら), buses and trains, days and plans (明日, 週末, 今度), LINE-style messages |
+| Komi Can't Communicate (Komi-san wa, Komyushou desu.) | [1226](https://jimaku.cc/entry/1226) | Self-introductions (はじめまして, 趣味, よろしく), making friends, exchanging contacts (連絡先, 交換) |
+| Skip to Loafer | [1924](https://jimaku.cc/entry/1924) | Arriving in Tokyo: trains, 乗り換え, 改札, 道に迷いました; class self-intros; plans with friends |
+| Tamako Market | [1720](https://jimaku.cc/entry/1720) | A shopping street: いらっしゃいませ, 袋, いくら, 安い, colours and sizes |
+| Bocchi the Rock! | [1648](https://jimaku.cc/entry/1648) | Arranging practice and gigs (何時, 土曜日, 会う, 遅れる, ごめん), casual chat, LINE |
+| SPY×FAMILY | [1251](https://jimaku.cc/entry/1251) | Polite ↔ casual switching, school interviews and introductions, family daily life |
+| Mob Psycho 100 (action) | [893](https://jimaku.cc/entry/893) | Everyday casual speech plus a polite consulting office, in a show closer to Soul Eater and Fire Force |
+
+Gaps your current episodes already cover well: casual conversation (45 of 55
+words have a real line). The biggest gaps: making plans (18 of 64) and getting
+around (14 of 44).
+
 ## Your picks (added 2026-11-29)
 
 You asked for these by name. They're listed in the order to start them, easiest first.
