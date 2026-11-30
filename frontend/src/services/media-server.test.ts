@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   fetchServerLibrary, getServerConfig, getServerStatus, mixedContentProblem, normaliseServerUrl, pairFromLocation,
-  serverEpisodeId, serverFileUrl, setServerConfig,
+  isLocalOnly, pairingLinkFor, parsePairingText, serverEpisodeId, serverFileUrl, setServerConfig,
 } from './media-server';
 
 const TOKEN = 'x'.repeat(43);
@@ -36,6 +36,21 @@ describe('media server config', () => {
     expect(clear).toHaveBeenCalled();
     expect(getServerConfig()).toEqual({ url: 'http://localhost:8787', token: TOKEN });
     expect(pairFromLocation({ hash: '#something-else' }, clear)).toBe(false);
+  });
+
+  it('reads a pasted link or a bare key, and rejects a cut-off key', () => {
+    const link = pairingLinkFor({ url: 'https://pc.tail1.ts.net', token: TOKEN }, 'https://dswya.github.io/shizen/#/settings');
+    expect(link).toBe(`https://dswya.github.io/shizen/#media-server=${encodeURIComponent('https://pc.tail1.ts.net')}&token=${TOKEN}`);
+    expect(parsePairingText(` ${link} `)).toEqual({ url: 'https://pc.tail1.ts.net', token: TOKEN });
+    expect(parsePairingText(TOKEN)).toEqual({ url: null, token: TOKEN });
+    expect(parsePairingText(link.slice(0, -15))).toBeNull();
+    expect(parsePairingText(TOKEN.slice(0, 20))).toBeNull();
+    expect(pairFromLocation({ hash: link.slice(link.indexOf('#'), -15) }, vi.fn())).toBe(false);
+  });
+
+  it('knows which addresses only work on the PC itself', () => {
+    expect(isLocalOnly('http://localhost:8787')).toBe(true);
+    expect(isLocalOnly('https://pc.tail1.ts.net')).toBe(false);
   });
 
   it('reads server keys', () => {

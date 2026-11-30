@@ -1,7 +1,8 @@
 import { useId, useState, useSyncExternalStore } from 'react';
 import { Button, Card, Pill, SectionHeader } from '../../components';
 import {
-  getServerConfig, getServerStatus, mixedContentProblem, normaliseServerUrl, setServerConfig, subscribeServer,
+  getServerConfig, getServerStatus, isLocalOnly, MIN_TOKEN_LENGTH, mixedContentProblem, normaliseServerUrl, pairingLinkFor,
+  parsePairingText, setServerConfig, subscribeServer,
 } from '../../services/media-server';
 import type { ServerSyncResult } from '../media/server-sync';
 
@@ -26,11 +27,31 @@ export function MediaServerSection() {
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [copied, setCopied] = useState<{ link: string; message: string } | null>(null);
   const urlId = useId();
   const tokenId = useId();
 
   const normalised = normaliseServerUrl(url);
   const problem = normalised ? mixedContentProblem(normalised) : null;
+  const parsedKey = token.trim() ? parsePairingText(token) : null;
+  const keyProblem = token.trim() && !parsedKey
+    ? `That key is incomplete (it should be ${MIN_TOKEN_LENGTH}+ letters and numbers). Long links often get cut off when copied; paste the whole pairing link here instead.`
+    : null;
+  const onKeyChange = (text: string) => {
+    setToken(text);
+    const parsed = parsePairingText(text);
+    if (parsed?.url) setUrl(parsed.url);
+  };
+  const copyLink = async () => {
+    if (!config) return;
+    const link = pairingLinkFor(config, location.origin + import.meta.env.BASE_URL);
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied({ link, message: 'Copied. Send it to yourself (for example by email or a note to yourself) and open it on the other device.' });
+    } catch {
+      setCopied({ link, message: "This browser didn't allow copying. Select the whole link below and copy it." });
+    }
+  };
 
   const check = async () => {
     setBusy(true);
@@ -46,8 +67,8 @@ export function MediaServerSection() {
     }
   };
   const save = () => {
-    if (!normalised || token.trim().length < 20) return;
-    setServerConfig({ url: normalised, token: token.trim() });
+    if (!normalised || !parsedKey) return;
+    setServerConfig({ url: normalised, token: parsedKey.token });
     setToken('');
     setEditing(false);
     void check();
@@ -71,6 +92,9 @@ export function MediaServerSection() {
           <div className="flex flex-wrap gap-2">
             <Button disabled={busy} onClick={() => void check()}>{busy ? 'Checking…' : 'Check for new episodes'}</Button>
             <Button variant="secondary" onClick={() => setEditing(true)}>Change</Button>
+            {!isLocalOnly(config.url) && (
+              <Button variant="secondary" onClick={() => void copyLink()}>Copy link for another device</Button>
+            )}
             <Button variant="ghost" onClick={() => { setServerConfig(null); setEditing(true); setNote(null); }}>Disconnect</Button>
           </div>
         ) : (
@@ -81,16 +105,24 @@ export function MediaServerSection() {
             </label>
             {problem && <p className="text-kohaku-300">{problem}</p>}
             <label htmlFor={tokenId} className="grid gap-1 text-washi-300">
-              Key
-              <input id={tokenId} type="password" className={inputClass} value={token} onChange={(e) => setToken(e.target.value)} autoComplete="off" spellCheck={false} />
+              Key (or paste the whole pairing link)
+              <input id={tokenId} type="password" className={inputClass} value={token} onChange={(e) => onKeyChange(e.target.value)} autoComplete="off" spellCheck={false} />
             </label>
+            {keyProblem && <p className="text-kohaku-300">{keyProblem}</p>}
             <div className="flex flex-wrap gap-2">
-              <Button disabled={!normalised || token.trim().length < 20 || !!problem} onClick={save}>Connect</Button>
+              <Button disabled={!normalised || !parsedKey || !!problem} onClick={save}>Connect</Button>
               {config && <Button variant="ghost" onClick={() => setEditing(false)}>Cancel</Button>}
             </div>
           </div>
         )}
         {note && <p role="status" className="text-washi-300">{note}</p>}
+        {copied && (
+          <div className="grid gap-1.5">
+            <p role="status" className="text-washi-300">{copied.message} It contains the server's key, so don't post it anywhere.</p>
+            <input readOnly aria-label="Pairing link for another device" className={`${inputClass} font-mono text-xs`} value={copied.link}
+              onFocus={(e) => e.currentTarget.select()} />
+          </div>
+        )}
 
         <details className="max-w-prose text-washi-400">
           <summary className="cursor-pointer text-washi-300">How to set it up</summary>

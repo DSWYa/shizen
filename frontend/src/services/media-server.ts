@@ -120,15 +120,43 @@ export function setServerConfig(config: ServerConfig | null): void {
  * The fragment never reaches any server. Save it and clear it from the address bar.
  */
 export function pairFromLocation(loc: Pick<Location, 'hash'> = location, clear = () => history.replaceState(null, '', location.pathname + location.search)): boolean {
-  const hash = loc.hash.replace(/^#/, '');
-  if (!hash.includes('media-server=')) return false;
-  const params = new URLSearchParams(hash);
-  const url = normaliseServerUrl(params.get('media-server') ?? '');
-  const token = params.get('token') ?? '';
+  if (!loc.hash.includes('media-server=')) return false;
+  const parsed = parsePairingText(loc.hash);
   clear();
-  if (!url || token.length < 20) return false;
-  setServerConfig({ url, token });
+  if (!parsed?.url) return false;
+  setServerConfig({ url: parsed.url, token: parsed.token });
   return true;
+}
+
+/** The server's keys are 43 characters; anything much shorter was cut off while copying. */
+export const MIN_TOKEN_LENGTH = 32;
+const TOKEN_RE = /^[A-Za-z0-9_-]+$/;
+
+/**
+ * What the learner pasted into the Key field: a whole pairing link (address and
+ * key) or just the key. Null when it can't be a key.
+ */
+export function parsePairingText(text: string): { url: string | null; token: string } | null {
+  const raw = text.trim();
+  const hashAt = raw.indexOf('#');
+  if (raw.includes('media-server=') || raw.includes('token=')) {
+    const params = new URLSearchParams(hashAt >= 0 ? raw.slice(hashAt + 1) : raw);
+    const token = (params.get('token') ?? '').trim();
+    if (token.length < MIN_TOKEN_LENGTH || !TOKEN_RE.test(token)) return null;
+    return { url: normaliseServerUrl(params.get('media-server') ?? ''), token };
+  }
+  return raw.length >= MIN_TOKEN_LENGTH && TOKEN_RE.test(raw) ? { url: null, token: raw } : null;
+}
+
+/** A link that pairs another device with this server (the key stays in the #fragment). */
+export function pairingLinkFor(config: ServerConfig, appUrl: string): string {
+  return `${appUrl.split('#')[0]}#media-server=${encodeURIComponent(config.url)}&token=${encodeURIComponent(config.token)}`;
+}
+
+/** True when the address only works on the PC itself, so it can't pair another device. */
+export function isLocalOnly(url: string): boolean {
+  const host = new URL(url).hostname;
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
 }
 
 function isLibrary(v: unknown): v is ServerLibrary {
@@ -151,7 +179,7 @@ export async function fetchServerLibrary({ force = false } = {}): Promise<Server
     if (status.state !== 'ok') setStatus({ state: 'checking' });
     try {
       const res = await fetch(`${config.url}/api/library`, { headers: { Authorization: `Bearer ${config.token}` }, cache: 'no-store' });
-      if (res.status === 401) throw new Error('The server rejected the key. Open the pairing link the server printed again.');
+      if (res.status === 401) throw new Error('The server rejected the key. On a device that works, use Settings → Media server → "Copy link for another device", or paste the whole pairing link under Change. A link copied from the server window can get cut off.');
       if (!res.ok) throw new Error(`The server answered ${res.status}.`);
       const body: unknown = await res.json();
       if (!isLibrary(body)) throw new Error("That address answered, but it isn't a SHIZEN media server.");
