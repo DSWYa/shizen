@@ -61,6 +61,23 @@ an https page. Nothing is opened to the internet.
 With Tailscale on, the phone streams from the PC wherever you are, as long as
 the PC is on and the server is running.
 
+## On any device, with nothing to install (Tailscale Funnel)
+
+This is the setup in use on this PC. Only the PC runs Tailscale. Funnel gives the
+server a public https address, so any browser can pair with it:
+
+1. Install Tailscale on the PC and sign in (`winget install Tailscale.Tailscale`).
+2. `tailscale funnel --bg 8787`. The first time, it prints a link to enable
+   Funnel (and HTTPS) for the tailnet. Open it and click Enable.
+3. Save the address it prints in `generated\server\public-url` and restart the
+   media server. It then prints a pairing link for other devices.
+4. Open that link once on each computer or phone, and sign in to SHIZEN there.
+
+The server is then reachable from the internet. The episode list needs the key,
+and file links are signed and expire, but the pairing link works like a password:
+don't share it. If it leaks, restart the server with `--new-token` and pair your
+devices again. To turn Funnel off: `tailscale funnel --https=443 off`.
+
 ## Starting it with Windows (optional)
 
 To have the server start when you log in, copy the desktop shortcut into your
@@ -69,7 +86,7 @@ Startup folder (Win+R → `shell:startup`).
 ## What it serves, and to whom
 
 - It listens on 127.0.0.1 only (this PC). Other devices reach it only through
-  `tailscale serve`.
+  `tailscale serve` (your own devices) or `tailscale funnel` (the internet).
 - The episode list needs the key. File links are signed and expire after about
   a day, and only the files the library lists can be fetched (no paths).
 - Only SHIZEN's own address (and the local dev server) may call it from a browser.
