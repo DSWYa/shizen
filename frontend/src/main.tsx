@@ -7,6 +7,10 @@ import { installScheduleRecompute } from './services/schedule-recompute';
 
 installScheduleRecompute();
 initAuth();
+// Re-link imported episodes when the curriculum has grown (lazy, off the critical path).
+setTimeout(() => {
+  void import('./features/media/relink').then((m) => m.relinkStoredMedia()).catch(() => undefined);
+}, 2000);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

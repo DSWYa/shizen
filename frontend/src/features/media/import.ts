@@ -3,10 +3,10 @@ import {
   buildLinker, computeMediaStats, importBundleSegments, parseBundle, parseSubtitles,
   type LexiconEntry, type MediaBundle, type ParsedSegment,
 } from '@shizen/engine/media/index';
-import type { MediaRow, MediaType, SentenceToken } from '@shizen/engine';
+import type { MediaRow, MediaType, SentenceToken, SourceToken } from '@shizen/engine';
 import { putRow, softDelete } from '../../services/db';
 
-export type ImportedSegment = ParsedSegment & { tokens: SentenceToken[]; translation?: string | null };
+export type ImportedSegment = ParsedSegment & { tokens: SentenceToken[]; translation?: string | null; sourceTokens?: SourceToken[] | null };
 
 export interface PreparedImport {
   fileName: string;
@@ -109,6 +109,7 @@ export async function saveImport(
       tokens: s.tokens,
       speaker: s.speaker,
       translation: s.translation ?? null,
+      source_tokens: s.sourceTokens ?? null,
     });
   }
   return id;
@@ -138,6 +139,7 @@ export async function replaceTranscript(
       tokens: s.tokens,
       speaker: s.speaker,
       translation: s.translation ?? null,
+      source_tokens: s.sourceTokens ?? null,
     });
   }
   await putRow('media', {

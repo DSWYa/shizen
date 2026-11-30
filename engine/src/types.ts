@@ -366,6 +366,21 @@ export interface MediaSegmentRow extends SyncRow {
    * says where it came from. Absent on rows imported before translations existed.
    */
   translation?: string | null;
+  /**
+   * The tokenizer's (SudachiPy) morphemes for `text`, kept so `tokens` can be
+   * re-linked in the browser whenever the curriculum grows. Absent for plain
+   * subtitle imports and rows imported before this existed.
+   */
+  source_tokens?: SourceToken[] | null;
+}
+
+/** One morpheme from the local tokenizer (scripts/media). Mirrors media BundleToken. */
+export interface SourceToken {
+  surface: string;
+  reading?: string;
+  lemma?: string;
+  lemma_reading?: string;
+  pos?: string;
 }
 
 export interface UserPreferencesRow extends SyncRow {

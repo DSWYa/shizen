@@ -205,65 +205,104 @@ function isConjugationTail(t: BundleToken, prevPos: string | undefined): boolean
 }
 
 export interface BundleImport {
-  segments: (ParsedSegment & { tokens: SentenceToken[]; translation: string | null })[];
+  segments: (ParsedSegment & { tokens: SentenceToken[]; translation: string | null; sourceTokens: BundleToken[] | null })[];
   /** Segments whose bundle tokens did not reproduce the text and were re-linked with the lexicon linker. */
   relinked: number;
 }
 
 /**
- * Turn bundle segments into segments with linked SentenceTokens.
- * Sudachi tokens are linked by lemma; segments without usable tokens fall
- * back to the in-browser lexicon linker.
+ * Bump whenever the linking rules below change, so stored media is re-linked
+ * (see `lexiconFingerprint`).
  */
-export function importBundleSegments(bundle: MediaBundle, lexicon: readonly LexiconEntry[]): BundleImport {
+export const LINKER_VERSION = 3;
+
+/**
+ * Link one segment. Sudachi tokens (when they reproduce the text) are linked by
+ * lemma; otherwise the in-browser lexicon linker is used. `fromSource` says which.
+ */
+export type SegmentLinker = (text: string, sourceTokens: readonly BundleToken[] | null | undefined) => { tokens: SentenceToken[]; fromSource: boolean };
+
+export function createSegmentLinker(lexicon: readonly LexiconEntry[]): SegmentLinker {
   const lookup = buildLemmaIndex(lexicon);
   const phrases = buildPhraseIndex(lexicon);
   const linker = buildLinker(lexicon);
+  return (text, src) => {
+    if (!src || src.map((t) => t.surface).join('') !== text) return { tokens: linker.link(text), fromSource: false };
+    const tokens: SentenceToken[] = [];
+    let prevPos: string | undefined;
+    for (let i = 0; i < src.length; i++) {
+      const t = src[i]!;
+      const phrase = matchPhrase(src, i, phrases);
+      if (phrase) {
+        const run = src.slice(i, i + phrase.n);
+        tokens.push({
+          surface: run.map((x) => x.surface).join(''),
+          reading: run.map((x) => kataToHira(x.reading ?? x.surface)).join(''),
+          vocabId: phrase.id,
+        });
+        prevPos = undefined; // a fixed phrase is not conjugated further
+        i += phrase.n - 1;
+        continue;
+      }
+      // The CLI only writes lemma_reading when the lemma differs from the surface.
+      const vocabId = lookup(t.lemma, t.lemma_reading ?? (t.lemma === t.surface ? t.reading : undefined), t.pos);
+      const prev = tokens[tokens.length - 1];
+      // Fold auxiliaries into the verb/adjective they conjugate (食べ+まし+た → 食べました),
+      // matching how the in-browser linker treats inflected forms.
+      if (prev && !vocabId && isConjugationTail(t, prevPos)) {
+        prev.surface += t.surface;
+        if (prev.reading !== undefined) prev.reading += kataToHira(t.reading ?? t.surface);
+        continue;
+      }
+      const tok: SentenceToken = { surface: t.surface };
+      if (t.reading) tok.reading = kataToHira(t.reading);
+      if (vocabId) tok.vocabId = vocabId;
+      tokens.push(tok);
+      prevPos = t.pos;
+    }
+    return { tokens, fromSource: true };
+  };
+}
+
+/**
+ * A short fingerprint of everything linking depends on: the lexicon's ids,
+ * spellings, readings and parts of speech, plus LINKER_VERSION. When it changes,
+ * stored media should be re-linked.
+ */
+export function lexiconFingerprint(lexicon: readonly LexiconEntry[]): string {
+  let h = 0x811c9dc5;
+  const feed = (str: string) => {
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+  };
+  feed(`v${LINKER_VERSION}|`);
+  for (const e of [...lexicon].sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0))) {
+    feed(`${e.id}|${e.written}|${e.reading}|${(e.alternates ?? []).join(',')}|${e.pos ?? ''};`);
+  }
+  return `${LINKER_VERSION}-${lexicon.length}-${h.toString(36)}`;
+}
+
+/**
+ * Turn bundle segments into segments with linked SentenceTokens.
+ * Sudachi tokens are linked by lemma; segments without usable tokens fall
+ * back to the in-browser lexicon linker. The Sudachi tokens are returned as
+ * `sourceTokens` so the app can store them and re-link when the course grows.
+ */
+export function importBundleSegments(bundle: MediaBundle, lexicon: readonly LexiconEntry[]): BundleImport {
+  const link = createSegmentLinker(lexicon);
   let relinked = 0;
   const segments = [...bundle.segments]
     .sort((a, b) => (a.start_ms ?? Infinity) - (b.start_ms ?? Infinity) || a.idx - b.idx)
     .map((s, idx) => {
       const nonDialogue = cleanCueText(s.text).nonDialogue;
-      let tokens: SentenceToken[];
-      if (s.tokens && s.tokens.map((t) => t.surface).join('') === s.text) {
-        tokens = [];
-        let prevPos: string | undefined;
-        const src = s.tokens;
-        for (let i = 0; i < src.length; i++) {
-          const t = src[i]!;
-          const phrase = matchPhrase(src, i, phrases);
-          if (phrase) {
-            const run = src.slice(i, i + phrase.n);
-            tokens.push({
-              surface: run.map((x) => x.surface).join(''),
-              reading: run.map((x) => kataToHira(x.reading ?? x.surface)).join(''),
-              vocabId: phrase.id,
-            });
-            prevPos = undefined; // a fixed phrase is not conjugated further
-            i += phrase.n - 1;
-            continue;
-          }
-          // The CLI only writes lemma_reading when the lemma differs from the surface.
-          const vocabId = lookup(t.lemma, t.lemma_reading ?? (t.lemma === t.surface ? t.reading : undefined), t.pos);
-          const prev = tokens[tokens.length - 1];
-          // Fold auxiliaries into the verb/adjective they conjugate (食べ+まし+た → 食べました),
-          // matching how the in-browser linker treats inflected forms.
-          if (prev && !vocabId && isConjugationTail(t, prevPos)) {
-            prev.surface += t.surface;
-            if (prev.reading !== undefined) prev.reading += kataToHira(t.reading ?? t.surface);
-            continue;
-          }
-          const tok: SentenceToken = { surface: t.surface };
-          if (t.reading) tok.reading = kataToHira(t.reading);
-          if (vocabId) tok.vocabId = vocabId;
-          tokens.push(tok);
-          prevPos = t.pos;
-        }
-      } else {
-        relinked++;
-        tokens = linker.link(s.text);
-      }
-      return { idx, start_ms: s.start_ms, end_ms: s.end_ms, text: s.text, speaker: s.speaker, nonDialogue, tokens, translation: s.translation };
+      const { tokens, fromSource } = link(s.text, s.tokens);
+      if (!fromSource) relinked++;
+      return {
+        idx, start_ms: s.start_ms, end_ms: s.end_ms, text: s.text, speaker: s.speaker, nonDialogue, tokens,
+        translation: s.translation, sourceTokens: fromSource ? s.tokens : null,
+      };
     });
   return { segments, relinked };
 }
