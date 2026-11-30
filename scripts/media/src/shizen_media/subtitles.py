@@ -48,6 +48,8 @@ def _strip_ruby(text: str) -> str:
 KAOMOJI = re.compile(r"[～~]?[oOヽ٩]?[（(][^ぁ-ゖァ-ヺ一-鿿A-Za-z\n]{1,14}[）)][～~]?[ツノﾉ/oOو۶]?")
 # Arms that are latin letters next to face characters, e.g. （～o￣▽￣)～o
 KAOMOJI_ARMS = re.compile(r"[（(][～~]?[oO]?[￣▽≧≦^ω・´｀＾*＊\s]{2,12}[）)][～~]?[oO]?")
+# Fansub group credits and URLs ("本字幕由諸神字幕組出品…", "翻译：…"), never dialogue.
+CREDIT = re.compile(r"字幕[組组]|https?://|www\.|翻[译譯]\s*[:：]|后期\s*[:：]|後期\s*[:：]|校[对對]\s*[:：]")
 _SOUND_END = ("音", "声", "息", "息遣い", "いびき", "アナウンス", "音楽", "BGM", "SE")
 
 
@@ -95,7 +97,7 @@ def _finalize(cues: list[tuple[int | None, int | None, str, str | None]]) -> lis
     cleaned = []
     for order, (start, end, text, speaker) in enumerate(cues):
         t, spk = clean_cue(text, speaker or None)
-        if t:
+        if t and not CREDIT.search(t):
             cleaned.append((start if start is not None else float("inf"), order, start, end, t, spk))
     cleaned.sort(key=lambda c: (c[0], c[1]))
     return [

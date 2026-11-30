@@ -62,3 +62,11 @@ def test_closed_caption_labels_and_kaomoji_leave_the_text():
     assert clean_cue("旦那 何しやしょうか(｀・ω・´)")[0] == "旦那 何しやしょうか"
     assert clean_cue("やってみたいなあ パンダカフェ（～o￣▽￣)～o")[0] == "やってみたいなあ パンダカフェ"
     assert clean_cue("０８１０(マルハチヒトマル) 鎮魂")[0] == "０８１０(マルハチヒトマル) 鎮魂"
+
+
+def test_fansub_credits_are_dropped():
+    from shizen_media.subtitles import parse_subtitles
+
+    srt = "1\n00:00:01,000 --> 00:00:02,000\n本字幕由諸神字幕組出品 www.example.org\n\n2\n00:00:03,000 --> 00:00:04,000\nいらっしゃいませ\n"
+    segs, _ = parse_subtitles(srt, "x.srt")
+    assert [s["text"] for s in segs] == ["いらっしゃいませ"]

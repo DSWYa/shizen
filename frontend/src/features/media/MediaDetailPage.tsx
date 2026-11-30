@@ -138,7 +138,12 @@ export function MediaDetailPage() {
     const prepared = prepareImport(await readFileText(file), file.name, lexicon);
     if ('error' in prepared) { setReplaceNote(prepared.error); return; }
     await replaceTranscript(m, (rows ?? []).map((r) => r.id), prepared, lexicon, known);
-    setReplaceNote(`Replaced with ${prepared.segments.length} lines from ${prepared.fileName}.`);
+    setReplaceNote(
+      `Replaced with ${prepared.segments.length} lines from ${prepared.fileName}.` +
+        (/\.json$/i.test(file.name)
+          ? ''
+          : ' This was a plain subtitle file, so words were matched in the browser (approximate). For the most accurate links, choose the .shizen.json file the media tool made in generated/bundles/.'),
+    );
   }
   async function remove() {
     if (!window.confirm(`Remove “${m.title}” and its transcript from your library? The deletion also syncs to your other devices.`)) return;
@@ -337,7 +342,7 @@ export function MediaDetailPage() {
           </button>
         )}
         <label className="cursor-pointer rounded-lg border border-white/10 px-3 py-2 text-violet-200/80 hover:bg-white/5">
-          Replace transcript…
+          Replace transcript… <span className="text-violet-200/50">(.shizen.json from generated/bundles/ links best)</span>
           <input type="file" accept={TRANSCRIPT_ACCEPT} className="sr-only" onChange={(e) => { void replace(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
         <button type="button" onClick={() => void remove()} className="rounded-lg border border-rose-400/30 px-3 py-2 text-rose-200/80 hover:bg-rose-500/10">
