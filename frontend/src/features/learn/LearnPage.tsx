@@ -176,7 +176,7 @@ export function LearnPage() {
           )}
           {plan.steps[0]?.kind === 'clip' && (
             <p className="text-sm text-washi-300">
-              Starts with a real clip from <span className="text-washi-50">{extras?.mediaTitles.get(plan.steps[0].clip.mediaId) ?? 'your media'}</span>.
+              Starts with a real clip from <span className="text-washi-50">{extras?.mediaTitles.get(plan.steps[0].clip.mediaId) || 'your media'}</span>.
             </p>
           )}
           {reviewCount > 0 && (
