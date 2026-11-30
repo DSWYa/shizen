@@ -8,7 +8,7 @@ own or are allowed to access. Do not break DRM.
 | Command | What it does | Needs |
 |---|---|---|
 | `scan` | Lists media files in `media/` and the subtitle, transcript and bundle files that match them | nothing |
-| `process [paths…]` | For every episode under the paths (default all of `media/`): tokenizes its Japanese subtitle file, or transcribes it with large-v3-turbo when there is none (reusing an earlier transcript), then makes the proxy. Skips finished work; `--dry-run` only reports | the `tokenize` and `transcribe` extras, FFmpeg |
+| `process [paths…]` | For every episode under the paths (default all of `media/`): tokenizes its Japanese subtitle file, or transcribes it with large-v3-turbo when there is none (reusing an earlier transcript), then makes the proxy. A downloaded subtitle is **auto-synced** to this release first (offset, 25/23.976 fps speed, and per-section nudges, matched against voice activity in the Japanese audio; `--no-sync` keeps its timing). Skips finished work; `--dry-run` only reports | the `tokenize` and `transcribe` extras, FFmpeg |
 | `transcribe <file>` | Runs faster-whisper and writes `generated/transcripts/<name>.<model>.srt` and `.json` | `transcribe` extra and a model download |
 | `tokenize <subtitle\|transcript.json>` | Runs SudachiPy and writes `generated/bundles/<name>.shizen.json` for the web app to import | `tokenize` extra (or `--no-sudachi`) |
 | `clip <file> --start S --end S` | Cuts a short clip with FFmpeg into `generated/clips/`. Clips are cached by a hash and only made when you ask | FFmpeg on PATH |

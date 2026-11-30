@@ -12,7 +12,8 @@ stores the transcript text and timestamps, and plays clips straight from your fi
    media/anime/soul-eater/ep01.mp4
    ```
    If you have a Japanese subtitle file for an episode, put it next to it with the same
-   name: `ep01.ja.srt` (or `.ass` / `.vtt`). It's more accurate than speech recognition.
+   name: `ep01.ja.srt` (or `.ass` / `.vtt`). It's more accurate than speech recognition. Files from another release (e.g. Jimaku) are
+   synced to your video automatically, so their timing doesn't have to match.
 2. Tell Claude the episodes are in, or run it yourself from the repo root:
    `uv run --project scripts/media shizen-media process media/anime/polar-bear-cafe`
    (`--dry-run` first shows what it will do). For each episode it skips anything already

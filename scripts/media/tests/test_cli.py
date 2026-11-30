@@ -188,7 +188,7 @@ def test_process_prefers_japanese_subtitles_and_skips_english(ws, capsys):
     (d / "ep01.mkv").write_bytes(b"\0" * 10)
     (d / "ep01.en.srt").write_bytes(b"1\n00:00:01,000 --> 00:00:02,000\nGood morning!\n")
     (d / "ep01.srt").write_bytes(SRT.encode("utf-8"))  # untagged but Japanese
-    assert run(ws, "process", "media/anime/show", "--no-proxy", "--no-sudachi") == 0
+    assert run(ws, "process", "media/anime/show", "--no-proxy", "--no-sudachi", "--no-sync") == 0
     out = capsys.readouterr().out
     assert "Japanese subtitles (ep01.srt)" in out
     bundle = json.loads((ws.bundles / "anime" / "show" / "ep01.shizen.json").read_text(encoding="utf-8"))
