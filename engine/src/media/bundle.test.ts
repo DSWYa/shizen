@@ -82,3 +82,49 @@ describe('fixed phrases split by Sudachi', () => {
     expect(segments[1]!.tokens[0]).toMatchObject({ surface: 'よろしくお願いします', vocabId: 'v:yoroshiku-onegaishimasu' });
   });
 });
+
+describe('reading fallback never turns particles into numbers', () => {
+  it('links 二 and 三 written in kanji, but not the particle に or the suffix さん', async () => {
+    const { content } = await import('../content');
+    const lexicon = [...content.vocab.values()];
+    const tok = (surface: string, lemma: string, pos: string, reading = surface) => ({ surface, lemma, lemma_reading: reading, reading, pos });
+    const bundle = parseBundle({
+      kind: 'shizen-media-bundle', version: 1,
+      source: { file: 'x.srt', format: 'srt' },
+      segments: [
+        { idx: 0, start_ms: 0, end_ms: 2000, text: '駅に田中さん', speaker: null,
+          tokens: [tok('駅', '駅', '名詞', 'えき'), tok('に', 'に', '助詞'), tok('田中', '田中', '名詞', 'たなか'), tok('さん', 'さん', '接尾辞')] },
+        { idx: 1, start_ms: 3000, end_ms: 5000, text: '二つと三百円', speaker: null,
+          tokens: [tok('二', '二', '名詞', 'に'), tok('つ', 'つ', '接尾辞'), tok('と', 'と', '助詞'), tok('三', '三', '名詞', 'さん'), tok('百', '百', '名詞', 'ひゃく'), tok('円', '円', '名詞', 'えん')] },
+      ],
+    });
+    if ('error' in bundle) throw new Error(bundle.error);
+    const { segments } = importBundleSegments(bundle.bundle, lexicon);
+    const ids = (i: number) => segments[i]!.tokens.map((t) => t.vocabId ?? null);
+    expect(ids(0)[1]).toBeNull(); // に is a particle
+    expect(ids(0)).not.toContain('v:ni');
+    expect(ids(1)[0]).toBe('v:futatsu'); // 二つ is a phrase in the lexicon
+    expect(ids(1)).toContain('v:san-number');
+  });
+});
+
+describe('same spelling, different word', () => {
+  it('does not link 人 (ひと) to the counter 人 (にん), or フン to 分', async () => {
+    const { content } = await import('../content');
+    const lexicon = [...content.vocab.values()];
+    const tok = (surface: string, lemma: string, pos: string, reading = surface) => ({ surface, lemma, lemma_reading: reading, reading, pos });
+    const bundle = parseBundle({
+      kind: 'shizen-media-bundle', version: 1,
+      source: { file: 'x.srt', format: 'srt' },
+      segments: [
+        { idx: 0, start_ms: 0, end_ms: 2000, text: '人の道 フン', speaker: null,
+          tokens: [{ surface: '人', reading: 'ひと', lemma: '人', pos: '名詞' }, tok('の', 'の', '助詞'), tok('道', '道', '名詞', 'みち'), tok(' ', ' ', '空白'), tok('フン', 'フン', '名詞', 'ふん')] },
+      ],
+    });
+    if ('error' in bundle) throw new Error(bundle.error);
+    const { segments } = importBundleSegments(bundle.bundle, lexicon);
+    const ids = segments[0]!.tokens.map((t) => t.vocabId).filter(Boolean);
+    expect(ids).not.toContain('v:nin');
+    expect(ids).not.toContain('v:fun');
+  });
+});

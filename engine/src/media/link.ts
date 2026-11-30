@@ -36,6 +36,18 @@ export function isWordToken(token: SentenceToken): boolean {
   return /[\p{L}\p{N}]/u.test(token.surface) && !isSfxSurface(token.surface);
 }
 
+/**
+ * Can a word written in kanji also be found by its kana reading? Not for numbers
+ * (二 would match the particle に, 三 the suffix さん, 五 the prefix ご), counters
+ * and suffixes (分 would match the interjection フン), and not
+ * for one-kana readings, which are almost always particles.
+ */
+export function readingIsSafe(entry: LexiconEntry): boolean {
+  if (!entry.reading || entry.reading === entry.written) return false;
+  if (entry.pos === 'numeral' || entry.pos === 'counter' || entry.pos === 'suffix') return false;
+  return [...entry.reading].length > 1;
+}
+
 type Rank = 0 | 1 | 2 | 3; // 0 written/alternate, 1 inflected written, 2 reading, 3 inflected reading
 
 interface Candidate {
@@ -77,7 +89,7 @@ export function buildLinker(lexicon: readonly LexiconEntry[]): Linker {
     for (const alt of entry.alternates ?? []) {
       for (const f of inflect(alt, entry.reading, entry.pos)) add(f.surface, f.reading, entry, f.base ? 0 : 1);
     }
-    if (entry.reading && entry.reading !== entry.written) {
+    if (readingIsSafe(entry)) {
       for (const f of inflect(entry.reading, entry.reading, entry.pos)) add(f.surface, f.reading, entry, f.base ? 2 : 3);
     }
   }

@@ -3,7 +3,7 @@
  * (scripts/media: `shizen-media tokenize`). See docs/architecture/media.md.
  */
 import type { MediaRow, SentenceToken } from '../types';
-import { buildLinker, kataToHira } from './link';
+import { buildLinker, kataToHira, readingIsSafe } from './link';
 import { cleanCueText } from './normalize';
 import type { LexiconEntry, ParsedSegment } from './types';
 
@@ -96,26 +96,38 @@ export function parseBundle(input: unknown): BundleParse {
   };
 }
 
+const hasKanji = (s: string) => /[一-鿿々]/.test(s);
+const FUNCTION_POS = new Set(['助詞', '助動詞', '接尾辞', '接頭辞', '補助記号', '記号', '空白']);
+
 /** Lemma-based lookup: Sudachi lemmas make inflected forms link exactly. */
 export function buildLemmaIndex(lexicon: readonly LexiconEntry[]) {
-  const byWritten = new Map<string, string>();
+  const byWritten = new Map<string, LexiconEntry>();
   const byReading = new Map<string, Set<string>>();
   for (const e of lexicon) {
     for (const w of [e.written, ...(e.alternates ?? [])]) {
       const k = kataToHira(w);
-      if (!byWritten.has(k)) byWritten.set(k, e.id);
+      if (!byWritten.has(k)) byWritten.set(k, e);
     }
+    if (!readingIsSafe(e)) continue;
     const r = kataToHira(e.reading);
     byReading.set(r, (byReading.get(r) ?? new Set()).add(e.id));
   }
-  return (lemma: string | undefined, lemmaReading: string | undefined): string | undefined => {
+  return (lemma: string | undefined, lemmaReading: string | undefined, pos?: string): string | undefined => {
     if (lemma) {
       const hit = byWritten.get(kataToHira(lemma));
-      if (hit) return hit;
+      // Same spelling, different word: 人 read ひと is not the counter 人 (にん).
+      if (hit && !(lemmaReading && hasKanji(hit.written) && kataToHira(lemmaReading) !== kataToHira(hit.reading))) return hit.id;
     }
+    // Match by sound only for content words written in kana: a kanji lemma we don't list is a
+    // different word (橋 is not 箸), and particles/suffixes are never vocabulary by reading.
+    if (pos && FUNCTION_POS.has(pos)) return undefined;
+    if (lemma && hasKanji(lemma)) return undefined;
+    // A katakana lemma (フン, ドン) is a loanword or a sound, not a kanji word spelled out.
+    const katakana = !!lemma && /^[ァ-ヺー]+$/.test(lemma);
     for (const r of [lemmaReading, lemma]) {
       if (!r) continue;
       const ids = byReading.get(kataToHira(r));
+      if (katakana) return undefined;
       if (ids && ids.size === 1) return [...ids][0];
     }
     return undefined;
@@ -202,7 +214,8 @@ export function importBundleSegments(bundle: MediaBundle, lexicon: readonly Lexi
             i += phrase.n - 1;
             continue;
           }
-          const vocabId = lookup(t.lemma, t.lemma_reading);
+          // The CLI only writes lemma_reading when the lemma differs from the surface.
+          const vocabId = lookup(t.lemma, t.lemma_reading ?? (t.lemma === t.surface ? t.reading : undefined), t.pos);
           const prev = tokens[tokens.length - 1];
           // Fold auxiliaries into the verb/adjective they conjugate (食べ+まし+た → 食べました),
           // matching how the in-browser linker treats inflected forms.

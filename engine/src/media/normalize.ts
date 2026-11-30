@@ -59,6 +59,8 @@ const WHOLE_PAREN_LINE = /^[（(][^（）()]*[）)]$/;
 const LEADING_PAREN_SPEAKER = /^[（(]([^（）()\s]{1,12})[）)]\s*(\S[\s\S]*)$/;
 const LEADING_COLON_SPEAKER = /^([^\s：:「」（）()［］[\]]{1,10})[：:](?!\/)\s*(\S[\s\S]*)$/;
 const DIALOGUE_DASH = /^[-－―‐]\s*/;
+/** Fan-sub kaomoji: a bracketed group with no kana, kanji or latin letters, plus its "arms". */
+const KAOMOJI = /[～~]?[oOヽ٩]?[（(][^ぁ-ゖァ-ヺ一-鿿A-Za-z\n]{1,14}[）)][～~]?[ツノﾉ/oO]?|[（(][～~]?[oO]?[￣▽≧≦^ω・´｀＾*＊\s]{2,12}[）)][～~]?[oO]?/g;
 
 export interface CleanedCue {
   text: string;
@@ -105,7 +107,8 @@ export function dialogueText(text: string): string {
       if (/^[♪♫～〜\s]/.test(t) && /[♪♫]/.test(t)) return ''; // song lyrics / music cue
       return t
         .replace(/［[^］]*］|\[[^\]]*\]|【[^】]*】|〔[^〕]*〕/g, '')
-        .replace(/[（(][^（）()]*[）)]/g, (m) => (SFX_WORDS.test(m.slice(1)) ? '' : m))
+        .replace(KAOMOJI, '')
+        .replace(/[（(][^（）()]*[）)]/g, (m) => (SFX_WORDS.test(m.slice(1)) || /(音|声|息遣い|アナウンス)[）)]$/.test(m) ? '' : m))
         .replace(/[♪♫]/g, '')
         .trim();
     })

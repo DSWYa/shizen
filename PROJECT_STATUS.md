@@ -56,5 +56,5 @@ _Last updated: 2026-11-29 by the lead (Claude)_
 - Contract requests from B are still open: document the `AnswerCheck` span offsets, `autoChecked`, `KanjiInfo.notes` and `Sentence` source.
 
 ## Next priorities
-1. Process the owner's episodes once they're in `media/anime/`: `shizen-media process media/anime/<show>`, then import.
+1. The owner imports the three processed episodes (Polar Bear Café 2, Soul Eater 1, Fire Force 1), using Jimaku Japanese subtitles synced to their releases. 66 curriculum words occur in them, and 52 can open a lesson with a clip.
 2. Native-speaker review of the content, and expanding it to milestones 5–6 (casual speech matters most for anime).

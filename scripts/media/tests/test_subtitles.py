@@ -46,3 +46,19 @@ def test_to_srt_roundtrip():
     segs, _ = parse_subtitles(SRT)
     again, _ = parse_subtitles(to_srt(segs))
     assert [s["text"] for s in again] == [s["text"] for s in segs]
+
+
+def test_closed_caption_labels_and_kaomoji_leave_the_text():
+    from shizen_media.subtitles import clean_cue
+
+    assert clean_cue("（車内アナウンス）\n次は田端 田端") == ("次は田端 田端", None)  # an announcement is a cue, not a character
+    assert clean_cue("（遮断機の警報音）") == ("", None)
+    assert clean_cue("（桜備）\nこれがうわさの…\n悪魔の足跡か") == ("これがうわさの…\n悪魔の足跡か", "桜備")
+    assert clean_cue("（笑い声）そうだね") == ("そうだね", None)
+    assert clean_cue("そうだね（笑）")[0] == "そうだね"
+    assert clean_cue("みんなのカフェ o(*≧▽≦)ツ")[0] == "みんなのカフェ"
+    assert clean_cue("寝かせて（ ^ω^）")[0] == "寝かせて"
+    assert clean_cue("漢字（かんじ）です")[0] == "漢字です"  # ruby still stripped, not treated as a cue
+    assert clean_cue("旦那 何しやしょうか(｀・ω・´)")[0] == "旦那 何しやしょうか"
+    assert clean_cue("やってみたいなあ パンダカフェ（～o￣▽￣)～o")[0] == "やってみたいなあ パンダカフェ"
+    assert clean_cue("０８１０(マルハチヒトマル) 鎮魂")[0] == "０８１０(マルハチヒトマル) 鎮魂"

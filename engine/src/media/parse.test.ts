@@ -35,6 +35,9 @@ describe('normalisation', () => {
     expect(cleanCueText('（ドアが開く音）').nonDialogue).toBe(true);
     expect(cleanCueText('♪～ 夜空に ♪').nonDialogue).toBe(true);
     expect(dialogueText('［拍手］ありがとう（笑）')).toBe('ありがとう');
+    expect(dialogueText('みんなのカフェ o(*≧▽≦)ツ')).toBe('みんなのカフェ');
+    expect(dialogueText('（遮断機の警報音）')).toBe('');
+    expect(dialogueText('寝かせて（ ^ω^）')).toBe('寝かせて');
   });
   it('strips dialogue dashes and ideographic spaces', () => {
     expect(cleanCueText('－行くよ\n－うん').text).toBe('行くよ\nうん');

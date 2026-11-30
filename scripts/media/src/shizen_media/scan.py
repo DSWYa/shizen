@@ -25,7 +25,7 @@ class MediaEntry:
 
 def _belongs(candidate: Path, stem: str) -> bool:
     """episode01.mkv ↔ episode01.srt, episode01.ja.srt, episode01_jp.ass, episode01.small.json …"""
-    name = candidate.name
+    name, stem = candidate.name.lower(), stem.lower()  # Windows file names are case-insensitive
     return name.startswith(stem) and (len(name) == len(stem) or name[len(stem)] in "._- ")
 
 

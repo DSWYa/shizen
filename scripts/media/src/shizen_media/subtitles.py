@@ -43,22 +43,49 @@ def _strip_ruby(text: str) -> str:
     return re.sub(rf"([{KANJI}]+)[（(]([{KANA}]+)[）)]", r"\1", text)
 
 
+# A bracketed group with no kana, kanji or latin letters is a kaomoji, e.g. (*≧▽≦) or （ ^ω^）,
+# plus the "arms" fan subs put around it: o(…)ツ, ヽ(…)ノ, (…)/
+KAOMOJI = re.compile(r"[～~]?[oOヽ٩]?[（(][^ぁ-ゖァ-ヺ一-鿿A-Za-z\n]{1,14}[）)][～~]?[ツノﾉ/oOو۶]?")
+# Arms that are latin letters next to face characters, e.g. （～o￣▽￣)～o
+KAOMOJI_ARMS = re.compile(r"[（(][～~]?[oO]?[￣▽≧≦^ω・´｀＾*＊\s]{2,12}[）)][～~]?[oO]?")
+_SOUND_END = ("音", "声", "息", "息遣い", "いびき", "アナウンス", "音楽", "BGM", "SE")
+
+
+def _is_sound(label: str) -> bool:
+    return bool(SFX_WORDS.match(label)) or label.endswith(_SOUND_END)
+
+
 def clean_cue(raw: str, speaker: str | None = None) -> tuple[str, str | None]:
-    lines = []
+    """Clean one cue. Closed-caption labels never stay in the text: （桜備） on its own line names
+    the speaker of the lines after it, and a lone （爆発音） is a sound cue, so the cue can come
+    out empty (the caller then drops it)."""
+    raw_lines = []
     for line in raw.split("\n"):
         line = _strip_ruby(line.replace("\u3000", " ").strip()).strip()
         line = re.sub(r"^[-－―‐]\s*", "", line)
-        if not line:
+        line = KAOMOJI_ARMS.sub("", KAOMOJI.sub("", line)).strip()
+        if line:
+            raw_lines.append(line)
+    lines = []
+    for line in raw_lines:
+        whole = re.fullmatch(r"[（(]([^（）()]{1,20})[）)]", line)
+        if whole:
+            label = whole.group(1).strip()
+            if not _is_sound(label) and len(raw_lines) > 1:
+                speaker = speaker or label
             continue
         m = re.match(r"^[（(]([^（）()\s]{1,12})[）)]\s*(\S.*)$", line, flags=re.S)
-        if m and not SFX_WORDS.match(m.group(1)):
-            speaker = speaker or m.group(1)
+        if m:
+            if not _is_sound(m.group(1)):
+                speaker = speaker or m.group(1)
             line = m.group(2).strip()
         else:
             m = re.match(r"^([^\s：:「」（）()［］\[\]]{1,10})[：:](?!/)\s*(\S.*)$", line, flags=re.S)
             if m and not m.group(1).isdigit():
                 speaker = speaker or m.group(1)
                 line = m.group(2).strip()
+        # Inline sound cues, e.g. そうだね（笑）
+        line = re.sub(r"[（(]([^（）()]{1,12})[）)]", lambda mm: "" if _is_sound(mm.group(1)) else mm.group(0), line).strip()
         if line:
             lines.append(line)
     return "\n".join(lines), speaker
