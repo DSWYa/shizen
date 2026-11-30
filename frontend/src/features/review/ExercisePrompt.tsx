@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { VoiceMissingNote } from '../../components';
+import { useJapaneseVoice } from '../../hooks/use-japanese-voice';
+import { speakJapanese } from '../../services/speech';
 import type { Exercise, Provenance, Register, Sentence } from '@shizen/engine';
 
 const PROVENANCE_LABEL: Record<Provenance, string> = {
@@ -56,16 +59,13 @@ function JaText({ text }: { text: string }) {
   );
 }
 
-function canSpeak() {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-}
-
 function AudioPrompt({ text, revealed }: { text: string; revealed: boolean }) {
+  const voice = useJapaneseVoice();
   const [showText, setShowText] = useState(false);
-  if (!canSpeak()) {
+  if (voice === 'unsupported' || voice === 'missing') {
     return (
       <div className="space-y-2">
-        <p className="text-sm opacity-70">Audio playback isn't available in this browser.</p>
+        {voice === 'missing' ? <VoiceMissingNote /> : <p className="text-sm opacity-70">Audio playback isn't available in this browser.</p>}
         {showText || revealed ? (
           <JaText text={text} />
         ) : (
@@ -81,12 +81,7 @@ function AudioPrompt({ text, revealed }: { text: string; revealed: boolean }) {
       <button
         type="button"
         className="rounded-xl border border-violet-400/40 bg-violet-400/10 px-4 py-3"
-        onClick={() => {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'ja-JP';
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(u);
-        }}
+        onClick={() => speakJapanese(text)}
       >
         ▶ Play audio <span className="text-xs opacity-60">(device voice)</span>
       </button>

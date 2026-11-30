@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { checkScenarioResponse, type ConversationSessionRow, type Scenario, type ScenarioMatch } from '@shizen/engine';
 import { content } from '@shizen/engine/content';
-import { Button, ButtonLink, Card, cx, RegisterTag } from '../../../components';
-import { canSpeak, speakJapanese } from '../speech';
+import { Button, ButtonLink, Card, cx, RegisterTag, VoiceMissingNote } from '../../../components';
+import { useJapaneseVoice } from '../../../hooks/use-japanese-voice';
+import { speakJapanese } from '../speech';
 import { showSlots } from './slots';
 import { useSpeechInput } from './speech-input';
 import { saveConversation, startConversation, type Turn } from './talk-repo';
@@ -19,7 +20,10 @@ export function ConversationPlayer({ scenario, onExit }: { scenario: Scenario; o
   const [turns, setTurns] = useState<Turn[]>([]);
   const [phase, setPhase] = useState<Phase>({ kind: 'answer', hinted: false, showHow: false });
   const [text, setText] = useState('');
-  const [voiceOn, setVoiceOn] = useState(canSpeak());
+  const voice = useJapaneseVoice();
+  const hasVoice = voice === 'available';
+  const [voiceOn, setVoiceOn] = useState(true);
+  const [voiceHelp, setVoiceHelp] = useState(false);
   const [row, setRow] = useState<ConversationSessionRow | null>(null);
   const [showEnglish, setShowEnglish] = useState<Set<number>>(new Set());
   const started = useRef(false);
@@ -95,14 +99,21 @@ export function ConversationPlayer({ scenario, onExit }: { scenario: Scenario; o
           <p className="text-sm text-washi-400">{scenario.setting}</p>
         </div>
         <div className="flex gap-2">
-          {canSpeak() && (
+          {hasVoice && (
             <Button variant="ghost" size="sm" aria-pressed={voiceOn} onClick={() => setVoiceOn(!voiceOn)}>
               {voiceOn ? 'Voice on' : 'Voice off'}
+            </Button>
+          )}
+          {voice === 'missing' && (
+            <Button variant="ghost" size="sm" aria-expanded={voiceHelp} onClick={() => setVoiceHelp(!voiceHelp)}>
+              No voice
             </Button>
           )}
           <Button variant="ghost" size="sm" onClick={onExit}>Leave</Button>
         </div>
       </div>
+
+      {voiceHelp && <VoiceMissingNote />}
 
       <ol className="space-y-3" aria-live="polite">
         {bubbles.map((b, i) => (
@@ -123,7 +134,7 @@ export function ConversationPlayer({ scenario, onExit }: { scenario: Scenario; o
                       Show English
                     </button>
                   )}
-                  {canSpeak() && (
+                  {hasVoice && (
                     <button type="button" className="text-washi-400 hover:text-washi-100" onClick={() => speakJapanese(b.ja)} aria-label={`Replay: ${b.ja}`}>
                       ▶ Replay
                     </button>

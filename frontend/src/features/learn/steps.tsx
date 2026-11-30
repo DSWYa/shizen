@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { GrammarPoint, Sentence, VocabularyItem } from '@shizen/engine';
 import { content } from '@shizen/engine/content';
-import { Button, Card, cx, Pill, ProvenanceBadge, RegisterTag } from '../../components';
-import { canSpeak, speakJapanese } from './speech';
+import { Button, Card, cx, ListenButton, Pill, ProvenanceBadge, RegisterTag, VoiceMissingNote } from '../../components';
+import { useJapaneseVoice } from '../../hooks/use-japanese-voice';
 import { itemsUsed } from './items-used';
 
 const INTENT_LABEL: Record<VocabularyItem['intent'], { label: string; hint: string }> = {
@@ -11,22 +11,16 @@ const INTENT_LABEL: Record<VocabularyItem['intent'], { label: string; hint: stri
   recognition: { label: 'Just recognise', hint: 'Good to recognise; no need to produce it yet.' },
 };
 
-function ListenButton({ text, label = 'Listen' }: { text: string; label?: string }) {
-  if (!canSpeak()) return null;
-  return (
-    <Button variant="secondary" size="sm" onClick={() => speakJapanese(text)} aria-label={`${label}: ${text}`}>
-      <span aria-hidden="true">▶</span> {label}
-    </Button>
-  );
-}
-
 // ---------------------------------------------------------------------------
 // Encounter: hear it first, say what you caught, then see it explained.
 // ---------------------------------------------------------------------------
 
 export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sentence; newItemIds: string[]; onDone: () => void }) {
-  const audio = canSpeak();
-  const [phase, setPhase] = useState<'listen' | 'reveal'>(audio ? 'listen' : 'reveal');
+  const voice = useJapaneseVoice();
+  const audio = voice === 'available' || voice === 'loading';
+  const [phase, setPhase] = useState<'listen' | 'reveal'>('listen');
+  // Without a Japanese voice there is nothing to listen to: start with the text.
+  const listening = phase === 'listen' && audio;
   const [caught, setCaught] = useState('');
   const [selected, setSelected] = useState<number | null>(null);
   const newSet = useMemo(() => new Set(newItemIds), [newItemIds]);
@@ -37,12 +31,12 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
   return (
     <Card tone="raised" className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-semibold text-washi-50">{phase === 'listen' ? 'Listen first' : 'What was said'}</h2>
+        <h2 className="text-lg font-semibold text-washi-50">{listening ? 'Listen first' : 'What was said'}</h2>
         <ProvenanceBadge provenance={sentence.provenance} source={sentence.sourceRef?.label} />
         {sentence.registers.map((r) => <RegisterTag key={r} register={r} />)}
       </div>
 
-      {phase === 'listen' ? (
+      {listening ? (
         <div className="space-y-4">
           <p className="text-washi-300">Play it once or twice without reading. Then jot down anything you caught, in English or Japanese. It isn't graded.</p>
           <ListenButton text={sentence.ja} label="Play" />
@@ -59,7 +53,8 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
         </div>
       ) : (
         <div className="space-y-4">
-          {!audio && <p className="text-sm text-washi-400">Audio isn't available in this browser, so we start with the text.</p>}
+          {voice === 'unsupported' && <p className="text-sm text-washi-400">Audio isn't available in this browser, so we start with the text.</p>}
+          {voice === 'missing' && <VoiceMissingNote />}
           <p lang="ja" className="text-2xl leading-relaxed text-washi-50 sm:text-3xl">
             {sentence.tokens.map((t, i) => {
               const linked = !!t.vocabId || !!t.grammarIds?.length;
