@@ -17,7 +17,8 @@ export {
   newVocabCandidates, speechRate, difficulty, computeMediaStats,
 } from './coverage';
 export type { CoverageBreakdown, TokenRole } from './coverage';
-export { selectClips, DEFAULT_CLIP_OPTIONS } from './clips';
+export { selectClips, findWordLines, DEFAULT_CLIP_OPTIONS } from './clips';
+export type { WordLine } from './clips';
 export type { ClipCandidate, ClipOptions } from './clips';
 export { parseBundle, importBundleSegments, buildLemmaIndex, createSegmentLinker, lexiconFingerprint, LINKER_VERSION, BUNDLE_KIND, BUNDLE_VERSION } from './bundle';
 export type { MediaBundle, BundleSegment, BundleToken, BundleParse, BundleImport, SegmentLinker } from './bundle';

@@ -12,6 +12,7 @@ import { COVERAGE_CAPTION, DIFFICULTY_LABEL, STATUSES, difficultyBand, pct, tran
 import { useKnownSet, useLexicon } from './lexicon';
 import { attachFile, forgetLocalFile, getLocalRecord, getSessionUrl, MEDIA_ACCEPT, newLocalKey, reopenFromHandle } from './local-files';
 import { GlossView } from './Gloss';
+import { LessonAudioPanel } from './LessonAudioPanel';
 import { TokenText } from './TokenText';
 
 type Mode = 'exploration' | 'learning' | 'challenge' | 'listening';
@@ -256,6 +257,8 @@ export function MediaDetailPage() {
           </div>
         )}
       </div>
+
+      <LessonAudioPanel mediaId={m.id} />
 
       <div className="space-y-2">
         <div role="tablist" aria-label="Viewing mode" className="flex flex-wrap gap-2">

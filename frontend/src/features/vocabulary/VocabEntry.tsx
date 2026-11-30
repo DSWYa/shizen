@@ -1,5 +1,5 @@
 import { SKILLS, type ReviewScheduleRow, type UserVocabularyRow, type VocabularyItem } from '@shizen/engine';
-import { cx, JapaneseText, Pill, RegisterTag, type PillTone } from '../../components';
+import { cx, JapaneseText, ListenButton, Pill, RegisterTag, type PillTone } from '../../components';
 import { bandFor, idLabel, SKILL_LABELS, type MasteryBand } from '../../hooks/stats';
 
 const STATUS: Record<UserVocabularyRow['status'], { label: string; tone: PillTone }> = {
@@ -54,6 +54,7 @@ export function VocabEntry({ row, item, schedule = [], compact = false }: {
             {intent && <Pill>{INTENT[intent]}</Pill>}
             {item?.registers.map((r) => <RegisterTag key={r} register={r} />)}
           </div>
+          {item && <div className="mt-2"><ListenButton text={item.reading} vocabId={item.id} realOnly /></div>}
           {schedule.length > 0 && (
             <ul aria-label="Skill status" className="mt-3 flex flex-wrap gap-1.5">
               {[...schedule].sort((a, b) => SKILLS.indexOf(a.skill) - SKILLS.indexOf(b.skill)).map((s) => {

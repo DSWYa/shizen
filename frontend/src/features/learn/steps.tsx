@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { GrammarPoint, Sentence, VocabularyItem } from '@shizen/engine';
 import { content } from '@shizen/engine/content';
-import { Button, Card, cx, ListenButton, Pill, ProvenanceBadge, RegisterTag, VoiceMissingNote } from '../../components';
+import { Button, Card, cx, ListenButton, Pill, ProvenanceBadge, RegisterTag } from '../../components';
 import { useJapaneseVoice } from '../../hooks/use-japanese-voice';
 import { itemsUsed } from './items-used';
 
@@ -54,7 +54,7 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
       ) : (
         <div className="space-y-4">
           {voice === 'unsupported' && <p className="text-sm text-washi-400">Audio isn't available in this browser, so we start with the text.</p>}
-          {voice === 'missing' && <VoiceMissingNote />}
+          {voice === 'missing' && <p className="text-sm text-washi-400">No Japanese voice on this device, so this generated sentence starts as text. New words you have real clips for can be heard below.</p>}
           <p lang="ja" className="text-2xl leading-relaxed text-washi-50 sm:text-3xl">
             {sentence.tokens.map((t, i) => {
               const linked = !!t.vocabId || !!t.grammarIds?.length;
@@ -101,8 +101,11 @@ export function EncounterStep({ sentence, newItemIds, onDone }: { sentence: Sent
               <p className="text-washi-400">Tap an underlined word for its meaning. New ones are highlighted.</p>
             )}
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-start gap-2">
             <ListenButton text={sentence.ja} label="Replay" />
+            {newItemIds.map((id) => content.vocab.get(id)).filter((v): v is VocabularyItem => !!v).map((v) => (
+              <ListenButton key={v.id} text={v.reading} vocabId={v.id} label={`Hear ${v.written} in your shows`} realOnly />
+            ))}
             <Button onClick={onDone}>Continue</Button>
           </div>
         </div>
@@ -161,7 +164,7 @@ function VocabIntro({ v }: { v: VocabularyItem }) {
           </p>
         )}
         <p className="mt-3 text-lg text-washi-200">{v.meanings.join('; ')}</p>
-        <div className="mt-3"><ListenButton text={v.reading} /></div>
+        <div className="mt-3"><ListenButton text={v.reading} vocabId={v.id} /></div>
       </div>
       <div className="flex flex-wrap gap-2">
         <Pill tone="neutral" title={intent.hint}>{intent.label}</Pill>

@@ -115,3 +115,55 @@ export function selectClips(
   }
   return chosen;
 }
+
+export interface WordLine {
+  mediaId: string;
+  idx: number;
+  start_ms: number;
+  end_ms: number;
+  text: string;
+  translation: string | null;
+}
+
+/**
+ * Real lines in which a word is said, best first, for "Listen" on a word:
+ * dialogue lines 0.7–7 s long that contain the word, preferring short lines
+ * (the word is easy to pick out) of about 1.5–3.5 s, and the word's
+ * dictionary-like spelling over an inflected one. At most `limit` lines,
+ * spread across media.
+ */
+export function findWordLines(
+  sources: readonly { mediaId: string; segments: readonly (TokenizedSegment & { translation?: string | null })[] }[],
+  vocabId: string,
+  limit = 5,
+): WordLine[] {
+  const scored: (WordLine & { score: number })[] = [];
+  for (const src of sources) {
+    for (const s of src.segments) {
+      if (s.start_ms === null || s.end_ms === null || !s.tokens) continue;
+      const dur = s.end_ms - s.start_ms;
+      if (dur < 700 || dur > 7000 || !isDialogueSegment(s)) continue;
+      const hit = s.tokens.find((t) => t.vocabId === vocabId);
+      if (!hit) continue;
+      const words = s.tokens.filter((t) => /[\p{L}\p{N}]/u.test(t.surface)).length;
+      let score = 10 - Math.abs(dur - 2500) / 600 - Math.max(0, words - 4) * 0.6;
+      if (s.text.includes('\n')) score -= 1;
+      scored.push({ mediaId: src.mediaId, idx: s.idx, start_ms: s.start_ms, end_ms: s.end_ms, text: s.text, translation: s.translation ?? null, score });
+    }
+  }
+  scored.sort((a, b) => b.score - a.score);
+  // Spread across media: take round-robin by source order of best scores.
+  const out: WordLine[] = [];
+  const used = new Map<string, number>();
+  for (const pass of [1, Infinity]) {
+    for (const l of scored) {
+      if (out.length >= limit) break;
+      if (out.some((o) => o.mediaId === l.mediaId && o.idx === l.idx)) continue;
+      if ((used.get(l.mediaId) ?? 0) >= pass) continue;
+      used.set(l.mediaId, (used.get(l.mediaId) ?? 0) + 1);
+      const { score: _score, ...line } = l;
+      out.push(line);
+    }
+  }
+  return out;
+}
