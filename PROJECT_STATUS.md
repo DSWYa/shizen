@@ -46,7 +46,7 @@ _Last updated: 2026-11-29 by the lead (Claude)_
   templates, so OTP codes are unavailable. The built-in SMTP allows 2 emails per hour.
 
 ## Known gaps (2026-11-29)
-- Lessons open with a real 1–8 s clip from the learner's imported media when a new word appears in it. Otherwise they fall back to generated sentences read by device TTS. Clips play on the PC only. Lines are translated when the release has English text subtitles (matched by time, labelled as adapted subtitles). Image-based subtitle tracks (DVD/PGS) aren't read, and words outside SHIZEN's list have no dictionary gloss yet.
+- Lessons open with a real 1–8 s clip from the learner's imported media when a new word appears in it. Otherwise they fall back to generated sentences read by device TTS. Clips play on the PC only. Lines are translated when the release has English text subtitles (matched by time, labelled as adapted subtitles). Image-based subtitle tracks (DVD/PGS) aren't read. Words outside SHIZEN's list show a JMdict meaning (EDRDG, CC BY-SA 4.0, credited in the UI and Settings), picked by dictionary form and reading, so it can pick the wrong sense. Imported episodes keep their tokenizer morphemes and re-link themselves when the course grows.
 - Conversations use 5 scripted scenarios with fixed partner lines. The rule-based checker knows a few phrasings per turn, so the learner can count their own reply. Voice input uses the browser's speech recognition (not in Firefox) and transcribes only, with no pronunciation scoring. Conversation turns aren't fed into the SRS yet.
 - Kana handwriting is self-graded. Stroke order isn't checked (it would need KanjiVG stroke data, which is CC BY-SA).
 - The produce step is self-checked: free sentences aren't auto-corrected.
