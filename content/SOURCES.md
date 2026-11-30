@@ -42,6 +42,28 @@ apply. Update it whenever you import data from anywhere new.
     ドアが閉まります, ご注意ください) are `passive` and labelled `service`.
     Station names in sentences (新宿, 渋谷, 上野…) are real places but carry
     no vocabulary entry.
+  - Milestone 5 (Casual conversation) follows the milestone 5 section of
+    the research doc: can-dos, grammar order, scenario phrases and register
+    notes. Word choice was also steered by the most frequent words SHIZEN
+    did not yet teach in the learner's own anime episodes (する, いる, ある,
+    なる, やる, 来る, 言う, 思う, わかる, ねえ, お前, 君, みんな, やっぱり…).
+    Those counts only informed the selection; no counts or media text are
+    shipped. Plain-form verbs (する, 食べる, わかる…) are new items even where
+    a polite set phrase exists (わかりません, ありがとうございます), because
+    the plain form is what learners must produce and recognise in casual
+    speech. Character speech (〜だぜ, stylized 〜わ, 俺様, ござる) and the
+    pronouns 君, お前, あいつ are `recognition` items labelled `anime`,
+    `stylized` or `rough`, with "never say" guidance. Sentences
+    `s:casual-*` are generated, mostly `casual`, with polite contrast
+    versions.
+  - Milestone 6 (Make friends and arrange plans) follows the milestone 6
+    section of the research doc: can-dos, grammar order, scenario phrases
+    and register notes. It adds days of the week, dates (〜月, 〜日), times
+    (〜時, 〜時半, 午前／午後), invitation and refusal words (今度, 遊ぶ,
+    暇, 空く, 用事, 難しい, 残念…) and messaging words (LINE, 連絡, 了解, 送る).
+    LINE is written in Latin letters, as people write it, with the reading
+    ライン. It reuses 一緒, ちょっと, いい, 大丈夫, 分 and 時間. Words from
+    milestone 5 (楽しい, ありがとう, する, 来る…) were linked after the merge.
   - `priority.spokenFrequency` and `priority.usefulness` are **editorial
     judgments**, mapped from the research doc's qualitative bands
     ("core-spoken", "high", "medium", "service-script"). They are not corpus
@@ -55,7 +77,7 @@ apply. Update it whenever you import data from anywhere new.
   The learning order follows the research doc's milestone specifications.
 - **milestones.json**: titles and can-do statements are SHIZEN's own wording
   (the research doc deliberately avoids copying JF Can-do or IRODORI text).
-  Milestones 1–4 can-dos have evidence. Can-dos for milestones 5–10 have no
+  Milestones 1–6 can-dos have evidence. Can-dos for milestones 7–10 have no
   evidence yet and are not measurable.
 - **sentences.json**: every sentence has `provenance: "generated"`. They are
   example sentences written by an AI model for SHIZEN. None are quotes from
@@ -64,8 +86,14 @@ apply. Update it whenever you import data from anywhere new.
   Milestone 4 sentences (`s:nav-*`) include announcement-style lines;
   these are generated imitations of typical wording, not transcripts of
   real station announcements.
+  Milestone 6 sentences (`s:plans-*`) are mostly casual speech between
+  friends, plus some polite lines for new acquaintances. Lines marked
+  "(LINE message)" in English imitate text-message style; they are
+  generated, not real chat logs.
 - **scenarios.json**: dialogues written for SHIZEN. Partner lines are typical
   service and first-meeting phrasing, not transcripts of real recordings.
+  The milestone 6 scenarios (`sc:invite-new-friend`, `sc:running-late-line`)
+  are invented conversations between friends, the second in LINE style.
 
 ## Review status
 

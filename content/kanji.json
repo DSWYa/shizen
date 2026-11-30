@@ -2579,5 +2579,698 @@
     ],
     "kunyomi": [],
     "strokeCount": 13
+  },
+  {
+    "id": "k:言",
+    "char": "言",
+    "meanings": [
+      "say",
+      "word"
+    ],
+    "onyomi": [
+      "ゲン",
+      "ゴン"
+    ],
+    "kunyomi": [
+      "い.う",
+      "こと"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:思",
+    "char": "思",
+    "meanings": [
+      "think"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "おも.う"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:知",
+    "char": "知",
+    "meanings": [
+      "know"
+    ],
+    "onyomi": [
+      "チ"
+    ],
+    "kunyomi": [
+      "し.る"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:聞",
+    "char": "聞",
+    "meanings": [
+      "hear",
+      "listen",
+      "ask"
+    ],
+    "onyomi": [
+      "ブン",
+      "モン"
+    ],
+    "kunyomi": [
+      "き.く",
+      "き.こえる"
+    ],
+    "strokeCount": 14
+  },
+  {
+    "id": "k:面",
+    "char": "面",
+    "meanings": [
+      "face",
+      "surface",
+      "mask"
+    ],
+    "onyomi": [
+      "メン"
+    ],
+    "kunyomi": [
+      "おも",
+      "おもて",
+      "つら"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:悪",
+    "char": "悪",
+    "meanings": [
+      "bad",
+      "evil"
+    ],
+    "onyomi": [
+      "アク",
+      "オ"
+    ],
+    "kunyomi": [
+      "わる.い"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:嫌",
+    "char": "嫌",
+    "meanings": [
+      "dislike",
+      "hate"
+    ],
+    "onyomi": [
+      "ケン",
+      "ゲン"
+    ],
+    "kunyomi": [
+      "きら.う",
+      "いや"
+    ],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:君",
+    "char": "君",
+    "meanings": [
+      "you",
+      "lord"
+    ],
+    "onyomi": [
+      "クン"
+    ],
+    "kunyomi": [
+      "きみ"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:誰",
+    "char": "誰",
+    "meanings": [
+      "who"
+    ],
+    "onyomi": [
+      "スイ"
+    ],
+    "kunyomi": [
+      "だれ"
+    ],
+    "strokeCount": 15
+  },
+  {
+    "id": "k:最",
+    "char": "最",
+    "meanings": [
+      "most",
+      "utmost"
+    ],
+    "onyomi": [
+      "サイ"
+    ],
+    "kunyomi": [
+      "もっと.も"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:昨",
+    "char": "昨",
+    "meanings": [
+      "yesterday",
+      "previous"
+    ],
+    "onyomi": [
+      "サク"
+    ],
+    "kunyomi": [],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:今",
+    "char": "今",
+    "meanings": [
+      "now"
+    ],
+    "onyomi": [
+      "コン",
+      "キン"
+    ],
+    "kunyomi": [
+      "いま"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:遊",
+    "char": "遊",
+    "meanings": [
+      "play"
+    ],
+    "onyomi": [
+      "ユウ",
+      "ユ"
+    ],
+    "kunyomi": [
+      "あそ.ぶ"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:暇",
+    "char": "暇",
+    "meanings": [
+      "free time",
+      "leisure"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "ひま"
+    ],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:空",
+    "char": "空",
+    "meanings": [
+      "sky",
+      "empty"
+    ],
+    "onyomi": [
+      "クウ"
+    ],
+    "kunyomi": [
+      "そら",
+      "あ.く",
+      "あ.ける",
+      "から",
+      "す.く"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:遅",
+    "char": "遅",
+    "meanings": [
+      "late",
+      "slow"
+    ],
+    "onyomi": [
+      "チ"
+    ],
+    "kunyomi": [
+      "おく.れる",
+      "おそ.い"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:約",
+    "char": "約",
+    "meanings": [
+      "promise",
+      "approximately"
+    ],
+    "onyomi": [
+      "ヤク"
+    ],
+    "kunyomi": [],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:束",
+    "char": "束",
+    "meanings": [
+      "bundle",
+      "bind"
+    ],
+    "onyomi": [
+      "ソク"
+    ],
+    "kunyomi": [
+      "たば"
+    ],
+    "strokeCount": 7
+  },
+  {
+    "id": "k:予",
+    "char": "予",
+    "meanings": [
+      "beforehand"
+    ],
+    "onyomi": [
+      "ヨ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:定",
+    "char": "定",
+    "meanings": [
+      "fix",
+      "decide"
+    ],
+    "onyomi": [
+      "テイ",
+      "ジョウ"
+    ],
+    "kunyomi": [
+      "さだ.める"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:都",
+    "char": "都",
+    "meanings": [
+      "metropolis",
+      "circumstances"
+    ],
+    "onyomi": [
+      "ト",
+      "ツ"
+    ],
+    "kunyomi": [
+      "みやこ"
+    ],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:連",
+    "char": "連",
+    "meanings": [
+      "link",
+      "take along"
+    ],
+    "onyomi": [
+      "レン"
+    ],
+    "kunyomi": [
+      "つ.れる",
+      "つら.なる"
+    ],
+    "strokeCount": 10
+  },
+  {
+    "id": "k:絡",
+    "char": "絡",
+    "meanings": [
+      "entwine",
+      "connect"
+    ],
+    "onyomi": [
+      "ラク"
+    ],
+    "kunyomi": [
+      "から.む"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:先",
+    "char": "先",
+    "meanings": [
+      "ahead",
+      "previous",
+      "destination"
+    ],
+    "onyomi": [
+      "セン"
+    ],
+    "kunyomi": [
+      "さき"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:交",
+    "char": "交",
+    "meanings": [
+      "mix",
+      "exchange"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "まじ.わる",
+      "か.わす"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:月",
+    "char": "月",
+    "meanings": [
+      "moon",
+      "month"
+    ],
+    "onyomi": [
+      "ゲツ",
+      "ガツ"
+    ],
+    "kunyomi": [
+      "つき"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:火",
+    "char": "火",
+    "meanings": [
+      "fire"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "ひ"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:木",
+    "char": "木",
+    "meanings": [
+      "tree",
+      "wood"
+    ],
+    "onyomi": [
+      "モク",
+      "ボク"
+    ],
+    "kunyomi": [
+      "き"
+    ],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:曜",
+    "char": "曜",
+    "meanings": [
+      "weekday"
+    ],
+    "onyomi": [
+      "ヨウ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 18
+  },
+  {
+    "id": "k:明",
+    "char": "明",
+    "meanings": [
+      "bright",
+      "clear"
+    ],
+    "onyomi": [
+      "メイ",
+      "ミョウ"
+    ],
+    "kunyomi": [
+      "あか.るい",
+      "あ.ける"
+    ],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:週",
+    "char": "週",
+    "meanings": [
+      "week"
+    ],
+    "onyomi": [
+      "シュウ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 11
+  },
+  {
+    "id": "k:末",
+    "char": "末",
+    "meanings": [
+      "end"
+    ],
+    "onyomi": [
+      "マツ",
+      "バツ"
+    ],
+    "kunyomi": [
+      "すえ"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:半",
+    "char": "半",
+    "meanings": [
+      "half"
+    ],
+    "onyomi": [
+      "ハン"
+    ],
+    "kunyomi": [
+      "なか.ば"
+    ],
+    "strokeCount": 5
+  },
+  {
+    "id": "k:午",
+    "char": "午",
+    "meanings": [
+      "noon"
+    ],
+    "onyomi": [
+      "ゴ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 4
+  },
+  {
+    "id": "k:後",
+    "char": "後",
+    "meanings": [
+      "after",
+      "behind"
+    ],
+    "onyomi": [
+      "ゴ",
+      "コウ"
+    ],
+    "kunyomi": [
+      "あと",
+      "うし.ろ",
+      "のち"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:映",
+    "char": "映",
+    "meanings": [
+      "reflect",
+      "project"
+    ],
+    "onyomi": [
+      "エイ"
+    ],
+    "kunyomi": [
+      "うつ.る",
+      "は.える"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:飯",
+    "char": "飯",
+    "meanings": [
+      "cooked rice",
+      "meal"
+    ],
+    "onyomi": [
+      "ハン"
+    ],
+    "kunyomi": [
+      "めし"
+    ],
+    "strokeCount": 12
+  },
+  {
+    "id": "k:難",
+    "char": "難",
+    "meanings": [
+      "difficult"
+    ],
+    "onyomi": [
+      "ナン"
+    ],
+    "kunyomi": [
+      "むずか.しい",
+      "かた.い"
+    ],
+    "strokeCount": 18
+  },
+  {
+    "id": "k:忙",
+    "char": "忙",
+    "meanings": [
+      "busy"
+    ],
+    "onyomi": [
+      "ボウ"
+    ],
+    "kunyomi": [
+      "いそが.しい"
+    ],
+    "strokeCount": 6
+  },
+  {
+    "id": "k:変",
+    "char": "変",
+    "meanings": [
+      "change",
+      "strange"
+    ],
+    "onyomi": [
+      "ヘン"
+    ],
+    "kunyomi": [
+      "か.わる",
+      "か.える"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:了",
+    "char": "了",
+    "meanings": [
+      "finish",
+      "understand"
+    ],
+    "onyomi": [
+      "リョウ"
+    ],
+    "kunyomi": [],
+    "strokeCount": 2
+  },
+  {
+    "id": "k:解",
+    "char": "解",
+    "meanings": [
+      "untie",
+      "understand"
+    ],
+    "onyomi": [
+      "カイ",
+      "ゲ"
+    ],
+    "kunyomi": [
+      "と.く"
+    ],
+    "strokeCount": 13
+  },
+  {
+    "id": "k:送",
+    "char": "送",
+    "meanings": [
+      "send"
+    ],
+    "onyomi": [
+      "ソウ"
+    ],
+    "kunyomi": [
+      "おく.る"
+    ],
+    "strokeCount": 9
+  },
+  {
+    "id": "k:残",
+    "char": "残",
+    "meanings": [
+      "remain"
+    ],
+    "onyomi": [
+      "ザン"
+    ],
+    "kunyomi": [
+      "のこ.る"
+    ],
+    "strokeCount": 10
+  },
+  {
+    "id": "k:念",
+    "char": "念",
+    "meanings": [
+      "thought",
+      "sense"
+    ],
+    "onyomi": [
+      "ネン"
+    ],
+    "kunyomi": [],
+    "strokeCount": 8
+  },
+  {
+    "id": "k:誘",
+    "char": "誘",
+    "meanings": [
+      "invite",
+      "tempt"
+    ],
+    "onyomi": [
+      "ユウ"
+    ],
+    "kunyomi": [
+      "さそ.う"
+    ],
+    "strokeCount": 14
   }
 ]

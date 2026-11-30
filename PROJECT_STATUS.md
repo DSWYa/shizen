@@ -50,11 +50,11 @@ _Last updated: 2026-11-29 by the lead (Claude)_
 - Conversations use 5 scripted scenarios with fixed partner lines. The rule-based checker knows a few phrasings per turn, so the learner can count their own reply. Voice input uses the browser's speech recognition (not in Firefox) and transcribes only, with no pronunciation scoring. Conversation turns aren't fed into the SRS yet.
 - Kana handwriting is self-graded. Stroke order isn't checked (it would need KanjiVG stroke data, which is CC BY-SA).
 - The produce step is self-checked: free sentences aren't auto-corrected.
-- Content covers milestones 1–4 (220 words, 36 grammar points, 481 generated sentences, 9 scenarios, 208 kana). No native speaker has reviewed it yet. Prices are taught with kanji numerals as separate tokens. Arabic-digit prices (3,980円) can't be linked to number words yet, and there's no number-reading drill. Sign reading (milestone 4, cd2) is measured by recall, because `reading` reviews only run in deep-dive mode.
+- Content covers milestones 1–6 (333 words, 54 grammar points, 796 generated sentences, 13 scenarios, 208 kana). Milestones 5–6 add plain forms, casual speech, backchannels and character speech for recognition (俺様, ござる, だぜ, labelled anime/rough), plus invitations, days and times, and LINE-style messages. Across the owner's three episodes, 119 course words occur and 100 can open a lesson with a clip (before milestones 5–6: 66 and 52). No native speaker has reviewed it yet. Prices are taught with kanji numerals as separate tokens. Arabic-digit prices (3,980円) can't be linked to number words yet, and there's no number-reading drill. Sign reading (milestone 4, cd2) is measured by recall, because `reading` reviews only run in deep-dive mode.
 - The main JS chunk is about 770 KB raw. Code-splitting supabase/ts-fsrs is a later optimisation.
 - There is no screen yet for reviewing sync conflicts (the count is shown on the Account page).
 - Contract requests from B are still open: document the `AnswerCheck` span offsets, `autoChecked`, `KanjiInfo.notes` and `Sentence` source.
 
 ## Next priorities
 1. The owner imports the three processed episodes (Polar Bear Café 2, Soul Eater 1, Fire Force 1), using Jimaku Japanese subtitles synced to their releases. 66 curriculum words occur in them, and 52 can open a lesson with a clip.
-2. Native-speaker review of the content, and expanding it to milestones 5–6 (casual speech matters most for anime).
+2. Native-speaker review of the content, and milestones 7–10 (daily life, problems, opinions, natural conversation).

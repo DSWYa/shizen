@@ -967,73 +967,554 @@
     "id": "m:casual-conversation",
     "order": 5,
     "title": "Casual conversation",
-    "summary": "Switch to plain style with peers, keep a conversation going with backchannels, talk about likes and recent activities, and follow common contractions. Content not authored yet.",
+    "summary": "Switch to plain style with peers, keep a conversation going with backchannels, talk about likes and recent activities, and follow common contractions.",
     "canDos": [
       {
         "id": "m:casual-conversation/cd1",
         "statement": "I can switch to plain style with a peer who invites it, and back to polite style with strangers.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:plain-nonpast",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:plain-negative",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:casual-question",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:yo-ne",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:arigatou",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:uun",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:casual-conversation/cd2",
         "statement": "I can use and understand backchannels to keep a conversation going.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:sou-nanda",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:hee",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:sou",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:naruhodo",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:un",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:uun",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:maa",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:e",
+            "skill": "listening"
+          }
+        ]
       },
       {
         "id": "m:casual-conversation/cd3",
         "statement": "I can talk about likes and dislikes and ask follow-up questions.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:suki",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:kirai",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:donna",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:nande",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:omoshiroi",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:tsumaranai",
+            "skill": "recall"
+          },
+          {
+            "itemId": "g:kara-because",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:kedo",
+            "skill": "grammar_application"
+          }
+        ]
       },
       {
         "id": "m:casual-conversation/cd4",
         "statement": "I can describe a recent activity in three or more casual sentences.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:plain-past",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:adj-past",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:kinou",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:saikin",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:suru",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:tanoshii",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:mou",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:casual-conversation/cd5",
         "statement": "I can understand common casual contractions in slow natural speech.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:te-ru",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:tte-quote",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:shiru",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:iu",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:wakaru",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:yaru",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:meccha",
+            "skill": "listening"
+          }
+        ]
       }
     ],
-    "grammarIds": [],
-    "vocabIds": [],
-    "scenarioIds": []
+    "grammarIds": [
+      "g:plain-nonpast",
+      "g:plain-negative",
+      "g:plain-past",
+      "g:adj-past",
+      "g:yo-ne",
+      "g:kara-because",
+      "g:kedo",
+      "g:casual-question",
+      "g:te-ru",
+      "g:tte-quote"
+    ],
+    "vocabIds": [
+      "v:suki",
+      "v:anime",
+      "v:manga",
+      "v:geemu",
+      "v:chotto",
+      "v:un",
+      "v:nani",
+      "v:boku",
+      "v:ore",
+      "v:ii",
+      "v:miru",
+      "v:iku",
+      "v:suru",
+      "v:iru",
+      "v:aru",
+      "v:nai",
+      "v:naru",
+      "v:yaru",
+      "v:kuru",
+      "v:iu",
+      "v:omou",
+      "v:wakaru",
+      "v:shiru",
+      "v:kiku",
+      "v:taberu",
+      "v:dasu",
+      "v:yameru",
+      "v:uun",
+      "v:sou",
+      "v:sou-nanda",
+      "v:hee",
+      "v:naruhodo",
+      "v:nee",
+      "v:e",
+      "v:a",
+      "v:maa",
+      "v:yappari",
+      "v:maji",
+      "v:honto",
+      "v:jaa",
+      "v:sugoi",
+      "v:omoshiroi",
+      "v:tanoshii",
+      "v:tsumaranai",
+      "v:warui",
+      "v:kirai",
+      "v:meccha",
+      "v:kimi",
+      "v:omae",
+      "v:aitsu",
+      "v:dare",
+      "v:minna",
+      "v:konna",
+      "v:sonna",
+      "v:anna",
+      "v:donna",
+      "v:dou",
+      "v:nande",
+      "v:mou",
+      "v:arigatou",
+      "v:saikin",
+      "v:kinou",
+      "v:daze",
+      "v:wa-stylized",
+      "v:oresama",
+      "v:gozaru"
+    ],
+    "scenarioIds": [
+      "sc:catching-up",
+      "sc:favorite-anime"
+    ]
   },
   {
     "id": "m:make-friends",
     "order": 6,
     "title": "Make friends and arrange plans",
-    "summary": "Invite people and respond to invitations, agree a day, time and place, swap contacts, change plans and close warmly. Content not authored yet.",
+    "summary": "Invite people and respond to invitations, agree a day, time and place, swap contacts, change plans and close warmly.",
     "canDos": [
       {
         "id": "m:make-friends/cd1",
         "statement": "I can invite someone, and accept or softly refuse an invitation.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:masen-ka",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:volitional",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:nai-invite",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:chotto-refusal",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:issho",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:kondo",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:asobu",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:ikou",
+            "skill": "spoken_production"
+          },
+          {
+            "itemId": "v:muzukashii",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:youji",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:make-friends/cd2",
         "statement": "I can propose and negotiate a day, time and place.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:wa-dou",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:de-au",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:doyoubi",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:nichiyoubi",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:nanji",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:ji",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:han",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:itsu",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:nanyoubi",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:aku-free",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:au",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:machiawase",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:make-friends/cd3",
         "statement": "I can exchange contacts and understand basic messaging style.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:rain",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:koukan",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:renrakusaki",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:renraku",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:ryoukai",
+            "skill": "reading"
+          },
+          {
+            "itemId": "v:okuru",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:make-friends/cd4",
         "statement": "I can confirm and change plans.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "g:te-mo-ii-casual",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "g:potential",
+            "skill": "grammar_application"
+          },
+          {
+            "itemId": "v:okureru",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:gomen",
+            "skill": "spoken_production"
+          },
+          {
+            "itemId": "v:kaeru-change",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:tsuku-arrive",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:matsu",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:yotei",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:yakusoku",
+            "skill": "recall"
+          }
+        ]
       },
       {
         "id": "m:make-friends/cd5",
         "statement": "I can thank someone and close the meeting.",
-        "evidence": []
+        "evidence": [
+          {
+            "itemId": "v:mata-ne",
+            "skill": "spoken_production"
+          },
+          {
+            "itemId": "v:jaa-ne",
+            "skill": "listening"
+          },
+          {
+            "itemId": "v:tanoshimi",
+            "skill": "written_production"
+          },
+          {
+            "itemId": "v:kyou",
+            "skill": "recall"
+          },
+          {
+            "itemId": "v:mata",
+            "skill": "recall"
+          }
+        ]
       }
     ],
-    "grammarIds": [],
-    "vocabIds": [],
-    "scenarioIds": []
+    "grammarIds": [
+      "g:masen-ka",
+      "g:volitional",
+      "g:nai-invite",
+      "g:wa-dou",
+      "g:de-au",
+      "g:te-mo-ii-casual",
+      "g:potential",
+      "g:chotto-refusal"
+    ],
+    "vocabIds": [
+      "v:kondo",
+      "v:asobu",
+      "v:ikou",
+      "v:au",
+      "v:sasou",
+      "v:mochiron",
+      "v:zehi",
+      "v:zannen",
+      "v:muzukashii",
+      "v:youji",
+      "v:isogashii",
+      "v:tameguchi",
+      "v:hima",
+      "v:aku-free",
+      "v:yotei",
+      "v:yakusoku",
+      "v:tsugou",
+      "v:dekiru",
+      "v:kyou",
+      "v:ashita",
+      "v:konshuu",
+      "v:raishuu",
+      "v:shuumatsu",
+      "v:getsuyoubi",
+      "v:kayoubi",
+      "v:suiyoubi",
+      "v:mokuyoubi",
+      "v:kinyoubi",
+      "v:doyoubi",
+      "v:nichiyoubi",
+      "v:nanyoubi",
+      "v:gatsu",
+      "v:nichi",
+      "v:ji",
+      "v:han",
+      "v:gozen",
+      "v:gogo",
+      "v:nanji",
+      "v:itsu",
+      "v:ima",
+      "v:machiawase",
+      "v:matsu",
+      "v:tsuku-arrive",
+      "v:okureru",
+      "v:kaeru-change",
+      "v:gomen",
+      "v:renraku",
+      "v:renrakusaki",
+      "v:rain",
+      "v:koukan",
+      "v:okuru",
+      "v:ryoukai",
+      "v:eiga",
+      "v:karaoke",
+      "v:gohan",
+      "v:mata",
+      "v:mata-ne",
+      "v:jaa-ne",
+      "v:tanoshimi",
+      "v:issho",
+      "v:chotto",
+      "v:ii",
+      "v:daijoubu",
+      "v:fun",
+      "v:jikan"
+    ],
+    "scenarioIds": [
+      "sc:invite-new-friend",
+      "sc:running-late-line"
+    ]
   },
   {
     "id": "m:daily-life",

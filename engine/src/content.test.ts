@@ -26,14 +26,14 @@ describe('bundled content', () => {
     expect(errors).toEqual([]);
   });
 
-  it('has no warnings for milestones 1-4 content', () => {
+  it('has no warnings for milestones 1-6 content', () => {
     const warnings = validateContent().filter((i) => i.level === 'warning' && !i.code.startsWith('cando-unmeasured'));
     expect(warnings).toEqual([]);
   });
 
-  it('has all ten milestones in order, with measurable can-dos for 1-4', () => {
+  it('has all ten milestones in order, with measurable can-dos for 1-6', () => {
     expect(content.milestonesInOrder.map((m) => m.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    for (const m of content.milestonesInOrder.slice(0, 4)) {
+    for (const m of content.milestonesInOrder.slice(0, 6)) {
       expect(m.canDos.length).toBeGreaterThanOrEqual(5);
       for (const c of m.canDos) expect(c.evidence.length).toBeGreaterThan(0);
     }
@@ -76,7 +76,7 @@ describe('bundled content', () => {
   });
 
   it('gives every active item and grammar point in milestones 1-2 at least two sentences', () => {
-    expect(sentenceCoverageGaps(content, 2, ['m:introduce-self', 'm:order-food', 'm:shop', 'm:navigate'])).toEqual([]);
+    expect(sentenceCoverageGaps(content, 2, ['m:introduce-self', 'm:order-food', 'm:shop', 'm:navigate', 'm:casual-conversation', 'm:make-friends'])).toEqual([]);
   });
 
   it('includes the required scenarios with several accepted answers per learner turn', () => {

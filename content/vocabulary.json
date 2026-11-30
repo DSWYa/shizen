@@ -530,7 +530,8 @@
     ],
     "pos": "adjective-na",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation"
     ],
     "topics": [
       "hobbies"
@@ -561,7 +562,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation"
     ],
     "topics": [
       "hobbies",
@@ -590,7 +592,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation"
     ],
     "topics": [
       "hobbies",
@@ -627,7 +630,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation"
     ],
     "topics": [
       "hobbies",
@@ -847,7 +851,9 @@
     ],
     "pos": "adverb",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation",
+      "m:make-friends"
     ],
     "topics": [
       "communication"
@@ -966,7 +972,8 @@
     ],
     "pos": "interjection",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation"
     ],
     "topics": [
       "communication"
@@ -1403,7 +1410,8 @@
     "pos": "pronoun",
     "milestones": [
       "m:introduce-self",
-      "m:order-food"
+      "m:order-food",
+      "m:casual-conversation"
     ],
     "topics": [
       "question-words"
@@ -1503,7 +1511,8 @@
     "milestones": [
       "m:introduce-self",
       "m:order-food",
-      "m:shop"
+      "m:shop",
+      "m:make-friends"
     ],
     "topics": [
       "communication",
@@ -1538,7 +1547,8 @@
     ],
     "pos": "pronoun",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation"
     ],
     "topics": [
       "self-intro",
@@ -1573,7 +1583,8 @@
     ],
     "pos": "pronoun",
     "milestones": [
-      "m:introduce-self"
+      "m:introduce-self",
+      "m:casual-conversation"
     ],
     "topics": [
       "self-intro",
@@ -3220,7 +3231,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:order-food"
+      "m:order-food",
+      "m:make-friends"
     ],
     "topics": [
       "payment"
@@ -4475,7 +4487,9 @@
     ],
     "pos": "adjective-i",
     "milestones": [
-      "m:shop"
+      "m:shop",
+      "m:casual-conversation",
+      "m:make-friends"
     ],
     "topics": [
       "shopping",
@@ -4642,7 +4656,8 @@
     ],
     "pos": "verb-ichidan",
     "milestones": [
-      "m:shop"
+      "m:shop",
+      "m:casual-conversation"
     ],
     "topics": [
       "shopping",
@@ -6393,7 +6408,8 @@
     ],
     "pos": "verb-godan",
     "milestones": [
-      "m:navigate"
+      "m:navigate",
+      "m:casual-conversation"
     ],
     "topics": [
       "directions",
@@ -6624,7 +6640,8 @@
     ],
     "pos": "counter",
     "milestones": [
-      "m:navigate"
+      "m:navigate",
+      "m:make-friends"
     ],
     "topics": [
       "numbers",
@@ -6660,7 +6677,8 @@
     ],
     "pos": "noun",
     "milestones": [
-      "m:navigate"
+      "m:navigate",
+      "m:make-friends"
     ],
     "topics": [
       "numbers",
@@ -7203,6 +7221,3683 @@
     "kanji": [
       "k:注",
       "k:意"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:suru",
+    "written": "する",
+    "reading": "する",
+    "meanings": [
+      "to do",
+      "to play (a game), to have (a hobby)"
+    ],
+    "pos": "verb-suru",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life",
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 1,
+      "usefulness": 0.95,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Constantly: 何する？ (what are you doing / going to do?), 何してる？, ゲームした.",
+    "sayWhen": "Plain form with friends: 何する？ 昨日ゲームした. Polite: します／しました.",
+    "notes": "Irregular. Plain past した, negative しない, ongoing してる. Joins nouns: 勉強する, チャージする.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:iru",
+    "written": "いる",
+    "reading": "いる",
+    "meanings": [
+      "to be, to be there (people, animals)",
+      "to stay"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.95,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Where are you? 今どこにいる？ Also hidden inside every 〜てる.",
+    "sayWhen": "今、駅にいる (I'm at the station now). Polite: います.",
+    "notes": "For living things. Things and places use ある. Negative いない. Usually written in kana (居る is rare). Not the same word as 要る (to need), which is godan: いらない.",
+    "kanji": [],
+    "alternates": [
+      "居る"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:aru",
+    "written": "ある",
+    "reading": "ある",
+    "meanings": [
+      "to be, to exist (things)",
+      "to have"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.95,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Constantly: 時間ある？ (got time?), コンビニある？",
+    "sayWhen": "Asking whether something exists or someone has it: この近くにコンビニある？ Polite: あります.",
+    "notes": "Irregular negative: ない (never あらない). Past あった, negative past なかった. For people and animals use いる.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nai",
+    "written": "ない",
+    "reading": "ない",
+    "meanings": [
+      "there isn't, don't have",
+      "(plain negative of ある)"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life",
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.95,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Everywhere: 問題ない (no problem), 時間ない, お金ない. Also the ending of every plain negative (食べない).",
+    "sayWhen": "お金ない (I'm broke), 時間なかった (I didn't have time). Polite: ありません／ないです.",
+    "notes": "The negative of ある. It conjugates like an い-adjective: なかった (didn't have), なくて.",
+    "kanji": [],
+    "source": "shizen-editorial",
+    "alternates": [
+      "無い"
+    ]
+  },
+  {
+    "id": "v:naru",
+    "written": "なる",
+    "reading": "なる",
+    "meanings": [
+      "to become, to get (colder, better…)",
+      "to turn into"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Changes: 寒くなったね, 上手になった, どうなるんだろう.",
+    "sayWhen": "Describing change: 日本語が好きになった (I came to love Japanese). Polite: なります.",
+    "notes": "Nouns and な-adjectives take に (上手になる); い-adjectives change い to く (寒くなる).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yaru",
+    "written": "やる",
+    "reading": "やる",
+    "meanings": [
+      "to do (casual)",
+      "to play (a game)",
+      "(of a show) to be on"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life",
+      "gaming"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.8,
+      "personalInterest": 0.8
+    },
+    "hearWhen": "Among friends and in anime: 何やってる？, ゲームやってる, やるじゃん (not bad!).",
+    "sayWhen": "With friends, for games and activities: 何のゲームやってる？ With strangers say する／します.",
+    "notes": "Casual cousin of する. It also means \"to give\" to animals or plants (花に水をやる). やるじゃん is praise: \"nice, not bad!\"",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kuru",
+    "written": "来る",
+    "reading": "くる",
+    "meanings": [
+      "to come"
+    ],
+    "pos": "verb-kuru",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "みんな来てる？, 来ない？, 明日来る？",
+    "sayWhen": "Plain form with friends: 田中さんも来る？ Polite: 来ます.",
+    "notes": "Irregular: 来る (くる), 来ない (こない), 来た (きた), 来て (きて). 来てる means \"has come and is here\".",
+    "kanji": [
+      "k:来"
+    ],
+    "alternates": [
+      "くる"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:iu",
+    "written": "言う",
+    "reading": "いう",
+    "meanings": [
+      "to say",
+      "to tell",
+      "to be called"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.95,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "今なんて言った？ (what did you just say?), 〜って言ってた (they said …).",
+    "sayWhen": "Asking how to say something: 日本語でなんて言うの？ Polite: 言います.",
+    "notes": "Pronounced ゆう in speech. Past 言った, ongoing 言ってた (was saying, said). Often shortened to って.",
+    "kanji": [
+      "k:言"
+    ],
+    "alternates": [
+      "いう"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:omou",
+    "written": "思う",
+    "reading": "おもう",
+    "meanings": [
+      "to think",
+      "to feel, to believe"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication",
+      "opinions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "どう思う？ (what do you think?), 〜と思う.",
+    "sayWhen": "Giving an opinion softly: 面白いと思う. Agreeing: 私もそう思う. Polite: 思います.",
+    "notes": "Plain form + と思う. Japanese often softens opinions this way where English says \"it is\".",
+    "kanji": [
+      "k:思"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:wakaru",
+    "written": "わかる",
+    "reading": "わかる",
+    "meanings": [
+      "to understand, to get it",
+      "to know (a fact)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "わかる！ (I know, right?), わかった (got it), わかんない (no idea).",
+    "sayWhen": "Showing you get it: うん、わかる. Saying you don't: ちょっとわかんない. Polite: わかります／わかりません.",
+    "notes": "The plain form of わかります, which you learned as わかりません／わかりました. Takes が: 日本語がわかる. Spoken negative わかんない.",
+    "kanji": [],
+    "alternates": [
+      "分かる"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shiru",
+    "written": "知る",
+    "reading": "しる",
+    "meanings": [
+      "to know",
+      "to get to know, to find out"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.85,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "この曲知ってる？, 知らない, 知らなかった！",
+    "sayWhen": "\"I know it\": 知ってる. \"I don't\": 知らない. \"I didn't know!\": 知らなかった. Polite: 知ってます／知りません.",
+    "notes": "Lopsided: \"know\" is 知ってる (〜てる form), but \"don't know\" is 知らない, never 知ってない. 知らない can sound curt; わからない is softer for \"I'm not sure\".",
+    "kanji": [
+      "k:知"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kiku",
+    "written": "聞く",
+    "reading": "きく",
+    "meanings": [
+      "to listen, to hear",
+      "to ask"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication",
+      "music"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.85,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "ちょっと聞いて！ (listen to this!), 何聞いてるの？, 誰に聞いた？",
+    "sayWhen": "Music: いつも何聞いてるの？ Asking someone: 先生に聞いた. Polite: 聞きます.",
+    "notes": "Te-form 聞いて. The person you ask takes に: 友達に聞く.",
+    "kanji": [
+      "k:聞"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:taberu",
+    "written": "食べる",
+    "reading": "たべる",
+    "meanings": [
+      "to eat"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "food",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "もう食べた？ (eaten yet?), 何食べる？",
+    "sayWhen": "Plain form with friends: 私もラーメン食べる. Polite: 食べます.",
+    "notes": "Ichidan verb: 食べない, 食べた, 食べて, 食べてる.",
+    "kanji": [
+      "k:食"
+    ],
+    "alternates": [
+      "たべる"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:dasu",
+    "written": "出す",
+    "reading": "だす",
+    "meanings": [
+      "to take out, to put out",
+      "to hand in",
+      "to release (a product)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "passive",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.6,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Anime and daily talk: 元気出して (cheer up), 新作出すって, 手を出すな.",
+    "sayWhen": "Mostly understand it for now. Useful set phrase: 元気出して！",
+    "notes": "Godan: 出さない, 出した, 出して. Pairs with 出る (to go out, intransitive).",
+    "kanji": [
+      "k:出"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yameru",
+    "written": "やめる",
+    "reading": "やめる",
+    "meanings": [
+      "to stop, to quit",
+      "to give up (a plan)"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.75,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "やめて！ (stop it!) in anime constantly; タバコやめた (I quit smoking).",
+    "sayWhen": "Stopping or calling something off: やっぱやめる (actually, never mind). Polite: やめます.",
+    "notes": "Usually written in kana. 止める for stopping, 辞める for quitting a job or school.",
+    "kanji": [],
+    "alternates": [
+      "止める",
+      "辞める"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:uun",
+    "written": "ううん",
+    "reading": "ううん",
+    "meanings": [
+      "no, nah (casual)"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.75,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Friends answering \"no\": ううん、まだ (nah, not yet).",
+    "sayWhen": "With friends instead of いいえ. With strangers and staff use いいえ or a polite answer.",
+    "notes": "Falling-rising tone, two beats. Don't confuse it with うん (yes): ううん is \"no\".",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sou",
+    "written": "そう",
+    "reading": "そう",
+    "meanings": [
+      "so, like that",
+      "(as a reply) right, really?"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.95,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "そうだね (yeah), そう？ (really?), そうそう (exactly).",
+    "sayWhen": "Agreeing with friends: そうだね, 私もそう思う. Polite: そうですね／そうですか.",
+    "notes": "The casual base of そうです and そうですか. Women and men both say そうだね; そうね sounds a little older or more feminine.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sou-nanda",
+    "written": "そうなんだ",
+    "reading": "そうなんだ",
+    "meanings": [
+      "oh, I see; is that so",
+      "oh, really"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.9,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Friends reacting to news: へえ、そうなんだ！",
+    "sayWhen": "When someone tells you something new and you want to show interest. Polite: そうなんですね／そうなんですか.",
+    "notes": "Warmer and more interested than plain そう. Rising (そうなんだ？) asks \"really?\", falling just takes it in.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hee",
+    "written": "へえ",
+    "reading": "へえ",
+    "meanings": [
+      "oh, huh, wow (interested surprise)"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.85,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Constantly in conversation: へえ、いいね. Often stretched: へえー.",
+    "sayWhen": "Reacting to something new: へえ、すごい！ With seniors add a polite follow-up: へえ、そうなんですね.",
+    "notes": "Rising and drawn out sounds impressed. Flat and short can sound unimpressed.",
+    "kanji": [],
+    "alternates": [
+      "へー",
+      "へぇ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:naruhodo",
+    "written": "なるほど",
+    "reading": "なるほど",
+    "meanings": [
+      "I see, that makes sense"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "When someone gets an explanation: なるほどね.",
+    "sayWhen": "After an explanation from a friend. With a boss or teacher, なるほど on its own can sound like you're judging their answer; そうなんですね is safer.",
+    "notes": "Means you understand the logic, not that you're surprised. Avoid なるほどですね: many people find it odd.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nee",
+    "written": "ねえ",
+    "reading": "ねえ",
+    "meanings": [
+      "hey (to get someone's attention)"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.7,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Friends and family: ねえ、聞いて！ (hey, listen!). Very common in anime.",
+    "sayWhen": "Starting a topic with a friend. To strangers or staff use すみません.",
+    "notes": "Different from the sentence-ending ね. Also written ねぇ.",
+    "kanji": [],
+    "alternates": [
+      "ねぇ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:e",
+    "written": "え",
+    "reading": "え",
+    "meanings": [
+      "huh? what?",
+      "(surprise) wait, really?"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual",
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.7,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Surprise or confusion: え、マジ？, え、ほんと？ Often written えっ.",
+    "sayWhen": "Reacting with surprise to a friend. A long rising ええっ？ is strong surprise.",
+    "notes": "Short and rising. Not the same as polite ええ (yes), which is long and falling.",
+    "kanji": [],
+    "alternates": [
+      "えっ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:a",
+    "written": "あっ",
+    "reading": "あっ",
+    "meanings": [
+      "oh! ah! (noticing or remembering)"
+    ],
+    "pos": "interjection",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.6,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Noticing something or remembering: あっ、そうだ (oh, right!).",
+    "sayWhen": "Fine anywhere, with anyone. It just marks that you suddenly noticed something.",
+    "notes": "The small っ is a sharp stop. Softer あ and long あー are common too.",
+    "kanji": [],
+    "alternates": [
+      "あ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:maa",
+    "written": "まあ",
+    "reading": "まあ",
+    "meanings": [
+      "well…",
+      "I guess, more or less"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual",
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Hedging: まあ、いいけど (well, fine I guess).",
+    "sayWhen": "Softening an answer or accepting something half-heartedly. Fine with friends; with seniors it can sound grudging.",
+    "notes": "まあまあ means \"so-so\". Some older women use まあ！ for surprise; you'll hear it in anime.",
+    "kanji": [],
+    "alternates": [
+      "まぁ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yappari",
+    "written": "やっぱり",
+    "reading": "やっぱり",
+    "meanings": [
+      "as expected, just as I thought",
+      "after all, on second thought"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication",
+      "opinions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.8,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "やっぱりね (I knew it), やっぱりラーメンが一番.",
+    "sayWhen": "Confirming a feeling, or changing your mind: やっぱやめる (actually, never mind).",
+    "notes": "やっぱ is the casual short form, very common with friends. やはり is the formal version.",
+    "kanji": [],
+    "alternates": [
+      "やっぱ",
+      "やはり"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:maji",
+    "written": "マジ",
+    "reading": "マジ",
+    "meanings": [
+      "seriously, for real (slang)"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication",
+      "slang"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.6,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Young people and anime: マジ？ (seriously?), マジで面白い.",
+    "sayWhen": "Only with friends your age or younger. Never with staff, teachers, bosses or people you've just met; use 本当ですか instead.",
+    "notes": "As an adverb: マジで (seriously). Also written まじ.",
+    "kanji": [],
+    "alternates": [
+      "まじ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:honto",
+    "written": "ほんと",
+    "reading": "ほんと",
+    "meanings": [
+      "really, true",
+      "(question) really?"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.8,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "え、ほんと？ (really?), ほんとにありがとう.",
+    "sayWhen": "With friends. Polite: 本当ですか. As an adverb: ほんとに (really, truly).",
+    "notes": "Short spoken form of 本当 (ほんとう). Less slangy than マジ.",
+    "kanji": [],
+    "alternates": [
+      "本当",
+      "ほんとう"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:jaa",
+    "written": "じゃあ",
+    "reading": "じゃあ",
+    "meanings": [
+      "well then, so",
+      "in that case"
+    ],
+    "pos": "conjunction",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual",
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Moving on or deciding: じゃあ、そうする. じゃあね is \"see you\".",
+    "sayWhen": "Starting your next move after you hear something: じゃあ、何が好き？ Formal version: では.",
+    "notes": "Short form じゃ is common too (not the じゃ of じゃない, which is a different word).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sugoi",
+    "written": "すごい",
+    "reading": "すごい",
+    "meanings": [
+      "amazing, great",
+      "very, really (in speech)"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "opinions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Everywhere: すごい！, すごくない？ (isn't it amazing?).",
+    "sayWhen": "Reacting to something impressive: へえ、すごい！ As an adverb: すごく面白い.",
+    "notes": "Spoken Japanese often uses すごい as an adverb (すごい面白い); すごく is the standard form. Can also mean \"terrible\" depending on context.",
+    "kanji": [],
+    "alternates": [
+      "凄い"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:omoshiroi",
+    "written": "面白い",
+    "reading": "おもしろい",
+    "meanings": [
+      "interesting",
+      "fun, funny"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "opinions",
+      "hobbies"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.7
+    },
+    "hearWhen": "Talking about shows and games: この漫画、めっちゃ面白いよ.",
+    "sayWhen": "Recommending something or saying why you like it. Polite: 面白いです.",
+    "notes": "Covers both \"interesting\" and \"funny\". Often written in kana: おもしろい.",
+    "kanji": [
+      "k:面",
+      "k:白"
+    ],
+    "alternates": [
+      "おもしろい"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tanoshii",
+    "written": "楽しい",
+    "reading": "たのしい",
+    "meanings": [
+      "fun, enjoyable"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "opinions",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "After an event: 楽しかった！",
+    "sayWhen": "For experiences you enjoy: 昨日は楽しかった. For a show or a book, 面白い is more natural.",
+    "notes": "Past 楽しかった, negative 楽しくない.",
+    "kanji": [
+      "k:楽"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tsumaranai",
+    "written": "つまらない",
+    "reading": "つまらない",
+    "meanings": [
+      "boring, dull"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "opinions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.7,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "Friends complaining: つまんない (spoken form).",
+    "sayWhen": "About shows or events with friends. Be careful about calling something boring to the person who recommended it; あんまり面白くなかった is softer.",
+    "notes": "Spoken: つまんない. つまらないものですが is a set phrase when giving a gift.",
+    "kanji": [],
+    "alternates": [
+      "つまんない"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:warui",
+    "written": "悪い",
+    "reading": "わるい",
+    "meanings": [
+      "bad",
+      "at fault"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "opinions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.75,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "悪くない (not bad), 天気悪いね, and 悪い！ as a quick casual \"my bad\" (mostly men).",
+    "sayWhen": "Opinions: 悪くない (pretty good). Use 悪い！ as an apology only with close friends.",
+    "notes": "Past 悪かった, negative 悪くない. 悪くない often means \"actually pretty good\".",
+    "kanji": [
+      "k:悪"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kirai",
+    "written": "嫌い",
+    "reading": "きらい",
+    "meanings": [
+      "dislike, hate"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "opinions"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.7,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "嫌いな食べ物ある？ (any food you don't like?).",
+    "sayWhen": "Strong. To soften, say あんまり好きじゃない (I'm not really into it).",
+    "notes": "Like 好き, a な-adjective: the thing takes が (虫が嫌い). 大嫌い is \"hate\".",
+    "kanji": [
+      "k:嫌"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:meccha",
+    "written": "めっちゃ",
+    "reading": "めっちゃ",
+    "meanings": [
+      "super, really, so"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "slang",
+      "opinions"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.6,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Young people everywhere, originally Kansai: めっちゃ面白い.",
+    "sayWhen": "With friends. Not with seniors, staff or at work; use すごく or とても there.",
+    "notes": "From めちゃくちゃ. Also めちゃ.",
+    "kanji": [],
+    "alternates": [
+      "めちゃ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kimi",
+    "written": "君",
+    "reading": "きみ",
+    "meanings": [
+      "you (familiar, talking down; songs and anime)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "casual",
+      "anime"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.2,
+      "personalInterest": 0.7
+    },
+    "hearWhen": "Song lyrics, anime, and bosses or teachers talking to juniors.",
+    "sayWhen": "Never to strangers, staff, seniors or people older than you: it talks down. Use the person's name + さん.",
+    "notes": "Not rough like お前, but still not something learners need. Japanese mostly avoids \"you\": use names.",
+    "kanji": [
+      "k:君"
+    ],
+    "alternates": [
+      "きみ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:omae",
+    "written": "お前",
+    "reading": "おまえ",
+    "meanings": [
+      "you (rough)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "rough"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.1,
+      "personalInterest": 0.7
+    },
+    "hearWhen": "Anime and manga constantly; between close male friends; in arguments.",
+    "sayWhen": "Never, for now. Rude to anyone who hasn't invited it, and insulting to strangers, seniors and staff.",
+    "notes": "Characters who say お前 usually say 俺 too.",
+    "kanji": [
+      "k:前"
+    ],
+    "alternates": [
+      "おまえ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:aitsu",
+    "written": "あいつ",
+    "reading": "あいつ",
+    "meanings": [
+      "that guy, him/her (rough)"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "rough",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.2,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Anime, and friends talking about someone who isn't there.",
+    "sayWhen": "Never about people you should respect, and never to their face. Say あの人 instead.",
+    "notes": "Family: こいつ (this guy), そいつ (that guy near you).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:dare",
+    "written": "誰",
+    "reading": "だれ",
+    "meanings": [
+      "who"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.85,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "誰？ (who is it?), 誰が一番好き？",
+    "sayWhen": "Asking who with friends. Polite: どなた (very polite) or 誰ですか.",
+    "notes": "誰か (someone), 誰も (no one, with a negative).",
+    "kanji": [
+      "k:誰"
+    ],
+    "alternates": [
+      "だれ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:minna",
+    "written": "みんな",
+    "reading": "みんな",
+    "meanings": [
+      "everyone, all of you"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.8,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "みんな来てる？ (is everyone here?), みんな知ってる.",
+    "sayWhen": "With friends or a group. More formal: 皆さん (talking to a group).",
+    "notes": "みな is the formal reading; 皆 is the kanji.",
+    "kanji": [],
+    "alternates": [
+      "皆"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:konna",
+    "written": "こんな",
+    "reading": "こんな",
+    "meanings": [
+      "this kind of, like this"
+    ],
+    "pos": "prenominal",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "こんな感じ？ (like this?), こんなアニメ初めて.",
+    "sayWhen": "Before a noun: こんな〜. Polite and casual alike.",
+    "notes": "Series: こんな (this kind), そんな (that kind), あんな (that kind, over there / we both know), どんな (what kind).",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sonna",
+    "written": "そんな",
+    "reading": "そんな",
+    "meanings": [
+      "that kind of, like that",
+      "(reply) no way, that's not true"
+    ],
+    "pos": "prenominal",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.75,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "そんなことないよ (no, not at all): the usual modest reply to a compliment.",
+    "sayWhen": "Brushing off a compliment: そんなことないよ. Polite: そんなことないです.",
+    "notes": "そんな！ alone is shock or disbelief, very common in anime.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:anna",
+    "written": "あんな",
+    "reading": "あんな",
+    "meanings": [
+      "that kind of (over there, or that we both know)"
+    ],
+    "pos": "prenominal",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.5,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Talking about someone or something both people have seen: あんな人になりたい.",
+    "sayWhen": "Understand it for now; こんな and そんな come up more.",
+    "notes": "Often a little emotional: admiring or critical.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:donna",
+    "written": "どんな",
+    "reading": "どんな",
+    "meanings": [
+      "what kind of"
+    ],
+    "pos": "prenominal",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.85,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "どんなアニメが好き？, どんな話？",
+    "sayWhen": "Follow-up questions: どんなゲーム？ Polite and casual alike.",
+    "notes": "Always before a noun. どう asks \"how\", どんな asks \"what kind of\".",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:dou",
+    "written": "どう",
+    "reading": "どう",
+    "meanings": [
+      "how, what about"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "最近どう？ (how've you been?), どう思う？",
+    "sayWhen": "Asking how something is: 日本語の勉強、どう？ Polite: どうですか, or いかがですか (very polite).",
+    "notes": "どうした？ means \"what's wrong?\". どうして means \"why\".",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nande",
+    "written": "なんで",
+    "reading": "なんで",
+    "meanings": [
+      "why, how come"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.8,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "なんで？ (why?), なんで知ってるの？",
+    "sayWhen": "With friends. どうして is a little softer and fine in polite speech too.",
+    "notes": "A bare なんで？ can sound like a challenge; なんで好きなの？ with a smile is fine.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mou",
+    "written": "もう",
+    "reading": "もう",
+    "meanings": [
+      "already, yet",
+      "(with a negative) not any more",
+      "another, more"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "もう食べた？ (eaten yet?), もうやめる (I'm done). Also もう！ as exasperation in anime.",
+    "sayWhen": "Asking whether something has happened: もう見た？ Answer \"not yet\" with まだ.",
+    "notes": "もう一度 and もう少し use the \"more\" meaning.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:arigatou",
+    "written": "ありがとう",
+    "reading": "ありがとう",
+    "meanings": [
+      "thanks, thank you"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.95,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Friends and family thanking each other.",
+    "sayWhen": "With friends and people younger than you. To staff, strangers and seniors: ありがとうございます.",
+    "notes": "The casual form of ありがとうございます. ほんとにありがとう means \"thanks so much\".",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:saikin",
+    "written": "最近",
+    "reading": "さいきん",
+    "meanings": [
+      "lately, recently"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "Catching up: 最近どう？ (how've you been?)",
+    "sayWhen": "Opening a catch-up or talking about what you've been doing: 最近、ゲームばっかりしてる.",
+    "notes": "Used like an adverb, with no particle: 最近忙しい.",
+    "kanji": [
+      "k:最",
+      "k:近"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kinou",
+    "written": "昨日",
+    "reading": "きのう",
+    "meanings": [
+      "yesterday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "昨日何した？ (what did you do yesterday?)",
+    "sayWhen": "Talking about what you did: 昨日、アニメ見た.",
+    "notes": "No particle needed for time words like this: 昨日行った. 昨日は… sets it as the topic.",
+    "kanji": [
+      "k:昨",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:daze",
+    "written": "だぜ",
+    "reading": "だぜ",
+    "meanings": [
+      "(sentence ending) tough, swaggering emphasis"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "anime",
+      "stylized",
+      "rough"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.1,
+      "personalInterest": 0.8
+    },
+    "hearWhen": "Cocky anime heroes and rivals: 行くぜ！, 俺の勝ちだぜ.",
+    "sayWhen": "Never in real conversation: it sounds like you're playing a character. Use よ instead.",
+    "notes": "ぜ after a verb, だぜ after a noun. Real men say ぜ rarely and jokingly.",
+    "kanji": [],
+    "alternates": [
+      "ぜ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:wa-stylized",
+    "written": "わ",
+    "reading": "わ",
+    "meanings": [
+      "(sentence ending) stylized feminine softening"
+    ],
+    "pos": "particle",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "anime",
+      "stylized"
+    ],
+    "priority": {
+      "spokenFrequency": 0.4,
+      "usefulness": 0.1,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Refined ladies, older women and \"ojou-sama\" characters in anime: 素敵だわ.",
+    "sayWhen": "Don't produce it: rising わ sounds like a drama character. Use よ or ね.",
+    "notes": "Falling わ in Kansai speech is neutral and used by everyone; the stylized rising わ is what anime uses for feminine characters.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:oresama",
+    "written": "俺様",
+    "reading": "おれさま",
+    "meanings": [
+      "the great me (arrogant \"I\")"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "anime",
+      "stylized",
+      "rough"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.05,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Arrogant anime characters and villains.",
+    "sayWhen": "Never, unless you're joking about being full of yourself.",
+    "notes": "俺 + the honorific 様, aimed at yourself: comically arrogant.",
+    "kanji": [
+      "k:俺",
+      "k:様"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gozaru",
+    "written": "ござる",
+    "reading": "ござる",
+    "meanings": [
+      "(samurai or ninja speech) to be, \"is\""
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "topics": [
+      "anime-manga"
+    ],
+    "intent": "recognition",
+    "registers": [
+      "anime",
+      "stylized",
+      "archaic"
+    ],
+    "priority": {
+      "spokenFrequency": 0.2,
+      "usefulness": 0.05,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "Samurai and ninja characters: 〜でござる (I am …, it is …).",
+    "sayWhen": "Never: it's period-drama speech. Modern polite Japanese uses です, and staff use でございます.",
+    "notes": "Old form of です/である. The modern service phrase でございます comes from the same root.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kondo",
+    "written": "今度",
+    "reading": "こんど",
+    "meanings": [
+      "next time, sometime",
+      "this coming (one)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "今度ご飯行こうよ (let's grab food sometime).",
+    "sayWhen": "Opening an invitation without fixing a date: 今度一緒にゲームしない？",
+    "notes": "On its own 今度 is a loose \"sometime\". 今度の土曜日 means \"this coming Saturday\". また今度 (\"another time\") is a gentle way to put something off or decline.",
+    "kanji": [
+      "k:今",
+      "k:度"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:asobu",
+    "written": "遊ぶ",
+    "reading": "あそぶ",
+    "meanings": [
+      "to hang out, to spend time with friends",
+      "to play"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "friends",
+      "plans",
+      "gaming"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.85,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "今度遊ぼう！ (let's hang out sometime!)",
+    "sayWhen": "Inviting a friend out: 週末遊ばない？",
+    "notes": "Not just for children: adults use 遊ぶ for any time out with friends. 遊びに行く is \"go out and have fun\"; うちに遊びに来て is \"come over to my place\". Volitional 遊ぼう, て form 遊んで.",
+    "kanji": [
+      "k:遊"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ikou",
+    "written": "行こう",
+    "reading": "いこう",
+    "meanings": [
+      "let's go",
+      "shall we go?"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "friends"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "いいね、行こう！ (nice, let's go!)",
+    "sayWhen": "Proposing or accepting with friends: じゃあ、カラオケ行こう！",
+    "notes": "The volitional form of 行く (see 〜(よ)う). Polite: 行きましょう. 行こうか softens it to \"shall we go?\"; 行こうよ nudges a little harder.",
+    "kanji": [
+      "k:行"
+    ],
+    "alternates": [
+      "いこう"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:au",
+    "written": "会う",
+    "reading": "あう",
+    "meanings": [
+      "to meet, to see (someone)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "friends"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.95,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "どこで会う？ (where shall we meet?)",
+    "sayWhen": "Setting a meeting: 3時に駅で会おう. Polite: 駅で会いましょう.",
+    "notes": "The place takes で: 駅で会う. The person takes に or と: 友達に会う, 友達と会う. Volitional 会おう, potential 会える, て form 会って.",
+    "kanji": [
+      "k:会"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:sasou",
+    "written": "誘う",
+    "reading": "さそう",
+    "meanings": [
+      "to invite (someone along), to ask (someone) out"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "friends"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.45,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "誘ってくれてありがとう (thanks for asking me).",
+    "sayWhen": "Declining warmly: 誘ってくれてありがとう。また誘ってね.",
+    "notes": "また誘って (\"ask me again\") tells the other person that your no is about the date, not about them. て form 誘って.",
+    "kanji": [
+      "k:誘"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mochiron",
+    "written": "もちろん",
+    "reading": "もちろん",
+    "meanings": [
+      "of course, sure"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "communication",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "もちろん！ (of course!)",
+    "sayWhen": "Accepting an invitation: もちろん、行く！ Polite: もちろんです.",
+    "notes": "Usually written in kana. 勿論 is the kanji spelling, rarely used.",
+    "kanji": [],
+    "alternates": [
+      "勿論"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:zehi",
+    "written": "ぜひ",
+    "reading": "ぜひ",
+    "meanings": [
+      "definitely, I'd love to",
+      "please do (when inviting)"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "communication",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "ぜひ一緒に行きましょう (let's definitely go together).",
+    "sayWhen": "Accepting warmly, especially in polite style: ぜひ！",
+    "notes": "On its own, ぜひ！ is an enthusiastic yes. When inviting: ぜひ来てください (please do come). 是非 is the kanji spelling.",
+    "kanji": [],
+    "alternates": [
+      "是非"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:zannen",
+    "written": "残念",
+    "reading": "ざんねん",
+    "meanings": [
+      "too bad, a shame"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "communication",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.7,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "そっか、残念 (oh, that's a shame).",
+    "sayWhen": "When you have to say no: 残念だけど、その日はちょっと…",
+    "notes": "Saying 残念 as you decline shows you really wanted to go.",
+    "kanji": [
+      "k:残",
+      "k:念"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:muzukashii",
+    "written": "難しい",
+    "reading": "むずかしい",
+    "meanings": [
+      "difficult, hard",
+      "(of a plan) not going to work"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "communication",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "その日はちょっと難しいかも (that day might be tricky).",
+    "sayWhen": "Softly declining: 土曜日はちょっと難しいです.",
+    "notes": "In plans, 難しい is a polite no: it blames the timing, not the person. むずい is casual slang for the same word.",
+    "kanji": [
+      "k:難"
+    ],
+    "alternates": [
+      "むずかしい"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:youji",
+    "written": "用事",
+    "reading": "ようじ",
+    "meanings": [
+      "something to do, an errand, a prior engagement"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "ごめん、その日は用事があって… (sorry, I've got something on that day…)",
+    "sayWhen": "A reason that needs no details: ちょっと用事があって.",
+    "notes": "用事 is vague on purpose and nobody will ask what it is. A perfect reason when declining.",
+    "kanji": [
+      "k:用",
+      "k:事"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:isogashii",
+    "written": "忙しい",
+    "reading": "いそがしい",
+    "meanings": [
+      "busy"
+    ],
+    "pos": "adjective-i",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "daily-life"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "最近忙しくて… (I've been busy lately…)",
+    "sayWhen": "今週はちょっと忙しい. Polite: 今週は忙しいです.",
+    "notes": "The opposite for plans is 暇 (free). て form 忙しくて (\"busy, so…\") often introduces a soft refusal.",
+    "kanji": [
+      "k:忙"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tameguchi",
+    "written": "タメ口",
+    "reading": "ためぐち",
+    "meanings": [
+      "casual speech (as between equals)"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "communication",
+      "friends"
+    ],
+    "intent": "passive",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.35,
+      "usefulness": 0.6,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "タメ口でいいよ (you can talk casually with me).",
+    "sayWhen": "Asking, if you are unsure: タメ口でもいいですか.",
+    "notes": "When someone says タメ口でいいよ, they are inviting you to drop です/ます. It normally comes from the older person, or once you find out you're the same age (タメ is slang for \"same age\"). With someone older, wait for it rather than switching first.",
+    "kanji": [
+      "k:口"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:hima",
+    "written": "暇",
+    "reading": "ひま",
+    "meanings": [
+      "free (time), not busy"
+    ],
+    "pos": "adjective-na",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "週末、暇？ (are you free this weekend?)",
+    "sayWhen": "Saying you're free: 日曜日なら暇だよ.",
+    "notes": "Asking 暇？ is fine between friends. With people you don't know well, 空いてますか or お時間ありますか is softer: 暇ですか can sound like \"you have nothing to do?\"",
+    "kanji": [
+      "k:暇"
+    ],
+    "alternates": [
+      "ひま"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:aku-free",
+    "written": "空く",
+    "reading": "あく",
+    "meanings": [
+      "to be free (time, a seat)",
+      "to open up, to become vacant"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "土曜日、空いてる？ (are you free on Saturday?)",
+    "sayWhen": "空いてるよ / 空いてます. Asking: 何曜日が空いてる？",
+    "notes": "Almost always heard as 空いてる (from 空いている): \"is free, is open\". Polite: 空いてますか. The same kanji read すく means \"to get empty\": 電車が空いてる (the train isn't crowded), お腹すいた (I'm hungry).",
+    "kanji": [
+      "k:空"
+    ],
+    "alternates": [
+      "あく"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yotei",
+    "written": "予定",
+    "reading": "よてい",
+    "meanings": [
+      "plans, schedule"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "週末の予定は？ (any plans for the weekend?)",
+    "sayWhen": "その日は予定があって… (I've got plans that day…)",
+    "notes": "予定がある means you're busy; 予定はない means you're free. 予定 is your schedule in general; 約束 is an arrangement with someone.",
+    "kanji": [
+      "k:予",
+      "k:定"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:yakusoku",
+    "written": "約束",
+    "reading": "やくそく",
+    "meanings": [
+      "promise",
+      "plans, an arrangement to meet someone"
+    ],
+    "pos": "noun-suru",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.75,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "約束だよ！ (it's a promise!)",
+    "sayWhen": "ごめん、その日は友達と約束があって (sorry, I have plans with a friend that day).",
+    "notes": "約束 covers both \"a promise\" and \"plans to meet someone\". 約束する: to promise.",
+    "kanji": [
+      "k:約",
+      "k:束"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tsugou",
+    "written": "都合",
+    "reading": "つごう",
+    "meanings": [
+      "convenience; whether a time works for someone"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "polite"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "何曜日なら都合がいいですか (what day suits you?).",
+    "sayWhen": "Declining politely: すみません、その日は都合が悪くて…",
+    "notes": "都合がいい: the time works. 都合が悪い: it doesn't. Common in polite planning with people you've just met; friends tend to say 空いてる？ instead.",
+    "kanji": [
+      "k:都",
+      "k:合"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:dekiru",
+    "written": "できる",
+    "reading": "できる",
+    "meanings": [
+      "can, to be able to",
+      "to be possible"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "日本語できるんだ！ (you speak Japanese!)",
+    "sayWhen": "Saying what you can do: 土曜日なら参加できるよ. Polite: できます.",
+    "notes": "できる is the potential form of する: 予約する → 予約できる. With a noun: 日本語ができる (can speak Japanese). Usually written in kana; 出来る is the kanji spelling.",
+    "kanji": [],
+    "alternates": [
+      "出来る"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kyou",
+    "written": "今日",
+    "reading": "きょう",
+    "meanings": [
+      "today"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "今日は楽しかった！ (today was fun!)",
+    "sayWhen": "今日、空いてる？ (are you free today?)",
+    "notes": "An irregular reading: きょう, not いまにち. 今日の夜 is \"tonight\".",
+    "kanji": [
+      "k:今",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ashita",
+    "written": "明日",
+    "reading": "あした",
+    "meanings": [
+      "tomorrow"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "じゃあ、また明日！ (see you tomorrow!)",
+    "sayWhen": "明日、何時にする？ (what time tomorrow?)",
+    "notes": "あす is a more formal reading you'll hear in the news and weather forecasts.",
+    "kanji": [
+      "k:明",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:konshuu",
+    "written": "今週",
+    "reading": "こんしゅう",
+    "meanings": [
+      "this week"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "今週はちょっと忙しくて… (this week is a bit busy…)",
+    "sayWhen": "今週の金曜日はどう？",
+    "notes": "先週 last week, 今週 this week, 来週 next week. 今週末 is \"this weekend\".",
+    "kanji": [
+      "k:今",
+      "k:週"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:raishuu",
+    "written": "来週",
+    "reading": "らいしゅう",
+    "meanings": [
+      "next week"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "来週の金曜日はどう？ (how about Friday next week?)",
+    "sayWhen": "来週なら空いてるよ.",
+    "notes": "来週の土曜日: \"Saturday next week\". 再来週 (さらいしゅう) is the week after next.",
+    "kanji": [
+      "k:来",
+      "k:週"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:shuumatsu",
+    "written": "週末",
+    "reading": "しゅうまつ",
+    "meanings": [
+      "weekend"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.65,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "週末、何してる？ / 週末空いてる？",
+    "sayWhen": "週末遊ばない？ (want to hang out this weekend?)",
+    "notes": "土日 (どにち, \"Saturday and Sunday\") is just as common in speech.",
+    "kanji": [
+      "k:週",
+      "k:末"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:getsuyoubi",
+    "written": "月曜日",
+    "reading": "げつようび",
+    "meanings": [
+      "Monday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "月曜日から仕事なんだ (I've got work from Monday).",
+    "sayWhen": "月曜日は仕事だから…",
+    "notes": "In speech the final 日 often drops: 月曜 (げつよう). Schedules and LINE messages shorten it further to (月).",
+    "kanji": [
+      "k:月",
+      "k:曜",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kayoubi",
+    "written": "火曜日",
+    "reading": "かようび",
+    "meanings": [
+      "Tuesday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "火曜日はどう？ (how about Tuesday?)",
+    "sayWhen": "火曜日なら空いてる.",
+    "notes": "In speech the final 日 often drops: 火曜 (かよう). Schedules and LINE messages shorten it further to (火).",
+    "kanji": [
+      "k:火",
+      "k:曜",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:suiyoubi",
+    "written": "水曜日",
+    "reading": "すいようび",
+    "meanings": [
+      "Wednesday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "水曜日の7時でいい？ (is Wednesday at seven OK?)",
+    "sayWhen": "水曜日はどう？",
+    "notes": "In speech the final 日 often drops: 水曜 (すいよう). Schedules and LINE messages shorten it further to (水).",
+    "kanji": [
+      "k:水",
+      "k:曜",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mokuyoubi",
+    "written": "木曜日",
+    "reading": "もくようび",
+    "meanings": [
+      "Thursday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "木曜日に会える？ (can we meet on Thursday?)",
+    "sayWhen": "木曜日の夜なら行ける.",
+    "notes": "In speech the final 日 often drops: 木曜 (もくよう). Schedules and LINE messages shorten it further to (木).",
+    "kanji": [
+      "k:木",
+      "k:曜",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kinyoubi",
+    "written": "金曜日",
+    "reading": "きんようび",
+    "meanings": [
+      "Friday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "金曜日の夜、空いてる？ (are you free Friday night?)",
+    "sayWhen": "金曜日はどう？",
+    "notes": "In speech the final 日 often drops: 金曜 (きんよう). Schedules and LINE messages shorten it further to (金).",
+    "kanji": [
+      "k:金",
+      "k:曜",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:doyoubi",
+    "written": "土曜日",
+    "reading": "どようび",
+    "meanings": [
+      "Saturday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.65,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "土曜日はどう？ (how about Saturday?)",
+    "sayWhen": "土曜日なら空いてるよ.",
+    "notes": "In speech the final 日 often drops: 土曜 (どよう). Schedules and LINE messages shorten it further to (土).",
+    "kanji": [
+      "k:土",
+      "k:曜",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nichiyoubi",
+    "written": "日曜日",
+    "reading": "にちようび",
+    "meanings": [
+      "Sunday"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.65,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "日曜日の午後は？ (what about Sunday afternoon?)",
+    "sayWhen": "日曜日なら暇だよ.",
+    "notes": "In speech the final 日 often drops: 日曜 (にちよう). Schedules and LINE messages shorten it further to (日).",
+    "kanji": [
+      "k:日",
+      "k:曜"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nanyoubi",
+    "written": "何曜日",
+    "reading": "なんようび",
+    "meanings": [
+      "what day of the week"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.85,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "何曜日が空いてる？ (what day are you free?)",
+    "sayWhen": "何曜日がいい？ (what day works for you?)",
+    "notes": "何曜 (なんよう) is the short spoken form.",
+    "kanji": [
+      "k:何",
+      "k:曜",
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gatsu",
+    "written": "月",
+    "reading": "がつ",
+    "meanings": [
+      "month name (〜月: January, February…)"
+    ],
+    "pos": "counter",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time",
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.7,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "8月に日本に来るの？ (are you coming to Japan in August?)",
+    "sayWhen": "Dates: 5月3日 (ごがつみっか).",
+    "notes": "Months are number + 月: 1月 いちがつ … 12月 じゅうにがつ. Watch 4月 しがつ, 7月 しちがつ, 9月 くがつ. 何月 なんがつ: \"which month\".",
+    "kanji": [
+      "k:月"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nichi",
+    "written": "日",
+    "reading": "にち",
+    "meanings": [
+      "day of the month (〜日)",
+      "day(s)"
+    ],
+    "pos": "counter",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time",
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "15日はどう？ (how about the 15th?)",
+    "sayWhen": "Dates: 20日の土曜日、空いてる？",
+    "notes": "Dates 1 to 10 use native readings: 1日 ついたち, 2日 ふつか, 3日 みっか, 4日 よっか, 5日 いつか, 6日 むいか, 7日 なのか, 8日 ようか, 9日 ここのか, 10日 とおか. From 11 it is number + にち (15日 じゅうごにち), except 14日 じゅうよっか, 20日 はつか and 24日 にじゅうよっか. 何日 なんにち: \"what date\".",
+    "kanji": [
+      "k:日"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ji",
+    "written": "時",
+    "reading": "じ",
+    "meanings": [
+      "o'clock (〜時)"
+    ],
+    "pos": "counter",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time",
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.95,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "3時に駅で (at three, at the station).",
+    "sayWhen": "Setting a time: 6時はどう？",
+    "notes": "Watch the irregular ones: 4時 よじ, 7時 しちじ (some people say ななじ to be clear), 9時 くじ. 1時 (いちじ) is one o'clock; 1時間 (いちじかん) is one hour.",
+    "kanji": [
+      "k:時"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:han",
+    "written": "半",
+    "reading": "はん",
+    "meanings": [
+      "half past (〜時半)",
+      "half"
+    ],
+    "pos": "suffix",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time",
+      "numbers"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "6時半に改札の前ね (six thirty in front of the gates).",
+    "sayWhen": "7時半はどう？",
+    "notes": "〜時半 is half past: 2時半 (にじはん) is 2:30. 1時間半 is an hour and a half.",
+    "kanji": [
+      "k:半"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gozen",
+    "written": "午前",
+    "reading": "ごぜん",
+    "meanings": [
+      "a.m., (in the) morning"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.75,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "午前中はちょっと… (the morning's a bit difficult…)",
+    "sayWhen": "土曜日の午前10時 (10 a.m. on Saturday). 午前中: any time before noon.",
+    "notes": "午前 and 午後 go before the time: 午後3時. Friends often leave them out when the time is obvious.",
+    "kanji": [
+      "k:午",
+      "k:前"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gogo",
+    "written": "午後",
+    "reading": "ごご",
+    "meanings": [
+      "p.m., (in the) afternoon"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.8,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "午後から空いてるよ (I'm free from the afternoon).",
+    "sayWhen": "日曜日の午後はどうですか.",
+    "notes": "Written schedules often use the 24-hour clock (18時 = 6 p.m.). In speech people say 夕方6時 or 夜7時 to be clear.",
+    "kanji": [
+      "k:午",
+      "k:後"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:nanji",
+    "written": "何時",
+    "reading": "なんじ",
+    "meanings": [
+      "what time"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.95,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "何時にする？ (what time shall we make it?)",
+    "sayWhen": "何時がいい？ / 何時に会う？",
+    "notes": "何時に (at what time) takes に; 何時がいい？ (what time is good?) takes が. 何時まで: \"until what time\".",
+    "kanji": [
+      "k:何",
+      "k:時"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:itsu",
+    "written": "いつ",
+    "reading": "いつ",
+    "meanings": [
+      "when"
+    ],
+    "pos": "pronoun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.2
+    },
+    "hearWhen": "いつ空いてる？ (when are you free?)",
+    "sayWhen": "次はいつにする？ (when shall we do it next?)",
+    "notes": "As \"when?\" いつ takes no particle: いつ会う？ いつも (always) and いつか (someday) are separate words.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ima",
+    "written": "今",
+    "reading": "いま",
+    "meanings": [
+      "now"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "time",
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.9,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "今どこ？ (where are you?)",
+    "sayWhen": "In messages: 今行く！ (on my way!) / 今着いた (just got here).",
+    "notes": "今行く literally \"I go now\" is the standard \"coming!\". 今日 and 今度 also start with 今.",
+    "kanji": [
+      "k:今"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:machiawase",
+    "written": "待ち合わせ",
+    "reading": "まちあわせ",
+    "meanings": [
+      "meeting up at an agreed time and place",
+      "the meeting point"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.75,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "待ち合わせ、どこにする？ (where shall we meet?)",
+    "sayWhen": "待ち合わせは改札の前にしよう.",
+    "notes": "待ち合わせ場所 is \"the meeting spot\". Everyone agrees on one before going out: a station exit, a statue, a shop front.",
+    "kanji": [
+      "k:待",
+      "k:合"
+    ],
+    "alternates": [
+      "待ちあわせ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:matsu",
+    "written": "待つ",
+    "reading": "まつ",
+    "meanings": [
+      "to wait (for)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "ちょっと待って！ / 待ってるね (I'll be waiting).",
+    "sayWhen": "Telling a friend where you are: 改札の前で待ってる.",
+    "notes": "What you wait for takes を: 友達を待つ. て form 待って; 待ってて is \"wait for me\". お待たせ！ (\"sorry to keep you waiting\") is what you say when you arrive.",
+    "kanji": [
+      "k:待"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tsuku-arrive",
+    "written": "着く",
+    "reading": "つく",
+    "meanings": [
+      "to arrive, to get (somewhere)"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "何時に着く？ (what time will you get here?)",
+    "sayWhen": "In messages: あと5分で着く / 着いたよ.",
+    "notes": "Where you arrive takes に: 駅に着く. 着いたら連絡して: \"message me when you get there\". Potential 着ける.",
+    "kanji": [
+      "k:着"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:okureru",
+    "written": "遅れる",
+    "reading": "おくれる",
+    "meanings": [
+      "to be late, to run late",
+      "to be delayed"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.9,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "ごめん、ちょっと遅れる！ (sorry, running a bit late!)",
+    "sayWhen": "In a message: 10分くらい遅れる. Polite: 少し遅れます.",
+    "notes": "Plain 遅れる in a message means \"I'm going to be late\". 遅れてごめん: \"sorry I'm late\". 電車が遅れてる: \"the train is delayed\".",
+    "kanji": [
+      "k:遅"
+    ],
+    "alternates": [
+      "おくれる"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:kaeru-change",
+    "written": "変える",
+    "reading": "かえる",
+    "meanings": [
+      "to change (something)"
+    ],
+    "pos": "verb-ichidan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.75,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "時間、変えてもいい？ (can we change the time?)",
+    "sayWhen": "Changing plans: 場所を駅に変えてもいい？",
+    "notes": "Ichidan: 変えて, 変えた. What you change takes を, what you change it to takes に: 時間を5時に変える. Not to be confused with 帰る (かえる, \"go home\"), a godan verb.",
+    "kanji": [
+      "k:変"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gomen",
+    "written": "ごめん",
+    "reading": "ごめん",
+    "meanings": [
+      "sorry (casual)"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "friends",
+      "communication"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.9,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Friends apologising, and softening a no: ごめん、その日はちょっと…",
+    "sayWhen": "With friends: ごめん、5分遅れる. With people you've just met, use すみません.",
+    "notes": "ごめんね is softer and warmer. ごめんなさい is a fuller apology. ごめん can also open a request, like \"sorry to bother you\": ごめん、ちょっといい？",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:renraku",
+    "written": "連絡",
+    "reading": "れんらく",
+    "meanings": [
+      "contact, getting in touch",
+      "a message"
+    ],
+    "pos": "noun-suru",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.65,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "あとで連絡するね (I'll message you later).",
+    "sayWhen": "着いたら連絡して (let me know when you arrive).",
+    "notes": "連絡する covers any way of getting in touch: LINE, a call, an email. In formal settings you'll hear ご連絡します and ご連絡ください.",
+    "kanji": [
+      "k:連",
+      "k:絡"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:renrakusaki",
+    "written": "連絡先",
+    "reading": "れんらくさき",
+    "meanings": [
+      "contact details"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.55,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "連絡先、聞いてもいい？ (can I get your contact?)",
+    "sayWhen": "With someone new: 連絡先交換しませんか.",
+    "notes": "Between friends people usually just name the app: LINE交換しよう. 連絡先 is the general word: phone number, LINE, Instagram.",
+    "kanji": [
+      "k:連",
+      "k:絡",
+      "k:先"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:rain",
+    "written": "LINE",
+    "reading": "ライン",
+    "meanings": [
+      "LINE (the messaging app)",
+      "a LINE message"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "messaging",
+      "tech"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral",
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.9,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "LINEやってる？ (are you on LINE?)",
+    "sayWhen": "LINE交換しない？ / あとでLINEするね.",
+    "notes": "LINE is Japan's main messaging app. Written LINE, said ライン. LINEする: send a LINE message. Some people swap Instagram (インスタ) instead.",
+    "kanji": [],
+    "alternates": [
+      "ライン"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:koukan",
+    "written": "交換",
+    "reading": "こうかん",
+    "meanings": [
+      "exchange, swap"
+    ],
+    "pos": "noun-suru",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.45,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "LINE交換しよう！ (let's swap LINE!)",
+    "sayWhen": "連絡先交換しませんか (shall we exchange contacts?).",
+    "notes": "In speech を usually drops: LINE交換する. On LINE you swap by QR code (QRコード) or by ID.",
+    "kanji": [
+      "k:交",
+      "k:換"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:okuru",
+    "written": "送る",
+    "reading": "おくる",
+    "meanings": [
+      "to send",
+      "to see (someone) off, to give (someone) a ride"
+    ],
+    "pos": "verb-godan",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "あとで地図送るね (I'll send you a map later).",
+    "sayWhen": "写真、LINEで送って (send me the photos on LINE).",
+    "notes": "て form 送って. 駅まで送るよ: \"I'll walk you / drive you to the station\".",
+    "kanji": [
+      "k:送"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:ryoukai",
+    "written": "了解",
+    "reading": "りょうかい",
+    "meanings": [
+      "got it, OK, roger"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "messaging"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.6,
+      "usefulness": 0.8,
+      "personalInterest": 0.5
+    },
+    "hearWhen": "了解！ is one of the most common LINE replies.",
+    "sayWhen": "Replying to a friend: 了解！ In quick texts: りょ.",
+    "notes": "Friend to friend. In messages it shrinks to りょ or even り. With seniors or at work, use わかりました or 承知しました: 了解です can sound offhand to some people.",
+    "kanji": [
+      "k:了",
+      "k:解"
+    ],
+    "alternates": [
+      "りょうかい",
+      "りょ"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:eiga",
+    "written": "映画",
+    "reading": "えいが",
+    "meanings": [
+      "movie, film"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "hobbies",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.65,
+      "usefulness": 0.8,
+      "personalInterest": 0.7
+    },
+    "hearWhen": "映画見に行かない？ (want to go see a movie?)",
+    "sayWhen": "映画、何見る？ (what shall we see?)",
+    "notes": "映画館 (えいがかん) is the cinema. 見に行く (\"go to see\") is how you invite: 映画見に行こう. Anime films are just 映画 too: アニメ映画.",
+    "kanji": [
+      "k:映",
+      "k:画"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:karaoke",
+    "written": "カラオケ",
+    "reading": "カラオケ",
+    "meanings": [
+      "karaoke"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "hobbies",
+      "plans",
+      "music"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.5,
+      "usefulness": 0.7,
+      "personalInterest": 0.6
+    },
+    "hearWhen": "カラオケ行こう！ (let's go to karaoke!)",
+    "sayWhen": "カラオケ好き？ 今度行かない？",
+    "notes": "You rent a private room with friends, usually by the hour. Anime songs (アニソン) are a karaoke staple.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:gohan",
+    "written": "ご飯",
+    "reading": "ごはん",
+    "meanings": [
+      "a meal",
+      "(cooked) rice"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "food",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.85,
+      "usefulness": 0.85,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "今度ご飯行こうよ (let's grab food sometime).",
+    "sayWhen": "ご飯行かない？ (want to get something to eat?)",
+    "notes": "ご飯行こう is the standard \"let's eat out together\". 朝ご飯 breakfast, 昼ご飯 lunch, 晩ご飯 or 夜ご飯 dinner.",
+    "kanji": [
+      "k:飯"
+    ],
+    "alternates": [
+      "ごはん"
+    ],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mata",
+    "written": "また",
+    "reading": "また",
+    "meanings": [
+      "again",
+      "another time"
+    ],
+    "pos": "adverb",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "friends",
+      "plans"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.85,
+      "personalInterest": 0.3
+    },
+    "hearWhen": "また今度ね (another time, then).",
+    "sayWhen": "また遊ぼう (let's hang out again).",
+    "notes": "また今度 is the friendly way to put off or turn down an invitation without closing the door. また明日: \"see you tomorrow\".",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:mata-ne",
+    "written": "またね",
+    "reading": "またね",
+    "meanings": [
+      "see you, bye"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "friends"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.8,
+      "usefulness": 0.9,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "Friends saying goodbye: またね！",
+    "sayWhen": "Leaving friends: じゃあ、またね！",
+    "notes": "Casual and warm: it assumes you'll meet again. With people you've just met, ではまた or また今度よろしくお願いします is safer.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:jaa-ne",
+    "written": "じゃあね",
+    "reading": "じゃあね",
+    "meanings": [
+      "see you, bye then"
+    ],
+    "pos": "expression",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "friends"
+    ],
+    "intent": "active",
+    "registers": [
+      "casual"
+    ],
+    "priority": {
+      "spokenFrequency": 0.75,
+      "usefulness": 0.85,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "At the end of a meetup or a call: じゃあね！",
+    "sayWhen": "With friends only. Often paired: じゃあね、またね！",
+    "notes": "じゃあ means \"well then\"; じゃあね wraps things up. じゃね and じゃ are shorter and more offhand. With strangers or seniors, use 失礼します or それでは.",
+    "kanji": [],
+    "source": "shizen-editorial"
+  },
+  {
+    "id": "v:tanoshimi",
+    "written": "楽しみ",
+    "reading": "たのしみ",
+    "meanings": [
+      "something to look forward to",
+      "can't wait!"
+    ],
+    "pos": "noun",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "topics": [
+      "plans",
+      "friends"
+    ],
+    "intent": "active",
+    "registers": [
+      "neutral"
+    ],
+    "priority": {
+      "spokenFrequency": 0.7,
+      "usefulness": 0.85,
+      "personalInterest": 0.4
+    },
+    "hearWhen": "楽しみにしてるね！ (I'm looking forward to it!)",
+    "sayWhen": "Ending a plan: 土曜日、楽しみ！ Polite: 楽しみにしています.",
+    "notes": "On its own 楽しみ！ means \"can't wait!\". 楽しみにしてる is \"I'm looking forward to it\". It comes from 楽しい (fun).",
+    "kanji": [
+      "k:楽"
+    ],
+    "alternates": [
+      "たのしみ"
     ],
     "source": "shizen-editorial"
   }

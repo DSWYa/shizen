@@ -167,3 +167,22 @@ describe('line translations', () => {
     expect(segments.map((s) => s.translation)).toEqual(['Welcome!', null]);
   });
 });
+
+describe('auxiliaries stay grammar', () => {
+  it('folds the ない of 食べない into the verb instead of linking it to ない (not exist)', async () => {
+    const { content } = await import('../content');
+    const lexicon = [...content.vocab.values()];
+    const tok = (surface: string, lemma: string, pos: string, reading = surface) => ({ surface, lemma, lemma_reading: reading, reading, pos });
+    const bundle = parseBundle({
+      kind: 'shizen-media-bundle', version: 1, source: { file: 'x.srt', format: 'srt' },
+      segments: [
+        { idx: 0, start_ms: 0, end_ms: 2000, text: '食べないわ', speaker: null,
+          tokens: [{ surface: '食べ', reading: 'たべ', lemma: '食べる', lemma_reading: 'たべる', pos: '動詞' }, tok('ない', 'ない', '助動詞'), tok('わ', 'わ', '助詞')] },
+      ],
+    });
+    if (!bundle.ok) throw new Error(bundle.error);
+    const { segments } = importBundleSegments(bundle.bundle, lexicon);
+    expect(segments[0]!.tokens[0]).toMatchObject({ surface: '食べない', vocabId: 'v:taberu' });
+    expect(segments[0]!.tokens.map((t) => t.vocabId ?? null)).toEqual(['v:taberu', null]);
+  });
+});

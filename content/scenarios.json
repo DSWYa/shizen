@@ -1987,5 +1987,1074 @@
         "en": "Have a safe trip."
       }
     ]
+  },
+  {
+    "id": "sc:catching-up",
+    "title": "Catching up with a friend",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "setting": "You bump into Yuki, a friend about your age from your language exchange, at a café. You have been talking casually (タメ口) with each other for a while, but haven't met for a few weeks. Casual style fits here because Yuki uses it with you. With a senior colleague, a teacher or someone you have just met, the same conversation would be in です／ます.",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "あ、久しぶり！最近どう？",
+        "en": "Oh, long time no see! How've you been?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you're doing well and ask how she has been.",
+        "accepted": [
+          {
+            "ja": "元気だよ。ユキは？",
+            "note": "だよ sounds friendly. Bouncing the question back with name + は？ is the natural move.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん、元気！そっちは？",
+            "note": "そっちは？ (\"what about you?\") is common with friends.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "まあまあかな。ユキは最近どう？",
+            "note": "まあまあ = so-so; かな softens it. Repeats her question back to her.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "元気元気。ユキは？",
+            "note": "Doubling 元気 sounds breezy and relaxed.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "元気です。ユキさんは？",
+            "note": "Polite: right for someone older or new, but with a friend who talks casually to you it sounds distant.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "私も元気。最近、何してるの？",
+        "en": "I'm good too. What have you been up to lately?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say that lately you've been playing a lot of games.",
+        "accepted": [
+          {
+            "ja": "最近、ゲームばっかりしてる。",
+            "note": "ばっかり = \"nothing but\". してる is the spoken form of している.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ゲームやってる。",
+            "note": "やる is the casual verb friends use for games.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "最近はずっとゲームしてるよ。",
+            "note": "ずっと = all the time; よ makes it friendly.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ゲームばっかりやってる。",
+            "note": "Same as the first, with やる.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "最近はゲームをしています。",
+            "note": "Polite version: correct, but too stiff with a friend.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "へえ、何のゲーム？",
+        "en": "Oh yeah? What game?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Name the game and say it's really good.",
+        "accepted": [
+          {
+            "ja": "{hobby}。めっちゃ面白いよ。",
+            "note": "Any game title works in the slot. めっちゃ is casual slang; fine with friends.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "{hobby}ってゲーム。すごく面白い。",
+            "note": "〜ってゲーム = \"a game called …\": useful if she might not know it.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "{hobby}だよ。マジで面白い。",
+            "note": "マジで is slangier still. Never use it with staff or seniors.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "{hobby}。結構楽しいよ。",
+            "note": "結構 = \"pretty\"; a milder recommendation.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "あ、それ知ってる！でも、やったことない。",
+        "en": "Oh, I know that one! I've never played it, though."
+      },
+      {
+        "speaker": "learner",
+        "en": "Tell her it's fun, so she should try it.",
+        "accepted": [
+          {
+            "ja": "楽しいから、やってみて。",
+            "note": "から gives the reason; やってみて = \"give it a try\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "面白いから、やってみてよ。",
+            "note": "よ at the end makes the suggestion warmer.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ほんとに面白いから、絶対やって！",
+            "note": "絶対 = \"definitely\". Enthusiastic.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "めっちゃいいから、やってみな。",
+            "note": "〜てみな is a casual \"try it\" that friends use. A bit bossy with people you're not close to.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "じゃあ、やってみる！昨日は何してたの？",
+        "en": "OK, I'll give it a go! What were you doing yesterday?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you watched an anime with a friend and it was fun.",
+        "accepted": [
+          {
+            "ja": "友達とアニメ見た。楽しかった。",
+            "note": "Two short plain-past sentences: exactly how people talk.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "友達とアニメ見てた。めっちゃ楽しかったよ。",
+            "note": "見てた (\"was watching\") suits a longer activity.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "昨日は友達とアニメを見たよ。すごく楽しかった。",
+            "note": "Keeps を; slightly more careful but still casual.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "友達とアニメ見てたんだ。すごい面白かった。",
+            "note": "んだ explains; すごい as an adverb is common in speech.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "昨日は友達とアニメを見ました。楽しかったです。",
+            "note": "Polite: correct, but it puts distance between you and a friend.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "いいなあ。そういえば、私、最近英語の勉強始めたんだ。",
+        "en": "Nice. Oh, by the way, I recently started studying English."
+      },
+      {
+        "speaker": "learner",
+        "en": "React with interest.",
+        "accepted": [
+          {
+            "ja": "へえ、そうなんだ！",
+            "note": "The standard interested reaction.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "え、マジ？すごいね！",
+            "note": "Surprise plus praise. マジ only with friends.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "へえ、いいね！",
+            "note": "Short and positive.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "え、ほんと？なんで？",
+            "note": "Shows interest and asks a follow-up.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "へえ、そうなんですね。",
+            "note": "Polite version for a senior or someone you have just met.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "うん。だから、今度英語で話してね！",
+        "en": "Yeah. So next time, talk to me in English!"
+      }
+    ]
+  },
+  {
+    "id": "sc:favorite-anime",
+    "title": "Talking about an anime you like",
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "setting": "After Japanese class, Ren, a classmate about your age, notices the anime keychain on your bag. Classmates your age usually go casual quickly, and Ren already talks casually to you. If Ren were your teacher, an older colleague or a shop clerk, you would stay in です／ます.",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "それ、何のキャラ？アニメ好きなの？",
+        "en": "Who's that character? Are you into anime?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say yes, you love anime.",
+        "accepted": [
+          {
+            "ja": "うん、大好き！",
+            "note": "Simple and enthusiastic.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん、めっちゃ好き。",
+            "note": "めっちゃ = \"really\"; casual slang.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん、好きだよ。",
+            "note": "Calmer; だよ is friendly.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "好き好き！",
+            "note": "Doubling sounds excited and playful.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "はい、大好きです。",
+            "note": "Polite: fine with your teacher, a little stiff with a classmate who talks casually.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "へえ、どんなアニメが好き？",
+        "en": "Oh yeah? What kind of anime do you like?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Name your favourite anime.",
+        "accepted": [
+          {
+            "ja": "{hobby}が好き。",
+            "note": "Any title works in the slot.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "{hobby}かな。",
+            "note": "かな (\"I guess\") sounds relaxed, as if you're thinking about it.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "一番好きなのは{hobby}。",
+            "note": "\"The one I like most is …\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "最近は{hobby}にハマってる。",
+            "note": "ハマってる = \"I'm hooked on\"; very common casual phrase.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "あ、聞いたことある。なんで好きなの？",
+        "en": "Oh, I've heard of it. Why do you like it?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Give a reason: the characters are interesting.",
+        "accepted": [
+          {
+            "ja": "キャラが面白いから。",
+            "note": "Reason + から is a complete answer to なんで？",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "キャラがいいから。",
+            "note": "Shorter and vaguer: \"the characters are good\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "絵もきれいだし、キャラも面白いから。",
+            "note": "〜し lists more than one reason.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "キャラがめっちゃ面白いんだよね。",
+            "note": "んだよね explains and invites agreement.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "そうなんだ。誰が一番好き？",
+        "en": "Oh, cool. Who's your favourite character?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Name your favourite character.",
+        "accepted": [
+          {
+            "ja": "{name}が一番好き。",
+            "note": "Character name in the slot.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "やっぱり{name}かな。",
+            "note": "やっぱり = \"it has to be\"; かな softens it.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "{name}！めっちゃかっこいいよ。",
+            "note": "かっこいい = cool. Enthusiastic.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "{name}かな。すごく面白いから。",
+            "note": "Answers and gives a reason with から.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "わかる！でも私、まだ最後まで見てないんだよね。",
+        "en": "I get it! But I haven't watched it to the end yet."
+      },
+      {
+        "speaker": "learner",
+        "en": "Tell Ren to watch it to the end, because it gets really good.",
+        "accepted": [
+          {
+            "ja": "最後まで見て！めっちゃいいから。",
+            "note": "Request first, reason after: very common in speech.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "後半すごいから、絶対見て！",
+            "note": "後半 = second half. 絶対 = definitely.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "最後がすごいよ。見てね。",
+            "note": "よ tells her something new; ね softens the request.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "最後まで見たほうがいいよ。",
+            "note": "〜たほうがいい = \"you should\". Firm advice; fine with a friend.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "わかった、見る！",
+        "en": "OK, I'll watch it!"
+      },
+      {
+        "speaker": "learner",
+        "en": "Ask Ren whether she reads manga too.",
+        "accepted": [
+          {
+            "ja": "漫画も読む？",
+            "note": "Plain form with rising intonation; no か.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "漫画も読んでる？",
+            "note": "読んでる asks about a current habit.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "漫画は読む？",
+            "note": "は contrasts manga with anime.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "漫画も好き？",
+            "note": "Asks about liking rather than reading.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "漫画も読みますか？",
+            "note": "Polite: what you would ask your teacher.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "うん、たまに読むよ。",
+        "en": "Yeah, sometimes."
+      }
+    ]
+  },
+  {
+    "id": "sc:invite-new-friend",
+    "title": "Making plans with a new friend",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "setting": "You met Yuuki at a game bar last week and you've run into each other again. You both play the same game. Yuuki seems about your age, but you've only spoken politely so far. Invite Yuuki to play together, agree a day, time and place, and swap LINE.",
+    "turns": [
+      {
+        "speaker": "partner",
+        "ja": "え、そのゲームやってるんですか？私もです！",
+        "en": "Wait, you play that game? Me too!"
+      },
+      {
+        "speaker": "learner",
+        "en": "Invite Yuuki to play together sometime. You're still speaking politely.",
+        "accepted": [
+          {
+            "ja": "今度一緒にゲームしませんか。",
+            "note": "The standard polite invitation with ませんか.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "今度一緒にやりませんか。",
+            "note": "やる is the everyday verb for playing a game.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "よかったら、今度一緒に遊びませんか。",
+            "note": "よかったら (\"if you like\") makes it easy to say no; 遊ぶ means hanging out in general.",
+            "registers": [
+              "polite"
+            ]
+          },
+          {
+            "ja": "今度、一緒にゲームしましょう！",
+            "note": "ましょう assumes a yes: friendly and confident.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "いいですね！あ、同い年みたいだし、タメ口でいいよ。",
+        "en": "Sounds great! Oh, we seem to be the same age, so you can talk casually with me."
+      },
+      {
+        "speaker": "learner",
+        "en": "Accept the switch to casual speech and invite Yuuki again, casually.",
+        "accepted": [
+          {
+            "ja": "ありがとう！じゃあ、今度一緒にゲームしよう！",
+            "note": "Thanks for the offer, then the casual \"let's\" (volitional).",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん！今度一緒に遊ぼう！",
+            "note": "Casual volitional with 遊ぶ: \"let's hang out\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "じゃあ、今度一緒にやらない？",
+            "note": "〜ない？ is the lightest casual invitation.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん、今度うちで一緒にゲームしない？",
+            "note": "うちで: \"at my place\". Only if you mean it.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "いいね！いつがいい？",
+        "en": "Nice! When's good for you?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Suggest Saturday.",
+        "accepted": [
+          {
+            "ja": "土曜日はどう？",
+            "note": "Puts one option on the table with はどう？",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "土曜日、空いてる？",
+            "note": "Asks whether they're free instead.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "今度の土曜日は？",
+            "note": "\"This coming Saturday?\" Short and natural.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "土曜日はどうですか。",
+            "note": "Polite: correct, but now sounds a little distant, since Yuuki asked for casual speech.",
+            "registers": [
+              "polite"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "ごめん、土曜日はちょっとバイトで…。日曜日の午前中はどう？",
+        "en": "Sorry, I've got work at my part-time job on Saturday… How about Sunday morning?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Mornings don't work for you. Turn the morning down softly and suggest the afternoon.",
+        "accepted": [
+          {
+            "ja": "午前中はちょっと…。午後からなら行けるよ。",
+            "note": "Trails off with ちょっと…, then offers what works with the potential 行ける.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ごめん、午前はちょっと難しいかも。午後はどう？",
+            "note": "Apology, soft no with 難しいかも, then a counter-offer.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "日曜日の午前はちょっと…。2時くらいはどう？",
+            "note": "Names a time straight away.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "日曜日いいね！でも、午後でもいい？",
+            "note": "Says yes to the day, then asks to move the time with でもいい？",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "いいよ！じゃあ、2時はどう？",
+        "en": "Sure! Two o'clock, then?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Agree to two o'clock and ask where to meet.",
+        "accepted": [
+          {
+            "ja": "いいよ。どこで会う？",
+            "note": "Place takes で with 会う.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "2時ね、了解！待ち合わせはどこにする？",
+            "note": "ね confirms the time; 待ち合わせ is the meeting point.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん、2時で大丈夫。どこで会おうか？",
+            "note": "Volitional + か: \"where shall we meet?\"",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "秋葉原駅の電気街口の改札はどう？",
+        "en": "How about the Electric Town exit ticket gates at Akihabara station?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Agree to meet at those ticket gates at two.",
+        "accepted": [
+          {
+            "ja": "いいね。じゃあ、2時に改札で会おう。",
+            "note": "Time に, place で, volitional 会おう.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "了解！2時に電気街口の改札ね。",
+            "note": "Repeats the plan back; ね checks you both agree.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "オッケー、改札の前で待ってるね。",
+            "note": "Says where you'll wait.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "うん！あ、LINEやってる？",
+        "en": "Great! Oh, are you on LINE?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say yes and suggest swapping LINE.",
+        "accepted": [
+          {
+            "ja": "うん、やってる！交換しよう。",
+            "note": "Answers, then the casual \"let's\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "やってるよ。LINE交換しない？",
+            "note": "Invites with 〜ない？",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん！QRコード出すね。",
+            "note": "Gets straight to it: you show your QR code and they scan it.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "OK、メッセージ送ったよ。日曜日、楽しみにしてるね！",
+        "en": "OK, I sent you a message. Looking forward to Sunday!"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you're looking forward to it too, and say goodbye.",
+        "accepted": [
+          {
+            "ja": "私も楽しみ！じゃあ、またね！",
+            "note": "楽しみ！ on its own means \"can't wait!\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん、楽しみにしてる！じゃあね！",
+            "note": "Mirrors their phrase; じゃあね closes.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "じゃあ、日曜日にね！",
+            "note": "\"See you Sunday!\" Names the day.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "楽しみ！またね！",
+            "note": "Short and warm.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc:running-late-line",
+    "title": "Running late (LINE messages)",
+    "milestones": [
+      "m:make-friends"
+    ],
+    "setting": "Sunday, 1:50 p.m. You're on the train to meet Yuuki at Akihabara at two, and the train has stopped between stations. You message Yuuki on LINE. Everything here is text-message style: short, casual and friendly.",
+    "turns": [
+      {
+        "speaker": "learner",
+        "en": "Message Yuuki: say sorry, you'll be about ten minutes late (or ask to push the time back).",
+        "accepted": [
+          {
+            "ja": "ごめん、10分くらい遅れる！",
+            "note": "The plain form 遅れる in a message: \"I'm going to be late\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ごめん！電車が止まってて、10分くらい遅れそう。",
+            "note": "Gives the reason; 遅れそう means \"looks like I'll be late\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ごめん、ちょっと遅れるかも！",
+            "note": "かも (\"maybe\") avoids promising a time.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ごめん、電車が遅れてて…。2時10分にしてもいい？",
+            "note": "Asks to move the time with 〜てもいい？",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "了解！大丈夫だよ。改札がすごく混んでるから、駅前のカフェで待っててもいい？",
+        "en": "Got it! No worries. The ticket gates are really crowded, so is it OK if I wait at the café in front of the station?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say that's fine.",
+        "accepted": [
+          {
+            "ja": "いいよ！",
+            "note": "The usual yes to 〜てもいい？",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "うん、大丈夫！",
+            "note": "大丈夫 works as \"that's fine\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "了解！",
+            "note": "The classic LINE \"got it\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "もちろん！",
+            "note": "\"Of course!\"",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "ありがとう！地図送るね。",
+        "en": "Thanks! I'll send you a map."
+      },
+      {
+        "speaker": "learner",
+        "en": "Thank Yuuki and say you'll message when you arrive.",
+        "accepted": [
+          {
+            "ja": "ありがとう！着いたら連絡するね。",
+            "note": "着いたら: \"when I get there\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ありがと！着いたらLINEする。",
+            "note": "ありがと is even more casual, very common in texts.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "了解！着いたら連絡する！",
+            "note": "Acknowledges first with 了解.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "着いた？",
+        "en": "(Ten minutes later) Are you here?"
+      },
+      {
+        "speaker": "learner",
+        "en": "Say you've just arrived and you're on your way to the café.",
+        "accepted": [
+          {
+            "ja": "今着いた！すぐ行く！",
+            "note": "今着いた: \"just got here\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "着いたよ！今行くね。",
+            "note": "今行く is the standard \"coming!\"",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "今駅！あと2分くらいで着く。",
+            "note": "Says where you are and how long you'll be.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "あ、来た来た！",
+        "en": "(At the café) Oh, there you are!"
+      },
+      {
+        "speaker": "learner",
+        "en": "Apologise for keeping Yuuki waiting.",
+        "accepted": [
+          {
+            "ja": "ごめん、お待たせ！",
+            "note": "お待たせ: \"sorry to keep you waiting\".",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "遅れてごめんね！",
+            "note": "\"Sorry I'm late\"; ね makes it warmer.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "お待たせ！待った？",
+            "note": "Adds \"did you wait long?\"",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "全然！じゃあ、行こうか。",
+        "en": "Not at all! Shall we go, then?"
+      },
+      {
+        "speaker": "partner",
+        "ja": "今日はありがとう！めっちゃ楽しかった！",
+        "en": "(That evening, on LINE) Thanks for today! It was so much fun!"
+      },
+      {
+        "speaker": "learner",
+        "en": "Thank Yuuki, say you had fun, and suggest meeting again.",
+        "accepted": [
+          {
+            "ja": "こちらこそありがとう！楽しかった！また遊ぼう！",
+            "note": "こちらこそ: \"thank YOU\". Then the volitional 遊ぼう.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ありがとう！私も楽しかった。また行こうね！",
+            "note": "Agrees it was fun; 行こうね is warm.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "楽しかった！また今度ゲームしよう！",
+            "note": "Suggests the next plan straight away.",
+            "registers": [
+              "casual"
+            ]
+          },
+          {
+            "ja": "ありがとう、また遊ぼうね！おやすみ！",
+            "note": "おやすみ (\"good night\") if it's late.",
+            "registers": [
+              "casual"
+            ]
+          }
+        ]
+      },
+      {
+        "speaker": "partner",
+        "ja": "うん、また誘うね！おやすみ！",
+        "en": "Yeah, I'll ask you again! Good night!"
+      }
+    ]
   }
 ]

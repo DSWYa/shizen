@@ -1262,5 +1262,884 @@
     "registers": [
       "polite"
     ]
+  },
+  {
+    "id": "g:plain-nonpast",
+    "pattern": "V (dictionary form)／N だ",
+    "title": "Plain style: the dictionary form",
+    "explanation": "Friends, family and people who have invited you to drop です／ます talk in **plain style**. The verb is just its dictionary form: **します → する**, **食べます → 食べる**, **来ます → 来る**, **行きます → 行く**. Nouns and な-adjectives take **だ**, which is often dropped: **好き？** **そうだね**. い-adjectives simply lose です: **面白いです → 面白い**.\n\n**When to switch:** stay polite with strangers, staff, teachers, bosses and anyone older until they talk casually to you or say タメ口でいいよ (\"casual is fine\"). Then switch back to です／ます the moment you talk to a stranger again. Mixing is normal: many people start polite and slide into plain style during a conversation.",
+    "variants": [
+      {
+        "form": "V ます",
+        "register": [
+          "polite"
+        ],
+        "note": "The polite form you already know. Safe with anyone."
+      },
+      {
+        "form": "V",
+        "from": "V ます",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain form with friends: 私もラーメン食べる."
+      },
+      {
+        "form": "N だ／N",
+        "from": "N です",
+        "register": [
+          "casual"
+        ],
+        "note": "だ can sound blunt on its own; friends often drop it or add よ／ね: そうだね, 好きだよ."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:masu-ka"
+    ],
+    "registers": [
+      "casual",
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:plain-negative",
+    "pattern": "V ない／ADJ くない／N じゃない",
+    "title": "Plain negative: 〜ない",
+    "explanation": "The plain \"not\". **Ichidan** verbs swap る for ない: **食べる → 食べない**. **Godan** verbs move the last sound to the あ row: **行く → 行かない**, **わかる → わからない**, **言う → 言わない** (う becomes わ). **Irregular:** **する → しない**, **来る → 来ない (こない)**, and **ある → ない**.\n\nい-adjectives: **面白い → 面白くない**, **いい → よくない**. Nouns and な-adjectives: **好きじゃない**, as in じゃないです without です.\n\nPolite equivalents: 〜ません or 〜ないです. In speech you will often hear わかんない and つまんない: the ら sound shrinks to ん.",
+    "variants": [
+      {
+        "form": "V ません／V ないです",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite negatives. ないです is the softer everyday version."
+      },
+      {
+        "form": "V ない",
+        "from": "V ません",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain negative with friends: 納豆、食べない."
+      },
+      {
+        "form": "わかんない／つまんない",
+        "from": "わからない／つまらない",
+        "register": [
+          "casual"
+        ],
+        "note": "Spoken contraction: ら before な becomes ん."
+      },
+      {
+        "form": "V ないの？",
+        "register": [
+          "casual"
+        ],
+        "note": "Surprised question: 食べないの？ (you don't eat it?)."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:plain-nonpast",
+      "g:ja-nai-desu"
+    ],
+    "registers": [
+      "casual",
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:plain-past",
+    "pattern": "V た／V なかった",
+    "title": "Plain past: 〜た and 〜なかった",
+    "explanation": "Make the plain past from the **て form**: swap て for た (で for だ). **食べて → 食べた**, **行って → 行った**, **して → した**, **来て → 来た (きた)**, **聞いて → 聞いた**. For \"didn't\", change ない to **なかった**: **知らない → 知らなかった**, **来ない → 来なかった**.\n\nTelling a friend what you did is a string of short past sentences: **昨日、ゲームした。楽しかった。** Polite: 〜ました／〜ませんでした.",
+    "variants": [
+      {
+        "form": "V ました／V ませんでした",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite past."
+      },
+      {
+        "form": "V た",
+        "from": "V ました",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain past with friends: 昨日何した？"
+      },
+      {
+        "form": "V なかった",
+        "from": "V ませんでした",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain past negative: 知らなかった！"
+      },
+      {
+        "form": "V ちゃった／V じゃった",
+        "from": "V てしまった",
+        "register": [
+          "casual"
+        ],
+        "note": "Spoken \"went and did it, ended up\": 全部食べちゃった (I ate it all). Recognise it in speech."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:plain-negative",
+      "g:te-sequence"
+    ],
+    "registers": [
+      "casual",
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:adj-past",
+    "pattern": "ADJ かった／N・な-ADJ だった",
+    "title": "Adjective past: 楽しかった, 好きだった",
+    "explanation": "い-adjectives swap い for **かった**: **楽しい → 楽しかった**, **面白い → 面白かった**, **いい → よかった**. Negative past: **面白くなかった**.\n\nな-adjectives and nouns use **だった**: **好き → 好きだった**, **きれい → きれいだった**, **雨 → 雨だった**.\n\nPolite: add です to the い-adjective form (楽しかったです), or use でした for nouns and な-adjectives (好きでした). Never say 楽しいでした.",
+    "variants": [
+      {
+        "form": "ADJ かったです／N でした",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite past: 楽しかったです, 好きでした."
+      },
+      {
+        "form": "ADJ かった",
+        "from": "ADJ かったです",
+        "register": [
+          "casual"
+        ],
+        "note": "With friends: めっちゃ楽しかった！"
+      },
+      {
+        "form": "N だった",
+        "from": "N でした",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain past of だ: 子供の頃、好きだった."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:i-na-adjectives",
+      "g:plain-past"
+    ],
+    "registers": [
+      "casual",
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:yo-ne",
+    "pattern": "〜よ／〜ね／〜よね",
+    "title": "Sentence endings ね and よ",
+    "explanation": "**ね** checks in with the listener: \"…, right?\", \"…, isn't it?\". Use it for things you both know or feel: **楽しかったね**, **寒いね**. **よ** tells them something they may not know: **面白いよ** (it's good, trust me), **駅にいるよ**. **よね** asks them to confirm something you're fairly sure of.\n\nBoth work in polite speech too (いいですね, 大丈夫ですよ). In plain style they soften: a bare **面白い。** can sound flat, **面白いよ** sounds friendly. Too many よ can sound pushy.",
+    "variants": [
+      {
+        "form": "〜ですね／〜ですよ",
+        "register": [
+          "polite"
+        ],
+        "note": "Same endings in polite speech."
+      },
+      {
+        "form": "〜だね／〜だよ",
+        "register": [
+          "casual"
+        ],
+        "note": "After nouns and な-adjectives in plain style: そうだね, 好きだよ."
+      },
+      {
+        "form": "〜じゃん",
+        "register": [
+          "casual"
+        ],
+        "note": "Casual \"…, right? / see?\": いいじゃん (nice!), 言ったじゃん (I told you!). Common with younger speakers."
+      },
+      {
+        "form": "〜よな／〜ぜ",
+        "register": [
+          "rough",
+          "anime"
+        ],
+        "note": "Rougher, masculine versions you will hear in anime. ぜ is character speech: recognise it, don't use it."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:plain-nonpast"
+    ],
+    "registers": [
+      "neutral",
+      "casual"
+    ]
+  },
+  {
+    "id": "g:kara-because",
+    "pattern": "REASON から、RESULT",
+    "title": "Reasons with 〜から",
+    "explanation": "Put **から** after a reason: **面白いから、見て** (it's good, so watch it). Answer \"why?\" with a reason + から alone: **なんで好きなの？ → キャラが面白いから。**\n\nThe reason can be plain or polite: 眠いから、寝る (casual), 時間がないですから (polite). After a noun or な-adjective use だから: **きれいだから**. This is a different から from 〜から来ました (from a place).",
+    "variants": [
+      {
+        "form": "REASON ですから／ますから",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite reasons."
+      },
+      {
+        "form": "REASON から",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain reason with friends: お金ないから、行かない."
+      },
+      {
+        "form": "だから",
+        "register": [
+          "casual",
+          "neutral"
+        ],
+        "note": "At the start of a sentence: \"that's why, so\". なるほど、だから人気なんだ."
+      },
+      {
+        "form": "REASON し",
+        "register": [
+          "casual"
+        ],
+        "note": "Listing reasons: 絵もきれいだし、キャラもいい."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:plain-nonpast"
+    ],
+    "registers": [
+      "neutral",
+      "casual"
+    ]
+  },
+  {
+    "id": "g:kedo",
+    "pattern": "〜けど",
+    "title": "\"But\" and softening with 〜けど",
+    "explanation": "**けど** means \"but\": **高いけど、おいしい** (it's pricey but good). It also softens a sentence by trailing off, leaving the rest unsaid: **まあ、いいけど…** (well, it's fine, I guess…), **私はそう思わないけど** (I don't think so, though).\n\nYou met it in polite requests: 〜んですけど. It works after plain and polite forms alike.",
+    "variants": [
+      {
+        "form": "〜が",
+        "register": [
+          "polite",
+          "written"
+        ],
+        "note": "More formal \"but\": 高いですが、おいしいです."
+      },
+      {
+        "form": "〜けど",
+        "register": [
+          "casual",
+          "neutral"
+        ],
+        "note": "The everyday spoken \"but\", in both styles."
+      },
+      {
+        "form": "〜けれど／〜けれども",
+        "register": [
+          "polite",
+          "written"
+        ],
+        "note": "Fuller, more formal forms."
+      },
+      {
+        "form": "でも",
+        "register": [
+          "neutral"
+        ],
+        "note": "Starts a new sentence: \"But…\". でも、ちょっと高い."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:plain-nonpast"
+    ],
+    "registers": [
+      "neutral",
+      "casual"
+    ]
+  },
+  {
+    "id": "g:casual-question",
+    "pattern": "〜？／〜の？",
+    "title": "Casual questions: no か",
+    "explanation": "In plain style you drop か and just **raise your voice at the end**: **好き？** (do you like it?), **もう食べた？** A bare plain form + か (食べるか？) sounds rough.\n\n**の？** asks for an explanation or shows interest or surprise: **なんで好きなの？**, **日本語でなんて言うの？**, **食べないの？** After nouns and な-adjectives it becomes **なの？** (好きなの？).\n\nPolite equivalents: 〜ですか／〜ますか and 〜んですか.",
+    "variants": [
+      {
+        "form": "〜ですか／〜ますか",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite questions with か."
+      },
+      {
+        "form": "〜？",
+        "from": "〜ますか",
+        "register": [
+          "casual"
+        ],
+        "note": "Rising intonation only: 最近どう？"
+      },
+      {
+        "form": "〜の？／〜なの？",
+        "from": "〜んですか",
+        "register": [
+          "casual"
+        ],
+        "note": "Asking for an explanation or reacting: 何聞いてるの？"
+      },
+      {
+        "form": "〜か？／〜かよ",
+        "register": [
+          "rough"
+        ],
+        "note": "Plain form + か: rough and masculine; mostly anime."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:plain-nonpast",
+      "g:ka-question"
+    ],
+    "registers": [
+      "casual"
+    ]
+  },
+  {
+    "id": "g:te-ru",
+    "pattern": "Vて る",
+    "title": "Ongoing action or state: 〜てる",
+    "explanation": "**〜てる** is the spoken form of 〜ている: the い drops out. It covers what someone is doing right now (**何してる？**, **ゲームやってる**), habits and things that are going on lately (**最近、何聞いてる？**), and states that result from a change (**知ってる** = I know, **来てる** = has come and is here).\n\nPast: **〜てた** (**ずっとゲームしてた**). Negative: **〜てない** (**まだ見てない**). Polite: 〜てます／〜ています.",
+    "variants": [
+      {
+        "form": "Vています",
+        "register": [
+          "polite"
+        ],
+        "note": "Full polite form, as in エンジニアをしています."
+      },
+      {
+        "form": "Vてます",
+        "from": "Vています",
+        "register": [
+          "polite"
+        ],
+        "note": "Spoken polite form: the い drops here too."
+      },
+      {
+        "form": "Vてる",
+        "from": "Vている",
+        "register": [
+          "casual"
+        ],
+        "note": "Plain spoken form with friends: 何してる？"
+      },
+      {
+        "form": "Vてた／Vてない",
+        "from": "Vていた／Vていない",
+        "register": [
+          "casual"
+        ],
+        "note": "Past and negative: 言ってた, まだ見てない."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:te-sequence",
+      "g:wo-shite-imasu",
+      "g:plain-nonpast"
+    ],
+    "registers": [
+      "casual",
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:tte-quote",
+    "pattern": "〜って",
+    "title": "Quoting and hearsay with 〜って",
+    "explanation": "**って** is the spoken quote marker. After a plain sentence it means **\"they say / I heard\"**: **二期やるって** (I heard there's a second season), **田中さん、来ないって** (Tanaka says she's not coming). With 言う it marks what was said: **なんて言った？**, **面白いって言ってた**.\n\nAfter a word it means **\"this thing called…\"** and works like a topic: **タメ口って何？** (what's \"tameguchi\"?).",
+    "variants": [
+      {
+        "form": "〜と言っていました／〜そうです",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite reporting: 来ないと言っていました, 来ないそうです."
+      },
+      {
+        "form": "〜って",
+        "from": "〜と言っている",
+        "register": [
+          "casual"
+        ],
+        "note": "Spoken hearsay: 来ないって."
+      },
+      {
+        "form": "〜って言ってた",
+        "from": "〜と言っていた",
+        "register": [
+          "casual"
+        ],
+        "note": "\"They said …\", naming the speaker if needed."
+      },
+      {
+        "form": "〜って何？",
+        "from": "〜とは何ですか",
+        "register": [
+          "casual"
+        ],
+        "note": "Asking what a word means."
+      }
+    ],
+    "milestones": [
+      "m:casual-conversation"
+    ],
+    "prerequisites": [
+      "g:plain-past"
+    ],
+    "registers": [
+      "casual"
+    ]
+  },
+  {
+    "id": "g:masen-ka",
+    "pattern": "V(ます stem) ませんか／ましょう",
+    "title": "Polite invitations: \"Would you like to…?\" / \"Let's…\"",
+    "explanation": "**〜ませんか** (\"won't you…?\") is the polite way to invite: **今度一緒にゲームしませんか** (would you like to play games together sometime?). Asking in the negative leaves the other person room to say no, so it sounds considerate. **〜ましょう** (\"let's…\") proposes something you both expect to do, and is the usual way to say yes: **いいですね、行きましょう！** **〜ましょうか** (\"shall we…?\") suggests a detail: **6時にしましょうか**.\n\nUse this style with people you've just met, people older than you, and anyone you would speak polite Japanese with. Between friends the same invitations become **〜ない？** and **〜(よ)う**.",
+    "variants": [
+      {
+        "form": "〜ませんか",
+        "register": [
+          "polite"
+        ],
+        "note": "The standard polite invitation."
+      },
+      {
+        "form": "〜ません？",
+        "from": "〜ませんか",
+        "register": [
+          "polite"
+        ],
+        "note": "Rising intonation, no か: still polite, a little lighter and friendlier."
+      },
+      {
+        "form": "〜ましょう",
+        "register": [
+          "polite"
+        ],
+        "note": "\"Let's\": proposing or accepting."
+      },
+      {
+        "form": "〜ましょうか",
+        "from": "〜ましょう",
+        "register": [
+          "polite"
+        ],
+        "note": "\"Shall we…?\": suggesting a time, a place, a plan."
+      },
+      {
+        "form": "N でもどうですか",
+        "register": [
+          "polite"
+        ],
+        "note": "Inviting with a noun: お茶でもどうですか (\"how about a coffee or something?\")."
+      },
+      {
+        "form": "〜ない？／〜(よ)う",
+        "from": "〜ませんか／〜ましょう",
+        "register": [
+          "casual"
+        ],
+        "note": "The casual versions, with friends."
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:masu-ka"
+    ],
+    "registers": [
+      "polite"
+    ]
+  },
+  {
+    "id": "g:volitional",
+    "pattern": "V(よ)う",
+    "title": "Casual \"let's…\": the volitional form",
+    "explanation": "The volitional form is the casual version of 〜ましょう: **行こう** (let's go), **遊ぼう** (let's hang out), **一緒にゲームしよう** (let's play games together).\n\n- Godan verbs: change the final -u to -ō: 行く → **行こう**, 会う → **会おう**, 待つ → **待とう**, 遊ぶ → **遊ぼう**.\n- Ichidan verbs: drop る, add **よう**: 見る → **見よう**, 食べる → **食べよう**.\n- Irregular: する → **しよう**, 来る → **来よう** (こよう).\n\nAdd **か** to make a softer suggestion (**行こうか**: \"shall we go?\") and **よ** to push a little (**行こうよ！**). **一緒に** + volitional is the classic friendly invitation: **今度一緒に遊ぼう**.",
+    "variants": [
+      {
+        "form": "V(よ)うか",
+        "from": "V(よ)う",
+        "register": [
+          "casual"
+        ],
+        "note": "\"Shall we…?\": softer, invites agreement."
+      },
+      {
+        "form": "V(よ)うよ",
+        "from": "V(よ)う",
+        "register": [
+          "casual"
+        ],
+        "note": "Urging: \"come on, let's…!\""
+      },
+      {
+        "form": "V(よ)っか",
+        "from": "V(よ)うか",
+        "register": [
+          "casual"
+        ],
+        "note": "Clipped in fast speech: 行こっか, しよっか."
+      },
+      {
+        "form": "Vましょう",
+        "from": "V(よ)う",
+        "register": [
+          "polite"
+        ],
+        "note": "The polite equivalent."
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:masen-ka",
+      "g:plain-nonpast"
+    ],
+    "registers": [
+      "casual"
+    ]
+  },
+  {
+    "id": "g:nai-invite",
+    "pattern": "V(ない form)？",
+    "title": "Casual invitation: 〜ない？",
+    "explanation": "A plain negative said as a question, with rising intonation, is the most common casual invitation: **今度一緒にゲームしない？** (want to play games together sometime?), **ご飯行かない？** (want to grab food?). Like 〜ませんか, the negative makes it easy for the other person to say no, so it sounds lighter than **行こう**.\n\nIt works for suggestions too: **日曜日にしない？** (\"why don't we make it Sunday?\"). Answer with **いいね！**, **行く行く！** or **うん、しよう！**, or decline softly with **ちょっと…**.",
+    "variants": [
+      {
+        "form": "〜ない？",
+        "register": [
+          "casual"
+        ],
+        "note": "Rising intonation; in writing, end with ？."
+      },
+      {
+        "form": "〜ないかな？",
+        "from": "〜ない？",
+        "register": [
+          "casual"
+        ],
+        "note": "More hesitant: \"I wonder if you'd like to…\""
+      },
+      {
+        "form": "〜ませんか",
+        "from": "〜ない？",
+        "register": [
+          "polite"
+        ],
+        "note": "The polite equivalent, for new acquaintances and anyone older."
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:volitional",
+      "g:plain-negative",
+      "g:casual-question"
+    ],
+    "registers": [
+      "casual"
+    ]
+  },
+  {
+    "id": "g:wa-dou",
+    "pattern": "N は どう？",
+    "title": "Suggesting an option: \"How about…?\"",
+    "explanation": "**N はどう？** puts one option on the table: **土曜日はどう？** (how about Saturday?), **6時はどう？**, **渋谷はどう？** It is the easiest way to negotiate a day, time or place, and also to counter-propose after a no: **土曜日はちょっと…。日曜日はどう？**\n\nPolitely: **土曜日はどうですか**, or more formally **いかがですか**. To ask the other person to choose, use が with いい: **何時がいい？** (what time is good for you?).",
+    "variants": [
+      {
+        "form": "N はどう？",
+        "register": [
+          "casual"
+        ]
+      },
+      {
+        "form": "N は？",
+        "from": "N はどう？",
+        "register": [
+          "casual"
+        ],
+        "note": "Even shorter: 日曜日は？"
+      },
+      {
+        "form": "N はどうですか",
+        "from": "N はどう？",
+        "register": [
+          "polite"
+        ]
+      },
+      {
+        "form": "N はいかがですか",
+        "from": "N はどうですか",
+        "register": [
+          "polite",
+          "service"
+        ],
+        "note": "Formal; you'll hear it from staff and in business."
+      },
+      {
+        "form": "N でどう？",
+        "register": [
+          "casual"
+        ],
+        "note": "\"How about going with N?\": 7時でどう？ Settles a detail."
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:wa-question-back",
+      "g:casual-question"
+    ],
+    "registers": [
+      "casual",
+      "polite"
+    ]
+  },
+  {
+    "id": "g:de-au",
+    "pattern": "TIME に PLACE で 会う／PLACE に 来る・着く",
+    "title": "Meeting up: time に, place で, meeting point に",
+    "explanation": "When you arrange to meet, the time takes **に** and the place where you meet takes **で**: **3時に駅で会おう** (let's meet at the station at three). For the spot people go to or arrive at, use **に**: **改札に来て** (come to the ticket gates), **駅に着いた** (I got to the station). With 待つ the place is で again: **改札の前で待ってる**.\n\nIn casual plans the verb is often dropped: **じゃあ、6時半に改札の前ね**. **待ち合わせは〜にしよう** (\"let's make the meeting point…\") is another common way to fix the place.",
+    "variants": [
+      {
+        "form": "PLACE で会おう",
+        "register": [
+          "casual"
+        ]
+      },
+      {
+        "form": "PLACE で会いましょう",
+        "from": "PLACE で会おう",
+        "register": [
+          "polite"
+        ]
+      },
+      {
+        "form": "TIME に PLACE ね",
+        "from": "TIME に PLACE で会おう",
+        "register": [
+          "casual"
+        ],
+        "note": "Verb dropped; ね confirms the plan."
+      },
+      {
+        "form": "待ち合わせは PLACE にしよう",
+        "register": [
+          "casual"
+        ],
+        "note": "\"Let's make the meeting point PLACE.\""
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:ni-destination-de-place",
+      "g:volitional"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:te-mo-ii-casual",
+    "pattern": "Vて もいい？",
+    "title": "Casual permission and changes: 〜てもいい？",
+    "explanation": "The casual version of 〜てもいいですか, used with friends: **時間、変えてもいい？** (can we change the time?), **友達も連れて行ってもいい？** (can I bring a friend?). It is the natural way to change plans without sounding demanding.\n\nThe usual yes is **いいよ** or **うん、大丈夫**. A no stays soft: **ごめん、それはちょっと…**. With a noun, use **でもいい？**: **タメ口でもいい？** (is casual speech OK?).",
+    "variants": [
+      {
+        "form": "Vてもいい？",
+        "register": [
+          "casual"
+        ]
+      },
+      {
+        "form": "Vていい？",
+        "from": "Vてもいい？",
+        "register": [
+          "casual"
+        ],
+        "note": "も dropped; very common in speech."
+      },
+      {
+        "form": "Vても大丈夫？",
+        "from": "Vてもいい？",
+        "register": [
+          "casual"
+        ],
+        "note": "A little more considerate."
+      },
+      {
+        "form": "Vてもいいですか",
+        "from": "Vてもいい？",
+        "register": [
+          "polite"
+        ],
+        "note": "With new acquaintances and anyone older."
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:te-mo-ii-desu-ka",
+      "g:casual-question"
+    ],
+    "registers": [
+      "casual"
+    ]
+  },
+  {
+    "id": "g:potential",
+    "pattern": "V(ら)れる／Vえる; Vことができる",
+    "title": "Can, can't, can make it: the potential form",
+    "explanation": "The potential form says what you can do, and in plans whether you can make it: **土曜日なら行ける** (I can go on Saturday), **明日は行けない** (I can't make it tomorrow), **いつ会える？** (when can we meet?).\n\n- Godan verbs: change -u to -eru: 行く → **行ける**, 会う → **会える**, 着く → **着ける**.\n- Ichidan verbs: drop る, add **られる**: 見る → **見られる**. In casual speech the ら is often dropped: **見れる**.\n- Irregular: する → **できる**, 来る → **来られる** (こられる), casually **来れる** (これる).\n\nThe result is an ichidan verb: 行けます, 行けない, 行けた. **V(dictionary form)ことができる** means the same but is formal and written-sounding: **ここでチケットを買うことができます**. In conversation use the potential form.",
+    "variants": [
+      {
+        "form": "見れる／来れる",
+        "from": "見られる／来られる",
+        "register": [
+          "casual"
+        ],
+        "note": "ら-less potential: standard in casual speech, still avoided in formal writing."
+      },
+      {
+        "form": "Vことができる",
+        "from": "potential form",
+        "register": [
+          "polite",
+          "written"
+        ],
+        "note": "Formal; signs, rules and explanations."
+      },
+      {
+        "form": "N ができる",
+        "register": [
+          "neutral"
+        ],
+        "note": "With a noun: 日本語ができる (can speak Japanese)."
+      },
+      {
+        "form": "Vえます／Vえません",
+        "from": "Vえる",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite: 行けます, 行けません."
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:masu-ka",
+      "g:plain-nonpast",
+      "g:plain-negative"
+    ],
+    "registers": [
+      "neutral"
+    ]
+  },
+  {
+    "id": "g:chotto-refusal",
+    "pattern": "N は ちょっと…",
+    "title": "Saying no softly: ちょっと…",
+    "explanation": "A direct no (**いやです**, **行きません**) sounds harsh in Japanese. Instead, name the problem and trail off: **土曜日はちょっと…** (\"Saturday is a bit…\"). The listener understands it as a no and won't push.\n\nMake it warmer by apologising first and adding a reason or a counter-offer: **ごめん、その日はちょっと用事があって…** / **日曜日はちょっと難しいかも。土曜日はどう？** Ending with **また誘って** (\"ask me again\") shows you mean \"not this time\", not \"not you\".\n\nPolitely: **すみません、その日はちょっと…** or **その日は都合が悪くて…**.",
+    "variants": [
+      {
+        "form": "N はちょっと…",
+        "register": [
+          "neutral"
+        ],
+        "note": "Works in both styles; tone does the work."
+      },
+      {
+        "form": "N はちょっと難しいかも",
+        "register": [
+          "casual"
+        ],
+        "note": "\"Might be tricky\": a soft, clear no."
+      },
+      {
+        "form": "N はちょっと難しいです",
+        "register": [
+          "polite"
+        ]
+      },
+      {
+        "form": "ちょっと用事があって…",
+        "register": [
+          "neutral"
+        ],
+        "note": "A vague reason that needs no details."
+      },
+      {
+        "form": "すみません、その日は都合が悪くて…",
+        "register": [
+          "polite"
+        ],
+        "note": "Polite, with new acquaintances."
+      }
+    ],
+    "milestones": [
+      "m:make-friends"
+    ],
+    "prerequisites": [
+      "g:masen-ka",
+      "g:kedo"
+    ],
+    "registers": [
+      "neutral"
+    ]
   }
 ]

@@ -136,6 +136,9 @@ export function buildLemmaIndex(lexicon: readonly LexiconEntry[]) {
     byReading.set(r, (byReading.get(r) ?? new Set()).add(e.id));
   }
   return (lemma: string | undefined, lemmaReading: string | undefined, pos?: string): string | undefined => {
+    // Particles and auxiliaries are grammar, not vocabulary: the ない of 食べない stays part
+    // of the verb, and a sentence-final わ is not the stylized わ of character speech.
+    if (pos === '助詞' || pos === '助動詞') return undefined;
     if (lemma) {
       const hit = byWritten.get(kataToHira(lemma));
       // Same spelling, different word: 人 read ひと is not the counter 人 (にん).

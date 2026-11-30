@@ -138,7 +138,7 @@ export function LearnPage() {
         <Card className="space-y-3 text-center">
           <h2 className="text-lg font-semibold text-washi-50">You've met everything in SHIZEN's current lessons</h2>
           <p className="text-washi-300">
-            Content currently covers the first four milestones (introductions, food, shopping, getting around). More is being written. Meanwhile, reviews and your own media keep it fresh.
+            Content currently covers the first six milestones (introductions, food, shopping, getting around, casual conversation, making plans). More is being written. Meanwhile, reviews and your own media keep it fresh.
           </p>
           <div className="flex justify-center gap-2">
             <ButtonLink to="/review">Go to Review</ButtonLink>
