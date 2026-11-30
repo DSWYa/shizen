@@ -4,6 +4,7 @@ import { DAILY_MODES } from '../../app/daily-modes';
 import { Card, cx, Icon, LoadingText, PageHeader, SectionHeader, Skeleton } from '../../components';
 import { usePreferences } from '../../hooks/use-preferences';
 import { Field, Slider, Switch } from './controls';
+import { DICTIONARY_CREDIT } from '../media/dictionary-credit';
 
 /** Interests from the learner profile in the brief. Values are stored as-is in user_preferences.interests. */
 const INTERESTS = [
@@ -131,10 +132,27 @@ export function Page() {
           <Card as="section" tone="quiet" aria-labelledby="data-title">
             <SectionHeader id="data-title" title="Your data" kanji="記録" />
             <p className="max-w-prose text-sm leading-relaxed text-washi-400">
-              Everything is stored in this browser on this device. Export, backup and sync between devices are not
-              built yet; they'll appear here once sign-in is ready. Until then, clearing this site's browser data
-              would erase your progress.
+              Everything is stored in this browser first. Sign in (Account) to sync it to your private account and
+              between devices; the Account page also has a JSON backup download. Without signing in or a backup,
+              clearing this site's browser data would erase your progress.
             </p>
+          </Card>
+
+          <Card as="section" tone="quiet" aria-labelledby="sources-title">
+            <SectionHeader id="sources-title" title="Sources and licences" kanji="出典" />
+            <ul className="max-w-prose list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-washi-400">
+              <li>
+                Lessons, example sentences and scenarios are written for SHIZEN. Example sentences are generated, not
+                quotes, and haven't been reviewed by a native speaker yet.
+              </li>
+              <li>
+                Word meanings in your media come from{' '}
+                <a className="underline" href={DICTIONARY_CREDIT.url} target="_blank" rel="noreferrer">{DICTIONARY_CREDIT.text}</a>
+                {' '}(JSON edition by the jmdict-simplified project). They are added on your PC by the media tool and
+                stay with your own imports.
+              </li>
+              <li>Transcripts, translations and clips come from the media files and subtitles you import yourself.</li>
+            </ul>
           </Card>
         </div>
       )}

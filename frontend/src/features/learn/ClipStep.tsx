@@ -5,6 +5,7 @@ import { content } from '@shizen/engine/content';
 import { Button, Card, Pill, ProvenanceBadge } from '../../components';
 import { db } from '../../services/db';
 import { attachFile, getSessionUrl, reopenFromHandle, supportsFileHandles, MEDIA_ACCEPT } from '../media/local-files';
+import { GlossView } from '../media/Gloss';
 import { TokenText } from '../media/TokenText';
 
 const fmt = (ms: number) => {
@@ -169,6 +170,8 @@ export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => voi
                     {vocab.meanings.join('; ')}
                     {newSet.has(vocab.id) && <span className="ml-2 text-fuji-200">· today's new word</span>}
                   </p>
+                ) : selected.gloss ? (
+                  <GlossView gloss={selected.gloss} />
                 ) : (
                   <p className="text-washi-400">Not in SHIZEN's word list yet.</p>
                 )}

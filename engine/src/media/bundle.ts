@@ -2,7 +2,7 @@
  * Import bundles (`*.shizen.json`) written by the local Python pipeline
  * (scripts/media: `shizen-media tokenize`). See docs/architecture/media.md.
  */
-import type { MediaRow, SentenceToken } from '../types';
+import type { MediaRow, SentenceToken, TokenGloss } from '../types';
 import { buildLinker, kataToHira, readingIsSafe } from './link';
 import { cleanCueText } from './normalize';
 import type { LexiconEntry, ParsedSegment } from './types';
@@ -20,6 +20,8 @@ export interface BundleToken {
   lemma_reading?: string;
   /** Coarse part of speech (first Sudachi POS field, e.g. 動詞). */
   pos?: string;
+  /** JMdict meaning added by the media tool. */
+  gloss?: TokenGloss;
 }
 
 export interface BundleSegment {
@@ -60,6 +62,13 @@ const FORMATS = new Set(['srt', 'vtt', 'ass', 'txt', 'whisper']);
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const numOrNull = (x: unknown) => x === null || x === undefined || (typeof x === 'number' && Number.isFinite(x));
 
+function parseGloss(x: unknown): TokenGloss | undefined {
+  if (!isObj(x) || typeof x.w !== 'string' || !Array.isArray(x.m)) return undefined;
+  const m = x.m.filter((v): v is string => typeof v === 'string' && v.length > 0).slice(0, 3);
+  if (m.length === 0) return undefined;
+  return { id: String(x.id ?? ''), w: x.w, r: typeof x.r === 'string' ? x.r : '', m };
+}
+
 function parseTranslation(x: unknown): BundleTranslation | null {
   if (!isObj(x) || typeof x.label !== 'string') return null;
   return {
@@ -91,7 +100,8 @@ export function parseBundle(input: unknown): BundleParse {
       for (const t of s.tokens) {
         if (!isObj(t) || typeof t.surface !== 'string') return { ok: false, error: `Segment ${i} has a malformed token.` };
         const str = (k: string) => (typeof t[k] === 'string' ? (t[k] as string) : undefined);
-        tokens.push({ surface: t.surface, reading: str('reading'), lemma: str('lemma'), lemma_reading: str('lemma_reading'), pos: str('pos') });
+        const gloss = parseGloss(t.gloss);
+        tokens.push({ surface: t.surface, reading: str('reading'), lemma: str('lemma'), lemma_reading: str('lemma_reading'), pos: str('pos'), ...(gloss ? { gloss } : {}) });
       }
     }
     segments.push({
@@ -214,7 +224,7 @@ export interface BundleImport {
  * Bump whenever the linking rules below change, so stored media is re-linked
  * (see `lexiconFingerprint`).
  */
-export const LINKER_VERSION = 3;
+export const LINKER_VERSION = 4; // 4: carry JMdict glosses onto tokens
 
 /**
  * Link one segment. Sudachi tokens (when they reproduce the text) are linked by
@@ -257,6 +267,7 @@ export function createSegmentLinker(lexicon: readonly LexiconEntry[]): SegmentLi
       const tok: SentenceToken = { surface: t.surface };
       if (t.reading) tok.reading = kataToHira(t.reading);
       if (vocabId) tok.vocabId = vocabId;
+      if (t.gloss) tok.gloss = t.gloss;
       tokens.push(tok);
       prevPos = t.pos;
     }

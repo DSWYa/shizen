@@ -11,6 +11,7 @@ import { useMedia, useSegments } from './data';
 import { COVERAGE_CAPTION, DIFFICULTY_LABEL, STATUSES, difficultyBand, pct, transcriptLabel, typeLabel } from './labels';
 import { useKnownSet, useLexicon } from './lexicon';
 import { attachFile, forgetLocalFile, getLocalRecord, getSessionUrl, MEDIA_ACCEPT, newLocalKey, reopenFromHandle } from './local-files';
+import { GlossView } from './Gloss';
 import { TokenText } from './TokenText';
 
 type Mode = 'exploration' | 'learning' | 'challenge' | 'listening';
@@ -384,8 +385,10 @@ export function MediaDetailPage() {
               {selectedEntry.meanings?.length ? <p>{selectedEntry.meanings.join('; ')}</p> : <p className="text-violet-200/50">No meaning recorded.</p>}
               <p className="text-xs text-violet-300/80">{known.has(selectedEntry.id) ? 'You know this word.' : 'New for you.'} Link found by approximate matching; it can be wrong for homophones.</p>
             </div>
+          ) : selected.gloss ? (
+            <div className="mt-2"><GlossView gloss={selected.gloss} dark /></div>
           ) : (
-            <p className="mt-2 text-sm text-violet-200/60">Not in the SHIZEN vocabulary list{lexicon.length === 0 ? ' (no list loaded yet)' : ''}, so there’s no meaning to show.</p>
+            <p className="mt-2 text-sm text-violet-200/60">Not in the SHIZEN vocabulary list{lexicon.length === 0 ? ' (no list loaded yet)' : ''}, and this transcript has no dictionary meaning for it.</p>
           )}
         </div>
       )}

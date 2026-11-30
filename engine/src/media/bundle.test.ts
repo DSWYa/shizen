@@ -186,3 +186,17 @@ describe('auxiliaries stay grammar', () => {
     expect(segments[0]!.tokens.map((t) => t.vocabId ?? null)).toEqual(['v:taberu', null]);
   });
 });
+
+describe('dictionary glosses', () => {
+  it('carries a JMdict gloss from the bundle onto the linked token', () => {
+    const b = parseBundle({
+      kind: 'shizen-media-bundle', version: 1, source: { file: 'x.srt', format: 'srt' },
+      segments: [{ idx: 0, start_ms: 0, end_ms: 1000, text: '鎮魂', speaker: null,
+        tokens: [{ surface: '鎮魂', reading: 'ちんこん', lemma: '鎮魂', pos: '名詞', gloss: { id: '1432060', w: '鎮魂', r: 'ちんこん', m: ['repose of a soul'] } }] }],
+    });
+    if (!b.ok) throw new Error(b.error);
+    const { segments } = importBundleSegments(b.bundle, []);
+    expect(segments[0]!.tokens[0]).toEqual({ surface: '鎮魂', reading: 'ちんこん', gloss: { id: '1432060', w: '鎮魂', r: 'ちんこん', m: ['repose of a soul'] } });
+    expect(segments[0]!.sourceTokens?.[0]?.gloss?.m).toEqual(['repose of a soul']);
+  });
+});

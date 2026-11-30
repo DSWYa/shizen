@@ -144,6 +144,20 @@ export interface SentenceToken {
   reading?: string;
   vocabId?: string;
   grammarIds?: string[];
+  /** Dictionary meaning for media words (JMdict via the media tool). Never on curriculum sentences. */
+  gloss?: TokenGloss;
+}
+
+/**
+ * A short JMdict entry attached to a media word: headword, its reading and up
+ * to three meanings. JMdict is (c) EDRDG, CC BY-SA 4.0; wherever a gloss is
+ * shown the app credits it (see DICTIONARY_CREDIT in the media feature).
+ */
+export interface TokenGloss {
+  id: string;
+  w: string;
+  r: string;
+  m: string[];
 }
 
 export interface Sentence {
@@ -381,6 +395,7 @@ export interface SourceToken {
   lemma?: string;
   lemma_reading?: string;
   pos?: string;
+  gloss?: TokenGloss;
 }
 
 export interface UserPreferencesRow extends SyncRow {
