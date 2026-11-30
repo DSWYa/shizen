@@ -5,6 +5,8 @@
  * without reopening the video.
  */
 import Dexie, { type EntityTable } from 'dexie';
+import { db } from './db';
+import { fetchServerLibrary, getServerConfig, serverEpisodeId, serverFileUrl } from './media-server';
 
 interface LessonAudioRecord {
   mediaId: string;
@@ -64,15 +66,32 @@ export async function lessonAudioInfo(mediaId: string): Promise<{ name: string; 
   return r ? { name: r.name, size: r.size } : null;
 }
 
+/**
+ * Media items whose lines can be played: lesson audio saved on this device, plus
+ * episodes on the learner's media server (when one is set up and has audio for them).
+ */
 export async function mediaWithLessonAudio(): Promise<Set<string>> {
-  return new Set((await audioDb.audio.toCollection().primaryKeys()) as string[]);
+  const ids = new Set((await audioDb.audio.toCollection().primaryKeys()) as string[]);
+  if (getServerConfig()) {
+    const lib = await fetchServerLibrary();
+    const withAudio = new Set((lib?.episodes ?? []).filter((e) => e.audio).map((e) => e.id));
+    for (const m of await db.media.toArray()) {
+      const ep = serverEpisodeId(m.local_key);
+      if (ep && withAudio.has(ep) && !m.deleted_at) ids.add(m.id);
+    }
+  }
+  return ids;
 }
 
 async function urlFor(mediaId: string): Promise<string | null> {
   const cached = urls.get(mediaId);
   if (cached) return cached;
   const r = await audioDb.audio.get(mediaId);
-  if (!r) return null;
+  if (!r) {
+    // Streamed from the media server; its links expire, so they aren't cached here.
+    const m = await db.media.get(mediaId);
+    return m && !m.deleted_at ? serverFileUrl(m.local_key, 'audio') : null;
+  }
   const url = URL.createObjectURL(r.blob);
   urls.set(mediaId, url);
   return url;

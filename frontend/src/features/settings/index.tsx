@@ -5,6 +5,7 @@ import { Card, cx, Icon, LoadingText, PageHeader, SectionHeader, Skeleton } from
 import { usePreferences } from '../../hooks/use-preferences';
 import { Field, Slider, Switch } from './controls';
 import { DICTIONARY_CREDIT } from '../media/dictionary-credit';
+import { MediaServerSection } from './MediaServerSection';
 
 /** Interests from the learner profile in the brief. Values are stored as-is in user_preferences.interests. */
 const INTERESTS = [
@@ -128,6 +129,8 @@ export function Page() {
                 format={(v) => `${Math.round(v * 100)}%`} onCommit={(desired_retention) => void update({ desired_retention })} />
             </Field>
           </Card>
+
+          <MediaServerSection />
 
           <Card as="section" tone="quiet" aria-labelledby="data-title">
             <SectionHeader id="data-title" title="Your data" kanji="記録" />

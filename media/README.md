@@ -5,6 +5,11 @@ stores the transcript text and timestamps, and plays clips straight from your fi
 
 ## Adding anime episodes
 
+With the media server running (desktop shortcut **SHIZEN media server**, see
+`docs/MEDIA_SERVER.md`), dropping the files in place is all there is to it: the
+server prepares the episode within a few minutes and SHIZEN imports it the next
+time it opens. The steps below are what it does for you.
+
 1. Make a folder per show and name episodes so they sort:
    ```
    media/anime/polar-bear-cafe/ep01.mkv

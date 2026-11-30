@@ -7,6 +7,7 @@ import { db } from '../../services/db';
 import { attachFile, getSessionUrl, reopenFromHandle, supportsFileHandles, MEDIA_ACCEPT } from '../media/local-files';
 import { GlossView } from '../media/Gloss';
 import { TokenText } from '../media/TokenText';
+import { getServerStatus, serverEpisodeId, serverFileUrl } from '../../services/media-server';
 
 const fmt = (ms: number) => {
   const s = Math.floor(ms / 1000);
@@ -14,7 +15,7 @@ const fmt = (ms: number) => {
 };
 
 /** Plays [start, end] of a local video by seeking; the file never leaves the device. */
-function ClipVideo({ url, clip, onPlayed }: { url: string; clip: LessonClip; onPlayed: () => void }) {
+export function ClipVideo({ url, clip, onPlayed }: { url: string; clip: Pick<LessonClip, 'start_ms' | 'end_ms'>; onPlayed: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopAt = useRef<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -84,8 +85,17 @@ export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => voi
   const [showEnglish, setShowEnglish] = useState(false);
 
   const localKey = data?.media?.local_key ?? null;
-  // A file attached earlier in this browser session is reused; otherwise the learner opens it.
-  const url = pickedUrl ?? (localKey ? getSessionUrl(localKey) : null);
+  const onServer = !!serverEpisodeId(localKey);
+  const [serverUrl, setServerUrl] = useState<{ key: string; url: string | null } | null>(null);
+  useEffect(() => {
+    if (!localKey || !serverEpisodeId(localKey)) return;
+    let alive = true;
+    void serverFileUrl(localKey, 'video').then((u) => { if (alive) setServerUrl({ key: localKey, url: u }); });
+    return () => { alive = false; };
+  }, [localKey]);
+  const streamed = serverUrl && serverUrl.key === localKey ? serverUrl.url : null;
+  // Streamed from the learner's media server, or a file attached earlier this session; otherwise they open it.
+  const url = pickedUrl ?? (localKey ? getSessionUrl(localKey) : null) ?? streamed;
 
   const known = useMemo(() => new Set<string>(), []);
   const newSet = useMemo(() => new Set(clip.newItemIds), [clip]);
@@ -121,12 +131,24 @@ export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => voi
 
       {!url ? (
         <div className="space-y-3 rounded-(--radius-control) border border-sumi-600 bg-sumi-850 p-4">
-          <p className="text-washi-300">
-            This clip is from <span className="text-washi-50">{media.title}</span>. The video stays on your device, so SHIZEN
-            needs you to open it once per visit.
-          </p>
+          {onServer ? (
+            <p className="text-washi-300">
+              {serverUrl === null
+                ? 'Loading the clip from your media server…'
+                : getServerStatus().state === 'error'
+                  ? `This clip streams from your PC, but: ${(getServerStatus() as { message: string }).message}`
+                  : getServerStatus().state === 'off'
+                    ? 'This clip streams from your PC’s media server, which isn’t set up in this browser yet (Settings → Media server).'
+                    : 'Your media server has no browser-friendly video for this episode yet.'}
+            </p>
+          ) : (
+            <p className="text-washi-300">
+              This clip is from <span className="text-washi-50">{media.title}</span>. The video stays on your device, so SHIZEN
+              needs you to open it once per visit.
+            </p>
+          )}
           <div className="flex flex-wrap gap-2">
-            {supportsFileHandles() && <Button onClick={() => void reopen()}>Open the video</Button>}
+            {supportsFileHandles() && !onServer && <Button onClick={() => void reopen()}>Open the video</Button>}
             <label className="inline-flex cursor-pointer items-center rounded-(--radius-control) border border-sumi-500 bg-sumi-700 px-4 py-2 text-sm text-washi-50 hover:bg-sumi-600">
               Choose the file…
               <input type="file" accept={MEDIA_ACCEPT} className="sr-only" onChange={(e) => void pick(e.target.files?.[0])} />

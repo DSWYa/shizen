@@ -49,7 +49,12 @@ under `media/` (`media/anime/show/ep01.mkv` → `generated/bundles/anime/show/�
 episodes with the same file name in different shows never overwrite each other. Use `--root` to point at a
 different checkout.
 
-To import a bundle, open SHIZEN, go to **Media → Add media** and choose the
+The easy way is the media server: `uv run --project scripts/media shizen-media serve`
+(or the **SHIZEN media server** desktop shortcut). It processes new episodes on its own and
+serves them to the app, which imports them automatically and streams video and audio.
+See [docs/MEDIA_SERVER.md](../../docs/MEDIA_SERVER.md).
+
+To import a bundle by hand instead, open SHIZEN, go to **Media → Add media** and choose the
 `.shizen.json` file. The bundle stores only the source file's *name*, never
 its path.
 

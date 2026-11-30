@@ -6,7 +6,8 @@
     "dev": "pnpm --filter @shizen/frontend dev",
     "build": "pnpm --filter @shizen/frontend build",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "media:serve": "uv run --project scripts/media shizen-media serve"
   },
   "packageManager": "pnpm@11.24.0"
 }

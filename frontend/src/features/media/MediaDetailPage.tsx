@@ -14,6 +14,7 @@ import { attachFile, forgetLocalFile, getLocalRecord, getSessionUrl, MEDIA_ACCEP
 import { GlossView } from './Gloss';
 import { LessonAudioPanel } from './LessonAudioPanel';
 import { TokenText } from './TokenText';
+import { serverEpisodeId, serverFileUrl, getServerStatus } from '../../services/media-server';
 
 type Mode = 'exploration' | 'learning' | 'challenge' | 'listening';
 
@@ -31,9 +32,26 @@ function useLocalMedia(media: MediaRow | null | undefined) {
   const [remembered, setRemembered] = useState<{ name: string; canReopen: boolean } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const key = media?.local_key ?? null;
+  const [fromServer, setFromServer] = useState(false);
   useEffect(() => {
     if (!key) { setUrl(null); setRemembered(null); return; }
     setUrl(getSessionUrl(key));
+    if (serverEpisodeId(key)) {
+      // Streamed from the learner's own media server (their PC).
+      let alive = true;
+      setRemembered(null);
+      void serverFileUrl(key, 'video').then((u) => {
+        if (!alive) return;
+        if (u) { setUrl((cur) => cur ?? u); setFromServer(true); setMessage(null); }
+        else {
+          const st = getServerStatus();
+          setMessage(st.state === 'error' ? st.message : st.state === 'off'
+            ? 'This episode streams from your PC’s media server, which isn’t set up in this browser (Settings → Media server). You can also select the file below.'
+            : 'Your media server has no browser-friendly video for this episode yet.');
+        }
+      });
+      return () => { alive = false; };
+    }
     void getLocalRecord(key).then((r) => setRemembered(r ? { name: r.name, canReopen: !!r.handle } : null));
   }, [key]);
 
@@ -51,7 +69,7 @@ function useLocalMedia(media: MediaRow | null | undefined) {
     else if (r === 'missing') setMessage('The remembered file could not be opened (moved or deleted?). Select it again below.');
     else { setUrl(r); setMessage(null); }
   }
-  return { url, remembered, message, attach, reopen };
+  return { url, remembered, message, attach, reopen, fromServer };
 }
 
 export function MediaDetailPage() {
@@ -243,6 +261,8 @@ export function MediaDetailPage() {
               </button>
             ) : local.remembered ? (
               <p className="text-violet-200/70">Select <span className="font-medium">{local.remembered.name}</span> again to play it (local files can’t be reopened automatically in this browser).</p>
+            ) : serverEpisodeId(m.local_key) ? (
+              !local.message && <p className="text-violet-200/70">Loading the video from your media server…</p>
             ) : m.local_key ? (
               <p className="text-violet-200/70">A local file was attached on another device or before a reload. Select it again to play it here.</p>
             ) : (
@@ -258,7 +278,7 @@ export function MediaDetailPage() {
         )}
       </div>
 
-      <LessonAudioPanel mediaId={m.id} />
+      <LessonAudioPanel mediaId={m.id} fromServer={!!serverEpisodeId(m.local_key)} />
 
       <div className="space-y-2">
         <div role="tablist" aria-label="Viewing mode" className="flex flex-wrap gap-2">

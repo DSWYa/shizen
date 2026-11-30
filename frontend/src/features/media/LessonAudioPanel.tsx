@@ -2,7 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { lessonAudioInfo, lessonAudioVersion, removeLessonAudio, saveLessonAudio, subscribeLessonAudio } from '../../services/lesson-audio';
 
 /** Add or remove an episode's lesson audio (the media tool's small .m4a), stored on this device only. */
-export function LessonAudioPanel({ mediaId }: { mediaId: string }) {
+export function LessonAudioPanel({ mediaId, fromServer = false }: { mediaId: string; fromServer?: boolean }) {
   const version = useSyncExternalStore(subscribeLessonAudio, lessonAudioVersion, () => 0);
   const [info, setInfo] = useState<{ v: number; value: { name: string; size: number } | null } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -30,6 +30,18 @@ export function LessonAudioPanel({ mediaId }: { mediaId: string }) {
       setBusy(false);
     }
   };
+
+  if (fromServer && current === null) {
+    return (
+      <div className="space-y-1 rounded-2xl border border-white/5 bg-[#14111c] p-4 text-sm">
+        <p className="font-medium text-violet-100">Lesson audio</p>
+        <p className="text-violet-200/70">
+          Streams from your PC’s media server, so Listen buttons play real lines from this episode whenever the server is
+          reachable. Nothing to add here.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-2 rounded-2xl border border-white/5 bg-[#14111c] p-4 text-sm">

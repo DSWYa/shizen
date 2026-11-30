@@ -252,6 +252,23 @@ def _cmd_proxy(ws: Workspace, args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_serve(ws: Workspace, args: argparse.Namespace) -> int:
+    from .server import serve
+
+    process_args = [*(["--no-proxy"] if args.no_proxy else []), "--model", args.model]
+    return serve(
+        ws,
+        host=args.host,
+        port=args.port,
+        extra_origins=tuple(args.allow_origin or ()),
+        public_url=args.public_url,
+        watch=not args.no_watch,
+        watch_interval=args.watch_interval,
+        process_args=process_args,
+        rotate_token=args.new_token,
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="shizen-media", description="SHIZEN local media pipeline (reads media/, writes generated/).")
     p.add_argument("--version", action="version", version=f"shizen-media {__version__}")
@@ -303,6 +320,18 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--no-sync", action="store_true", help="keep a subtitle file's own timing")
     pr.add_argument("--dry-run", action="store_true", help="only say what would be done")
     pr.set_defaults(func=_cmd_process)
+
+    sv = sub.add_parser("serve", help="serve your episodes to the SHIZEN app (this PC, and your phone via Tailscale)")
+    sv.add_argument("--host", default="127.0.0.1", help="address to listen on (default 127.0.0.1: this PC only)")
+    sv.add_argument("--port", type=int, default=8787)
+    sv.add_argument("--public-url", help="the address your phone uses, e.g. https://my-pc.tailnet.ts.net (prints a pairing link)")
+    sv.add_argument("--allow-origin", action="append", help="another app origin allowed to call the server")
+    sv.add_argument("--no-watch", action="store_true", help="don't process new episodes automatically")
+    sv.add_argument("--watch-interval", type=float, default=300.0, help="seconds between checks of media/ (default 300)")
+    sv.add_argument("--no-proxy", action="store_true", help="when processing, skip the browser-friendly video copy")
+    sv.add_argument("--model", default="large-v3-turbo", choices=MODEL_SIZES, help="speech model for episodes without subtitles")
+    sv.add_argument("--new-token", action="store_true", help="make a new key (every device must pair again)")
+    sv.set_defaults(func=_cmd_serve)
     return p
 
 
