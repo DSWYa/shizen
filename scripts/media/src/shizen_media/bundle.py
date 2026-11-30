@@ -20,6 +20,7 @@ def build_bundle(
     tokenizer: str | None,
     machine_transcript: bool = False,
     translation: dict | None = None,
+    dictionary: dict | None = None,
 ) -> dict:
     """`translation`: {"language", "source": "embedded"|"file", "label"} when segments carry one."""
     if source_format not in FORMATS:
@@ -33,6 +34,8 @@ def build_bundle(
         "source": {"file": Path(source_file).name, "format": source_format},
         "machine_transcript": machine_transcript or source_format == "whisper",
         "translation": translation,
+        # Attribution for token `gloss` meanings (JMdict, CC BY-SA 4.0); the app shows it.
+        "dictionary": dictionary,
         "segments": [
             {
                 "idx": i,

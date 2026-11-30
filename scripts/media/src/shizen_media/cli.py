@@ -17,6 +17,7 @@ from .bundle import build_bundle, write_bundle
 from .clip import ClipError, make_clip, make_proxy, parse_time
 from .paths import PathError, Workspace, find_repo_root
 from .scan import scan
+from .dictionary import DictionaryUnavailable, add_glosses, open_dictionary
 from .translate import attach_translations, find_english
 from . import sync as subsync
 from .subtitles import parse_subtitles
@@ -69,6 +70,7 @@ def _cmd_tokenize(ws: Workspace, args: argparse.Namespace) -> int:
 def _tokenize_to_bundle(
     ws: Workspace, src: Path, *, mode: str = "C", dict_name: str = "core", sudachi: bool = True, retime=None,
     english: tuple[list[dict], str, str] | None = None,
+    dictionary: bool = True,
 ) -> tuple[Path, int, str | None]:
     machine = False
     if src.suffix.lower() == ".json":
@@ -90,8 +92,18 @@ def _tokenize_to_bundle(
     if sudachi:
         tokenize, tokenizer_name = sudachi_tokenizer(mode, dict_name)
         segments = tokenize_segments(segments, tokenize)
+    attribution = None
+    if dictionary and tokenizer_name:
+        try:
+            jm = open_dictionary(ws)
+            hits = add_glosses(segments, jm)
+            attribution = jm.attribution
+            print(f"    dictionary: meanings for {hits} words (JMdict {attribution['version']}, CC BY-SA 4.0)")
+        except DictionaryUnavailable as exc:
+            print(f"    dictionary: skipped ({exc})")
     bundle = build_bundle(
-        segments, source_file=source_name, source_format=fmt, tokenizer=tokenizer_name, machine_transcript=machine, translation=translation
+        segments, source_file=source_name, source_format=fmt, tokenizer=tokenizer_name, machine_transcript=machine, translation=translation,
+        dictionary=attribution,
     )
     out = write_bundle(bundle, ws.mirror(ws.bundles, src), Path(source_name).stem if fmt != "whisper" else src.stem)
     return out, len(segments), tokenizer_name
@@ -198,7 +210,9 @@ def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
                     en_sync = _sync_subtitle_segments(ws, media, english[0], japanese_audio, "English subtitles")
                     if en_sync:
                         english = (en_sync(english[0]), english[1], english[2])
-            bundle, n, _tok = _tokenize_to_bundle(ws, source, sudachi=not args.no_sudachi, retime=retime, english=english)
+            bundle, n, _tok = _tokenize_to_bundle(
+                ws, source, sudachi=not args.no_sudachi, retime=retime, english=english, dictionary=not args.no_dictionary
+            )
             print(f"    bundle: {ws.rel(bundle)} ({n} lines)")
             proxy = None
             if e.kind == "video" and not args.no_proxy:
@@ -278,6 +292,7 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--retranscribe", action="store_true", help="ignore an existing machine transcript")
     pr.add_argument("--no-proxy", action="store_true", help="skip the browser-friendly video copy")
     pr.add_argument("--no-sudachi", action="store_true")
+    pr.add_argument("--no-dictionary", action="store_true", help="don't add JMdict meanings")
     pr.add_argument("--no-translations", action="store_true", help="don't attach English subtitle lines")
     pr.add_argument("--no-sync", action="store_true", help="keep a subtitle file's own timing")
     pr.add_argument("--dry-run", action="store_true", help="only say what would be done")
