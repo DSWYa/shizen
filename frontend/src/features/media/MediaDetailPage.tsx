@@ -69,6 +69,7 @@ export function MediaDetailPage() {
   const [showListeningTranscript, setShowListeningTranscript] = useState(false);
   const [relinking, setRelinking] = useState(false);
   const [replaceNote, setReplaceNote] = useState<string | null>(null);
+  const [showEnglish, setShowEnglish] = useState(false);
 
   const linker = useMemo(() => buildLinker(lexicon), [lexicon]);
   // Use stored tokens when they carry links; otherwise (imported before a lexicon existed) link live.
@@ -270,6 +271,13 @@ export function MediaDetailPage() {
           <p className="text-xs text-violet-200/40">Attach the video to see these subtitles over the picture; the transcript below uses the same mode.</p>
         )}
         {mode === 'listening' && !hasVideo && <p className="text-xs text-amber-200/80">Listening mode needs the video or audio file attached above.</p>}
+        {m.translation_source && segments.some((s) => s.translation) && (
+          <label className="flex items-center gap-2 text-sm text-violet-200/80">
+            <input type="checkbox" checked={showEnglish} onChange={(e) => setShowEnglish(e.target.checked)} />
+            Show English under each line
+            <span className="text-xs text-violet-200/40">({m.translation_source}; adapted subtitles, not word-for-word)</span>
+          </label>
+        )}
       </div>
 
       {segments.length === 0 ? (
@@ -301,6 +309,9 @@ export function MediaDetailPage() {
                     </button>
                   ) : (
                     <TokenText tokens={s.tokens} known={known} learning={mode === 'learning'} onToken={setSelected} />
+                  )}
+                  {showEnglish && s.translation && !hidden && (
+                    <p lang="en" className="mt-0.5 text-sm text-violet-200/60">{s.translation}</p>
                   )}
                 </div>
                 {hasVideo && s.start_ms !== null && (

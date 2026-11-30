@@ -29,6 +29,16 @@ export interface BundleSegment {
   text: string;
   speaker: string | null;
   tokens: BundleToken[] | null;
+  /** English line from the release's own subtitles, matched by time (see MediaBundle.translation). */
+  translation: string | null;
+}
+
+export interface BundleTranslation {
+  language: string;
+  /** "embedded": a text subtitle track inside the video file; "file": a subtitle file beside it. */
+  source: 'embedded' | 'file';
+  /** Track title or file name. */
+  label: string;
 }
 
 export interface MediaBundle {
@@ -39,6 +49,8 @@ export interface MediaBundle {
   source: { file: string; format: NonNullable<MediaRow['transcript_format']> };
   /** True when the text came from speech recognition (may contain errors / hallucinations). */
   machine_transcript: boolean;
+  /** Set when segments carry English line translations. */
+  translation: BundleTranslation | null;
   segments: BundleSegment[];
 }
 
@@ -47,6 +59,15 @@ export type BundleParse = { ok: true; bundle: MediaBundle } | { ok: false; error
 const FORMATS = new Set(['srt', 'vtt', 'ass', 'txt', 'whisper']);
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const numOrNull = (x: unknown) => x === null || x === undefined || (typeof x === 'number' && Number.isFinite(x));
+
+function parseTranslation(x: unknown): BundleTranslation | null {
+  if (!isObj(x) || typeof x.label !== 'string') return null;
+  return {
+    language: typeof x.language === 'string' ? x.language : 'en',
+    source: x.source === 'file' ? 'file' : 'embedded',
+    label: x.label,
+  };
+}
 
 /** Validate a parsed JSON value (or a JSON string) as a MediaBundle. */
 export function parseBundle(input: unknown): BundleParse {
@@ -80,6 +101,7 @@ export function parseBundle(input: unknown): BundleParse {
       text: s.text,
       speaker: typeof s.speaker === 'string' && s.speaker ? s.speaker : null,
       tokens,
+      translation: typeof s.translation === 'string' && s.translation.trim() ? s.translation.trim() : null,
     });
   }
   return {
@@ -91,6 +113,7 @@ export function parseBundle(input: unknown): BundleParse {
       tokenizer: typeof data.tokenizer === 'string' ? data.tokenizer : null,
       source: { file: source.file.split(/[\\/]/).pop()!, format: source.format as MediaBundle['source']['format'] },
       machine_transcript: data.machine_transcript === true || source.format === 'whisper',
+      translation: parseTranslation(data.translation),
       segments,
     },
   };
@@ -179,7 +202,7 @@ function isConjugationTail(t: BundleToken, prevPos: string | undefined): boolean
 }
 
 export interface BundleImport {
-  segments: (ParsedSegment & { tokens: SentenceToken[] })[];
+  segments: (ParsedSegment & { tokens: SentenceToken[]; translation: string | null })[];
   /** Segments whose bundle tokens did not reproduce the text and were re-linked with the lexicon linker. */
   relinked: number;
 }
@@ -237,7 +260,7 @@ export function importBundleSegments(bundle: MediaBundle, lexicon: readonly Lexi
         relinked++;
         tokens = linker.link(s.text);
       }
-      return { idx, start_ms: s.start_ms, end_ms: s.end_ms, text: s.text, speaker: s.speaker, nonDialogue, tokens };
+      return { idx, start_ms: s.start_ms, end_ms: s.end_ms, text: s.text, speaker: s.speaker, nonDialogue, tokens, translation: s.translation };
     });
   return { segments, relinked };
 }

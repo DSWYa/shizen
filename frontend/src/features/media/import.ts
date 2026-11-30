@@ -1,12 +1,12 @@
 /** Parse an imported subtitle / transcript / bundle file and save it via putRow. */
 import {
   buildLinker, computeMediaStats, importBundleSegments, parseBundle, parseSubtitles,
-  type LexiconEntry, type ParsedSegment,
+  type LexiconEntry, type MediaBundle, type ParsedSegment,
 } from '@shizen/engine/media/index';
 import type { MediaRow, MediaType, SentenceToken } from '@shizen/engine';
 import { putRow, softDelete } from '../../services/db';
 
-export type ImportedSegment = ParsedSegment & { tokens: SentenceToken[] };
+export type ImportedSegment = ParsedSegment & { tokens: SentenceToken[]; translation?: string | null };
 
 export interface PreparedImport {
   fileName: string;
@@ -16,6 +16,8 @@ export interface PreparedImport {
   machineTranscript: boolean;
   /** e.g. "SudachiPy (lemma-linked)" or "in-browser lexicon matcher (approximate)". */
   linkedWith: string;
+  /** Where the line translations came from, if the bundle carries any. */
+  translationSource: string | null;
 }
 
 export const TRANSCRIPT_ACCEPT = '.srt,.vtt,.ass,.ssa,.txt,.json';
@@ -28,6 +30,11 @@ export async function readFileText(file: Blob): Promise<string> {
     r.onerror = () => reject(r.error);
     r.readAsText(file);
   });
+}
+
+function describeTranslation(t: MediaBundle['translation']): string | null {
+  if (!t) return null;
+  return t.source === 'embedded' ? `English subtitles in your release (${t.label})` : `English subtitle file ${t.label}`;
 }
 
 export function prepareImport(text: string, fileName: string, lexicon: readonly LexiconEntry[]): PreparedImport | { error: string } {
@@ -43,6 +50,7 @@ export function prepareImport(text: string, fileName: string, lexicon: readonly 
       warnings: relinked && tokenized ? [`${relinked} line(s) had tokens that didn't match their text and were re-linked in the browser.`] : [],
       machineTranscript: parsed.bundle.machine_transcript,
       linkedWith: tokenized ? `${parsed.bundle.tokenizer} (linked by dictionary form)` : 'in-browser lexicon matcher (approximate)',
+      translationSource: describeTranslation(parsed.bundle.translation),
     };
   }
   const result = parseSubtitles(text, fileName);
@@ -55,6 +63,7 @@ export function prepareImport(text: string, fileName: string, lexicon: readonly 
     warnings: result.warnings,
     machineTranscript: false,
     linkedWith: 'in-browser lexicon matcher (approximate)',
+    translationSource: null,
   };
 }
 
@@ -85,6 +94,7 @@ export async function saveImport(
     artwork_url: input.artworkUrl?.trim() || null,
     local_key: input.localKey,
     transcript_format: prepared ? (prepared.machineTranscript ? 'whisper' : prepared.transcriptFormat) : null,
+    translation_source: prepared?.translationSource ?? null,
     status: input.status,
     stats,
   });
@@ -98,6 +108,7 @@ export async function saveImport(
       text: s.text,
       tokens: s.tokens,
       speaker: s.speaker,
+      translation: s.translation ?? null,
     });
   }
   return id;
@@ -126,11 +137,13 @@ export async function replaceTranscript(
       text: s.text,
       tokens: s.tokens,
       speaker: s.speaker,
+      translation: s.translation ?? null,
     });
   }
   await putRow('media', {
     ...media,
     transcript_format: prepared.machineTranscript ? 'whisper' : prepared.transcriptFormat,
+    translation_source: prepared.translationSource,
     stats: lexicon.length > 0 ? computeMediaStats(prepared.segments, known) : null,
   });
 }

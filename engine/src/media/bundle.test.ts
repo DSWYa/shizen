@@ -150,3 +150,20 @@ describe('explanatory なんだ', () => {
     expect(segments[1]!.tokens.map((t) => t.vocabId)).toContain('v:nani');
   });
 });
+
+describe('line translations', () => {
+  it('reads per-line English and where it came from', () => {
+    const b = parseBundle({
+      kind: 'shizen-media-bundle', version: 1, source: { file: 'x.ass', format: 'ass' },
+      translation: { language: 'en', source: 'embedded', label: 'Dialogue' },
+      segments: [
+        { idx: 0, start_ms: 0, end_ms: 1000, text: 'いらっしゃいませ', speaker: null, tokens: null, translation: ' Welcome! ' },
+        { idx: 1, start_ms: 1000, end_ms: 2000, text: 'はい', speaker: null, tokens: null },
+      ],
+    });
+    if (!b.ok) throw new Error(b.error);
+    expect(b.bundle.translation).toEqual({ language: 'en', source: 'embedded', label: 'Dialogue' });
+    const { segments } = importBundleSegments(b.bundle, []);
+    expect(segments.map((s) => s.translation)).toEqual(['Welcome!', null]);
+  });
+});

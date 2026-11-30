@@ -335,6 +335,8 @@ export interface MediaRow extends SyncRow {
   /** Local-only file handle reference key (never a path synced to server). */
   local_key: string | null;
   transcript_format: 'srt' | 'vtt' | 'ass' | 'txt' | 'whisper' | null;
+  /** Where line translations came from, e.g. "English subtitles in your release (Dialogue@L.Y)". */
+  translation_source?: string | null;
   status: 'planned' | 'in_progress' | 'done';
   stats: MediaStats | null;
 }
@@ -358,6 +360,12 @@ export interface MediaSegmentRow extends SyncRow {
   text: string;
   tokens: SentenceToken[] | null;
   speaker: string | null;
+  /**
+   * English line from subtitles that came with the learner's release, matched by
+   * time. Adapted subtitling, not a literal gloss; MediaRow.translation_source
+   * says where it came from. Absent on rows imported before translations existed.
+   */
+  translation?: string | null;
 }
 
 export interface UserPreferencesRow extends SyncRow {

@@ -80,6 +80,7 @@ export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => voi
   const [played, setPlayed] = useState(false);
   const [caught, setCaught] = useState('');
   const [selected, setSelected] = useState<SentenceToken | null>(null);
+  const [showEnglish, setShowEnglish] = useState(false);
 
   const localKey = data?.media?.local_key ?? null;
   // A file attached earlier in this browser session is reused; otherwise the learner opens it.
@@ -95,6 +96,7 @@ export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => voi
   const source = `${media.title}${media.part_label ? ` · ${media.part_label}` : ''} · ${fmt(clip.start_ms)}`;
   const tokens: SentenceToken[] = segments.flatMap((s, i) => [...(i > 0 ? [{ surface: '\n' }] : []), ...(s.tokens ?? [{ surface: s.text }])]);
   const vocab = selected?.vocabId ? content.vocab.get(selected.vocabId) : undefined;
+  const english = [...new Set(segments.map((s) => s.translation).filter((t): t is string => !!t))].join(' ');
 
   const reopen = async () => {
     if (!localKey) return;
@@ -175,10 +177,27 @@ export function ClipStep({ clip, onDone }: { clip: LessonClip; onDone: () => voi
               <p className="text-washi-400">Tap a word for details. Today's new {clip.newItemIds.length === 1 ? 'word is' : 'words are'} underlined.</p>
             )}
           </div>
-          <p className="text-xs text-washi-500">
-            SHIZEN doesn't translate whole lines from your shows yet, so focus on the new word and anything you recognise.
-            {machine && ' This line came from speech recognition and may be misheard.'}
-          </p>
+          {english ? (
+            <div className="space-y-1">
+              {showEnglish ? (
+                <>
+                  <p className="text-washi-100">{english}</p>
+                  <p className="text-xs text-washi-500">
+                    From {media.translation_source ?? 'the English subtitles in your release'}. Subtitles are adapted for
+                    reading, so they give the meaning, not a word-for-word match.
+                  </p>
+                </>
+              ) : (
+                <Button variant="secondary" onClick={() => setShowEnglish(true)}>Show the English</Button>
+              )}
+            </div>
+          ) : (
+            <p className="text-xs text-washi-500">
+              There's no English line for this clip (your release has no text subtitles in English here), so focus on the
+              new word and anything you recognise.
+            </p>
+          )}
+          {machine && <p className="text-xs text-washi-500">This line came from speech recognition and may be misheard.</p>}
           <Button onClick={onDone}>Continue</Button>
         </div>
       )}
