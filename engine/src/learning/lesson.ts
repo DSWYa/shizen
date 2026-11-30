@@ -53,6 +53,18 @@ export interface LessonClip {
 }
 
 /** Tokenised, timestamped segments of one imported title. */
+/** vocab id -> how many dialogue lines of the learner's media contain it. */
+export function countMediaEncounters(media: readonly LessonMediaSource[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const src of media) {
+    for (const seg of src.segments) {
+      const ids = new Set((seg.tokens ?? []).map((t) => t.vocabId).filter((v): v is string => !!v));
+      for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
 export interface LessonMediaSource {
   mediaId: string;
   segments: readonly TokenizedSegment[];
@@ -260,6 +272,7 @@ export function planLesson(input: PlanLessonInput): LessonPlan {
   ];
   let milestoneId: string | null = null;
   let newItemIds: string[] = [];
+  const heard = countMediaEncounters(input.media ?? []);
   for (const id of candidates) {
     const picks = selectNewItems({
       content,
@@ -273,6 +286,8 @@ export function planLesson(input: PlanLessonInput): LessonPlan {
       // Stay close to the milestone's authored teaching order: a narrow window
       // means the first lesson opens with はじめまして / よろしく, not さん.
       window: shape.newItems + 2,
+      // Words from the learner's own episodes jump the window, so lessons can open with a clip.
+      mediaEncounters: heard,
     });
     // A grammar point counts toward the slot budget only when grammar is allowed.
     const vocab = picks.filter((p) => p.startsWith('v:')).slice(0, shape.newItems);

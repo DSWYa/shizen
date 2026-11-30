@@ -128,3 +128,25 @@ describe('same spelling, different word', () => {
     expect(ids).not.toContain('v:fun');
   });
 });
+
+describe('explanatory なんだ', () => {
+  it('does not join な+ん in 好きなんだ into 何, but keeps それはなんだ', async () => {
+    const { content } = await import('../content');
+    const lexicon = [...content.vocab.values()];
+    const tok = (surface: string, lemma: string, pos: string, reading = surface) => ({ surface, lemma, lemma_reading: reading, reading, pos });
+    const bundle = parseBundle({
+      kind: 'shizen-media-bundle', version: 1,
+      source: { file: 'x.srt', format: 'srt' },
+      segments: [
+        { idx: 0, start_ms: 0, end_ms: 2000, text: '好きなんだ', speaker: null,
+          tokens: [tok('好き', '好き', '形状詞', 'すき'), tok('な', 'だ', '助動詞'), tok('ん', 'ん', '助詞'), tok('だ', 'だ', '助動詞')] },
+        { idx: 1, start_ms: 3000, end_ms: 5000, text: 'それはなんだ', speaker: null,
+          tokens: [tok('それ', 'それ', '代名詞'), tok('は', 'は', '助詞'), tok('なん', '何', '代名詞', 'なに'), tok('だ', 'だ', '助動詞')] },
+      ],
+    });
+    if ('error' in bundle) throw new Error(bundle.error);
+    const { segments } = importBundleSegments(bundle.bundle, lexicon);
+    expect(segments[0]!.tokens.map((t) => t.vocabId)).not.toContain('v:nani');
+    expect(segments[1]!.tokens.map((t) => t.vocabId)).toContain('v:nani');
+  });
+});

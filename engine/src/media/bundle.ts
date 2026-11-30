@@ -155,6 +155,9 @@ const MAX_PHRASE_TOKENS = 8;
 
 /** Length (in tokens) and id of the longest phrase starting at `i`, if any spans 2+ tokens. */
 function matchPhrase(tokens: readonly BundleToken[], i: number, phrases: ReadonlyMap<string, string>): { n: number; id: string } | null {
+  // A phrase never starts on a particle or auxiliary: な (だ) + ん (の) is the explanatory
+  // なんだ, not 何 (なん), even though the surfaces join to an alternate spelling.
+  if (FUNCTION_POS.has(tokens[i]!.pos ?? '')) return null;
   let surface = kataToHira(tokens[i]!.surface);
   let best: { n: number; id: string } | null = null;
   for (let j = i + 1; j < tokens.length && j - i < MAX_PHRASE_TOKENS; j++) {

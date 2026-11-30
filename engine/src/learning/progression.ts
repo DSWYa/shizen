@@ -74,10 +74,17 @@ export interface SelectNewItemsInput {
    * milestone's authored teaching order, compete on priority. Keeps the
    * curriculum's sequence (はじめまして before 好き) while letting frequency,
    * usefulness and interests reorder locally. Default max(4, 2 * count).
-   * Items the learner has met in their own media always compete, whatever their
-   * position. Pass Infinity to rank the whole milestone.
+   * Items the learner has met in their own media also compete, whatever their
+   * position, but at most one of those per selection. Pass Infinity to rank the
+   * whole milestone.
    */
   window?: number;
+  /**
+   * vocab id -> times heard in the learner's imported media, counted from the
+   * linked transcript lines. Merged with UserVocabularyRow.media_encounters
+   * (the larger wins).
+   */
+  mediaEncounters?: ReadonlyMap<string, number>;
 }
 
 /** Ids the learner has already met (any live review row, or a non-unseen vocab status). */
@@ -116,6 +123,7 @@ export function selectNewItems(input: SelectNewItemsInput): string[] {
   const introduced = introducedItemIds(input.schedule, input.userVocabulary);
   const ignored = new Set((input.userVocabulary ?? []).filter((u) => !u.deleted_at && u.status === 'ignored').map((u) => u.item_id));
   const encounters = new Map((input.userVocabulary ?? []).map((u) => [u.item_id, u.media_encounters]));
+  for (const [id, n] of input.mediaEncounters ?? []) encounters.set(id, Math.max(n, encounters.get(id) ?? 0));
 
   let grammarPick: string | undefined;
   if (input.includeGrammar !== false) {
@@ -126,10 +134,12 @@ export function selectNewItems(input: SelectNewItemsInput): string[] {
   const candidates = milestone.vocabIds
     .map((id) => content.vocab.get(id))
     .filter((v): v is VocabularyItem => !!v && !introduced.has(v.id) && !ignored.has(v.id))
-    .filter((v, pos) => pos < window || (encounters.get(v.id) ?? 0) > 0)
-    .map((item, i) => ({
+    .map((item, pos) => ({ item, inWindow: pos < window }))
+    .filter(({ item, inWindow }) => inWindow || (encounters.get(item.id) ?? 0) > 0)
+    .map(({ item, inWindow }, i) => ({
       item,
       i,
+      inWindow,
       score:
         priorityScore(
           { item, interests: input.interests, activeMilestoneId, mediaEncounters: encounters.get(item.id) },
@@ -139,7 +149,18 @@ export function selectNewItems(input: SelectNewItemsInput): string[] {
     .sort((a, b) => b.score - a.score || a.i - b.i);
 
   const vocabSlots = grammarPick ? count - 1 : count;
-  const picks = candidates.slice(0, vocabSlots).map((c) => c.item.id);
+  // At most one word per lesson may come from beyond the window (pulled in because the
+  // learner's media uses it), so the authored sequence still leads.
+  const picks: string[] = [];
+  let pulled = 0;
+  for (const c of candidates) {
+    if (picks.length >= vocabSlots) break;
+    if (!c.inWindow) {
+      if (pulled >= 1) continue;
+      pulled++;
+    }
+    picks.push(c.item.id);
+  }
   if (grammarPick) picks.push(grammarPick);
   return picks;
 }
