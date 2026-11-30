@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getVoiceStatus, resetSpeechForTests, speakJapanese } from './speech';
 
-class FakeUtterance { lang = ''; voice: unknown = null; rate = 1; constructor(public text: string) {} }
+class FakeUtterance { lang = ''; voice: unknown = null; rate = 1; text: string; constructor(text: string) { this.text = text; } }
 
 function installSpeech(voices: { lang: string; name: string; localService: boolean }[]) {
   const speak = vi.fn();
