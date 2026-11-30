@@ -46,6 +46,10 @@ class Workspace:
         return self.generated / "bundles"
 
     @property
+    def audio(self) -> Path:
+        return self.generated / "audio"
+
+    @property
     def proxies(self) -> Path:
         return self.generated / "proxies"
 

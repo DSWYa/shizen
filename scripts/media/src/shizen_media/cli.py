@@ -12,6 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import __version__
+from .audio import audio_tracks, choose_japanese, extract_audio
 from .bundle import build_bundle, write_bundle
 from .clip import ClipError, make_clip, make_proxy, parse_time
 from .paths import PathError, Workspace, find_repo_root
@@ -45,8 +46,10 @@ def _cmd_transcribe(ws: Workspace, args: argparse.Namespace) -> int:
     media = ws.resolve_input(args.file)
     print(f"Transcribing {ws.rel(media)} with faster-whisper '{args.model}' on {args.device} ({args.compute_type})…")
     print("Note: the first run downloads the model. Machine transcripts can contain errors.", file=sys.stderr)
+    idx, note = choose_japanese(audio_tracks(media))
+    print(f"Audio: {note}")
     srt, js = transcribe_file(
-        ws, media, model_size=args.model, device=args.device, compute_type=args.compute_type,
+        ws, media, audio_path=extract_audio(ws, media, idx), model_size=args.model, device=args.device, compute_type=args.compute_type,
         beam_size=args.beam_size, vad=not args.no_vad,
     )
     print(f"Wrote {ws.rel(srt)}\nWrote {ws.rel(js)}")
@@ -116,6 +119,15 @@ def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
     for i, e in enumerate(entries, 1):
         media = ws.root / e.path
         print(f"[{i}/{len(entries)}] {e.path}")
+        chosen: list[int] = []
+
+        def japanese_audio() -> int:  # probed only when audio is actually needed
+            if not chosen:
+                idx, audio_note = choose_japanese(audio_tracks(media))
+                print(f"    audio: {audio_note}")
+                chosen.append(idx)
+            return chosen[0]
+
         try:
             sub = _pick_subtitle(ws, e.subtitles)
             if sub is not None:
@@ -126,10 +138,11 @@ def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
                 if existing.is_file() and not args.retranscribe:
                     source, note = existing, f"existing machine transcript ({args.model})"
                 elif args.dry_run:
+                    japanese_audio()
                     source, note = existing, f"would transcribe with {args.model}"
                 else:
                     print(f"    transcribing with {args.model} on {args.device} (slow on CPU: roughly real time or longer)…")
-                    _, source = transcribe_file(ws, media, model_size=args.model, device=args.device, compute_type=args.compute_type)
+                    _, source = transcribe_file(ws, media, audio_path=extract_audio(ws, media, japanese_audio()), model_size=args.model, device=args.device, compute_type=args.compute_type)
                     note = f"machine transcript ({args.model})"
             print(f"    text: {note}")
             if args.dry_run:
@@ -138,7 +151,7 @@ def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
             print(f"    bundle: {ws.rel(bundle)} ({n} lines)")
             proxy = None
             if e.kind == "video" and not args.no_proxy:
-                out, cached = make_proxy(ws, media)
+                out, cached = make_proxy(ws, media, audio_index=japanese_audio())
                 proxy = ws.rel(out)
                 print(f"    video copy: {proxy}{' (already made)' if cached else ''}")
             ready.append((e.path, ws.rel(bundle), proxy))
@@ -161,7 +174,9 @@ def _cmd_clip(ws: Workspace, args: argparse.Namespace) -> int:
 
 def _cmd_proxy(ws: Workspace, args: argparse.Namespace) -> int:
     media = ws.resolve_input(args.file)
-    out, cached = make_proxy(ws, media, height=args.height)
+    idx, note = choose_japanese(audio_tracks(media))
+    print(f"Audio: {note}")
+    out, cached = make_proxy(ws, media, height=args.height, audio_index=idx)
     print(f"{'Cached' if cached else 'Wrote'} {ws.rel(out)}")
     print("In SHIZEN, attach this .mp4 to the episode (Media → the episode → attach video).")
     return 0

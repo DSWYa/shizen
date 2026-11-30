@@ -205,3 +205,31 @@ def test_process_dry_run_without_subtitles_says_it_would_transcribe(ws, capsys):
     assert run(ws, "process", "--dry-run") == 0
     assert "would transcribe with large-v3-turbo" in capsys.readouterr().out
     assert not ws.bundles.exists()
+
+
+def test_choose_japanese_audio_track():
+    from shizen_media.audio import AudioTrack, choose_japanese
+
+    dub_first = [AudioTrack(0, "eng", "eng_audio_6ch"), AudioTrack(1, "jpn", "jpn_audio_2ch")]
+    assert choose_japanese(dub_first)[0] == 1
+    assert choose_japanese([AudioTrack(0, None, None)])[0] == 0
+    assert choose_japanese([AudioTrack(0, "und", None), AudioTrack(1, None, "Japanese 2.0")])[0] == 1
+    with pytest.raises(ClipError, match="No Japanese audio"):
+        choose_japanese([AudioTrack(0, "eng", None)])
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="FFmpeg not on PATH")
+def test_dual_audio_file_uses_the_japanese_track(ws):
+    from shizen_media.audio import audio_tracks, choose_japanese, extract_audio
+
+    media = ws.media / "dual.mkv"
+    subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=300:duration=1",
+         "-f", "lavfi", "-i", "sine=frequency=900:duration=1", "-map", "0", "-map", "1", "-c:a", "aac",
+         "-metadata:s:a:0", "language=eng", "-metadata:s:a:1", "language=jpn", str(media)],
+        check=True,
+    )
+    idx, _ = choose_japanese(audio_tracks(media))
+    assert idx == 1
+    wav = extract_audio(ws, media, idx)
+    assert wav.suffix == ".wav" and wav.stat().st_size > 10000 and wav.parent == ws.audio

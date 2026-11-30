@@ -66,7 +66,9 @@ def make_clip(
     return out, False
 
 
-def make_proxy(ws: Workspace, media: Path, *, height: int = 480, ffmpeg: str | None = None) -> tuple[Path, bool]:
+def make_proxy(
+    ws: Workspace, media: Path, *, height: int = 480, audio_index: int = 0, ffmpeg: str | None = None
+) -> tuple[Path, bool]:
     """A browser-friendly copy (H.264/AAC MP4, small) of a whole episode.
 
     Many downloads use HEVC/x265 or FLAC audio that browsers can't play. The
@@ -77,14 +79,14 @@ def make_proxy(ws: Workspace, media: Path, *, height: int = 480, ffmpeg: str | N
     if not exe:
         raise ClipError("FFmpeg not found on PATH.")
     st = media.stat()
-    key = hashlib.sha256(f"{media.name}|{st.st_size}|{st.st_mtime_ns}|{height}|proxy-v1".encode()).hexdigest()[:12]
+    key = hashlib.sha256(f"{media.name}|{st.st_size}|{st.st_mtime_ns}|{height}|a{audio_index}|proxy-v1".encode()).hexdigest()[:12]
     out = ws.mirror(ws.proxies, media) / f"{media.stem}.{key}.mp4"
     if out.exists() and out.stat().st_size > 0:
         return out, True
     tmp = out.with_name(out.stem + ".part.mp4")
     cmd = [
         exe, "-hide_banner", "-loglevel", "error", "-y", "-i", str(media),
-        "-map", "0:v:0", "-map", "0:a:0?",
+        "-map", "0:v:0", "-map", f"0:a:{audio_index}?",
         "-vf", f"scale=-2:'min({height},ih)'",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "96k", "-ac", "2",

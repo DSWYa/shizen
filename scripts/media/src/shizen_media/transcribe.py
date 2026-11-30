@@ -45,11 +45,12 @@ def transcribe_file(
     beam_size: int = 5,
     vad: bool = True,
     model_factory: ModelFactory | None = None,
+    audio_path: Path | None = None,
 ) -> tuple[Path, Path]:
     """Transcribe Japanese speech. Returns (srt_path, json_path) in generated/transcripts/."""
     model = (model_factory or _default_factory)(model_size, device, compute_type)
     seg_iter, info = model.transcribe(
-        str(media_path), language="ja", beam_size=beam_size, vad_filter=vad, condition_on_previous_text=False
+        str(audio_path or media_path), language="ja", beam_size=beam_size, vad_filter=vad, condition_on_previous_text=False
     )
     segments = []
     for s in seg_iter:
