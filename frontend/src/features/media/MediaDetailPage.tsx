@@ -6,6 +6,7 @@ import {
 } from '@shizen/engine/media/index';
 import { putRow, softDelete } from '../../services/db';
 import { Artwork } from './Artwork';
+import { prepareImport, readFileText, replaceTranscript, TRANSCRIPT_ACCEPT } from './import';
 import { useMedia, useSegments } from './data';
 import { COVERAGE_CAPTION, DIFFICULTY_LABEL, STATUSES, difficultyBand, pct, transcriptLabel, typeLabel } from './labels';
 import { useKnownSet, useLexicon } from './lexicon';
@@ -67,6 +68,7 @@ export function MediaDetailPage() {
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
   const [showListeningTranscript, setShowListeningTranscript] = useState(false);
   const [relinking, setRelinking] = useState(false);
+  const [replaceNote, setReplaceNote] = useState<string | null>(null);
 
   const linker = useMemo(() => buildLinker(lexicon), [lexicon]);
   // Use stored tokens when they carry links; otherwise (imported before a lexicon existed) link live.
@@ -129,6 +131,14 @@ export function MediaDetailPage() {
     setRelinking(true);
     for (const s of rows ?? []) await putRow('media_segments', { ...s, tokens: linker.link(s.text) });
     setRelinking(false);
+  }
+  async function replace(file: File | undefined) {
+    if (!file) return;
+    setReplaceNote('Importing…');
+    const prepared = prepareImport(await readFileText(file), file.name, lexicon);
+    if ('error' in prepared) { setReplaceNote(prepared.error); return; }
+    await replaceTranscript(m, (rows ?? []).map((r) => r.id), prepared, lexicon, known);
+    setReplaceNote(`Replaced with ${prepared.segments.length} lines from ${prepared.fileName}.`);
   }
   async function remove() {
     if (!window.confirm(`Remove “${m.title}” and its transcript from your library? The deletion also syncs to your other devices.`)) return;
@@ -326,10 +336,16 @@ export function MediaDetailPage() {
             {relinking ? 'Re-linking…' : 'Re-link words with the current vocabulary list'}
           </button>
         )}
+        <label className="cursor-pointer rounded-lg border border-white/10 px-3 py-2 text-violet-200/80 hover:bg-white/5">
+          Replace transcript…
+          <input type="file" accept={TRANSCRIPT_ACCEPT} className="sr-only" onChange={(e) => { void replace(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
         <button type="button" onClick={() => void remove()} className="rounded-lg border border-rose-400/30 px-3 py-2 text-rose-200/80 hover:bg-rose-500/10">
           Remove from library
         </button>
       </div>
+
+      {replaceNote && <p role="status" className="text-sm text-violet-200/70">{replaceNote}</p>}
 
       {selected && (
         <div role="dialog" aria-label="Word details" className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-xl rounded-t-2xl border border-violet-400/20 bg-[#1b1726] p-4 shadow-2xl sm:bottom-4 sm:rounded-2xl">

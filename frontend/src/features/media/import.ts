@@ -4,7 +4,7 @@ import {
   type LexiconEntry, type ParsedSegment,
 } from '@shizen/engine/media/index';
 import type { MediaRow, MediaType, SentenceToken } from '@shizen/engine';
-import { putRow } from '../../services/db';
+import { putRow, softDelete } from '../../services/db';
 
 export type ImportedSegment = ParsedSegment & { tokens: SentenceToken[] };
 
@@ -101,4 +101,36 @@ export async function saveImport(
     });
   }
   return id;
+}
+
+/**
+ * Swap a media item's transcript for a new import, keeping the item, its progress
+ * status and its attached video. Old lines are soft-deleted (the deletion syncs).
+ */
+export async function replaceTranscript(
+  media: MediaRow,
+  oldSegmentIds: readonly string[],
+  prepared: PreparedImport,
+  lexicon: readonly LexiconEntry[],
+  known: ReadonlySet<string>,
+): Promise<void> {
+
+  for (const id of oldSegmentIds) await softDelete('media_segments', id);
+  for (const s of prepared.segments) {
+    await putRow('media_segments', {
+      id: crypto.randomUUID(),
+      media_id: media.id,
+      idx: s.idx,
+      start_ms: s.start_ms,
+      end_ms: s.end_ms,
+      text: s.text,
+      tokens: s.tokens,
+      speaker: s.speaker,
+    });
+  }
+  await putRow('media', {
+    ...media,
+    transcript_format: prepared.machineTranscript ? 'whisper' : prepared.transcriptFormat,
+    stats: lexicon.length > 0 ? computeMediaStats(prepared.segments, known) : null,
+  });
 }

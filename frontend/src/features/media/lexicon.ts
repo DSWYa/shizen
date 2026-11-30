@@ -1,48 +1,35 @@
 /**
  * Vocabulary lexicon + known-word set for the media feature.
  *
- * The lexicon is read from content/vocabulary.json when that file exists
- * (Workstream B). Until then the glob below matches nothing and the media
- * pages say that coverage can't be estimated. When engine/src/content.ts
- * lands, swap `loadLexicon` to use it.
+ * The lexicon comes from the bundled curriculum (`@shizen/engine/content`),
+ * loaded lazily so the media pages don't pull it into the main chunk.
+ * (An earlier version used import.meta.glob on content/vocabulary.json, which
+ * matched nothing in the CI build, so production imports were never linked.)
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { LexiconEntry } from '@shizen/engine/media/index';
+import type { VocabularyItem } from '@shizen/engine';
 import { db, getCurrentUserId } from '../../services/db';
 
-const sources = import.meta.glob('../../../../content/vocabulary.json', { import: 'default' });
-
-function toEntries(data: unknown): LexiconEntry[] {
-  const list = Array.isArray(data)
-    ? data
-    : data && typeof data === 'object'
-      ? ((data as Record<string, unknown>).items ?? (data as Record<string, unknown>).vocabulary)
-      : null;
-  if (!Array.isArray(list)) return [];
-  return list.flatMap((v): LexiconEntry[] => {
-    if (!v || typeof v !== 'object') return [];
-    const o = v as Record<string, unknown>;
-    if (typeof o.id !== 'string' || typeof o.written !== 'string' || typeof o.reading !== 'string') return [];
-    return [{
-      id: o.id,
-      written: o.written,
-      reading: o.reading,
-      alternates: Array.isArray(o.alternates) ? o.alternates.filter((a): a is string => typeof a === 'string') : undefined,
-      pos: typeof o.pos === 'string' ? o.pos : undefined,
-      meanings: Array.isArray(o.meanings) ? o.meanings.filter((m): m is string => typeof m === 'string') : undefined,
-    }];
-  });
+export function toLexicon(vocab: Iterable<VocabularyItem>): LexiconEntry[] {
+  return [...vocab].map((v) => ({
+    id: v.id,
+    written: v.written,
+    reading: v.reading,
+    alternates: v.alternates,
+    pos: v.pos,
+    meanings: v.meanings,
+  }));
 }
 
 let cache: Promise<LexiconEntry[]> | null = null;
 
-/** Load the lexicon once (lazy chunk). Resolves to [] when no vocabulary content exists yet. */
+/** Load the lexicon once (lazy chunk). */
 export function loadLexicon(): Promise<LexiconEntry[]> {
   cache ??= (async () => {
-    const load = Object.values(sources)[0];
-    if (!load) return [];
-    try { return toEntries(await load()); } catch { return []; }
+    const { content } = await import('@shizen/engine/content');
+    return toLexicon(content.vocab.values());
   })();
   return cache;
 }
