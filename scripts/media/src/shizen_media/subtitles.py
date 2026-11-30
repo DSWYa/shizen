@@ -167,7 +167,8 @@ def _strip_ass(text: str) -> str:
     return re.sub(r"\\[Nn]", "\n", "".join(out)).replace("\\h", " ")
 
 
-def parse_ass(text: str) -> list[dict]:
+def parse_ass(text: str, keep_style=None) -> list[dict]:
+    """`keep_style(style_name) -> bool` drops other events (e.g. song karaoke and signs)."""
     fmt = ["layer", "start", "end", "style", "name", "marginl", "marginr", "marginv", "effect", "text"]
     section, cues = "", []
     for line in _prepare(text).split("\n"):
@@ -187,6 +188,8 @@ def parse_ass(text: str) -> list[dict]:
         rec = dict(zip(fmt, parts))
         start, end = parse_timestamp(rec.get("start", "")), parse_timestamp(rec.get("end", ""))
         if start is None or end is None:
+            continue
+        if keep_style is not None and not keep_style((rec.get("style") or "").strip()):
             continue
         cues.append((start, end, _strip_ass(rec.get("text", "")), (rec.get("name") or "").strip() or None))
     return _finalize(cues)

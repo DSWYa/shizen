@@ -19,7 +19,9 @@ def build_bundle(
     source_format: str,
     tokenizer: str | None,
     machine_transcript: bool = False,
+    translation: dict | None = None,
 ) -> dict:
+    """`translation`: {"language", "source": "embedded"|"file", "label"} when segments carry one."""
     if source_format not in FORMATS:
         raise ValueError(f"unknown format {source_format}")
     return {
@@ -30,6 +32,7 @@ def build_bundle(
         # File name only: local paths never leave this PC.
         "source": {"file": Path(source_file).name, "format": source_format},
         "machine_transcript": machine_transcript or source_format == "whisper",
+        "translation": translation,
         "segments": [
             {
                 "idx": i,
@@ -38,6 +41,7 @@ def build_bundle(
                 "text": s["text"],
                 "speaker": s.get("speaker"),
                 "tokens": s.get("tokens"),
+                **({"translation": s.get("translation")} if translation else {}),
             }
             for i, s in enumerate(segments)
         ],

@@ -17,6 +17,7 @@ from .bundle import build_bundle, write_bundle
 from .clip import ClipError, make_clip, make_proxy, parse_time
 from .paths import PathError, Workspace, find_repo_root
 from .scan import scan
+from .translate import attach_translations, find_english
 from . import sync as subsync
 from .subtitles import parse_subtitles
 from .tokens import SPLIT_MODES, SudachiUnavailable, sudachi_tokenizer, tokenize_segments
@@ -66,7 +67,8 @@ def _cmd_tokenize(ws: Workspace, args: argparse.Namespace) -> int:
 
 
 def _tokenize_to_bundle(
-    ws: Workspace, src: Path, *, mode: str = "C", dict_name: str = "core", sudachi: bool = True, retime=None
+    ws: Workspace, src: Path, *, mode: str = "C", dict_name: str = "core", sudachi: bool = True, retime=None,
+    english: tuple[list[dict], str, str] | None = None,
 ) -> tuple[Path, int, str | None]:
     machine = False
     if src.suffix.lower() == ".json":
@@ -77,11 +79,20 @@ def _tokenize_to_bundle(
         source_name = src.name
     if retime is not None:
         segments = retime(segments)
+    translation = None
+    if english is not None:
+        en_segments, kind, label = english
+        hits = attach_translations(segments, en_segments)
+        if hits:
+            translation = {"language": "en", "source": kind, "label": label}
+            print(f"    translations: {hits} of {len(segments)} lines from English subtitles ({label})")
     tokenizer_name = None
     if sudachi:
         tokenize, tokenizer_name = sudachi_tokenizer(mode, dict_name)
         segments = tokenize_segments(segments, tokenize)
-    bundle = build_bundle(segments, source_file=source_name, source_format=fmt, tokenizer=tokenizer_name, machine_transcript=machine)
+    bundle = build_bundle(
+        segments, source_file=source_name, source_format=fmt, tokenizer=tokenizer_name, machine_transcript=machine, translation=translation
+    )
     out = write_bundle(bundle, ws.mirror(ws.bundles, src), Path(source_name).stem if fmt != "whisper" else src.stem)
     return out, len(segments), tokenizer_name
 
@@ -108,16 +119,20 @@ def _pick_subtitle(ws: Workspace, subs: list[str]) -> Path | None:
     return None
 
 
-def _sync_subtitle(ws: Workspace, media: Path, sub: Path, japanese_audio):
-    """Retime a downloaded subtitle to this release against voice activity in its Japanese audio."""
-    segments, _fmt = parse_subtitles(sub.read_text(encoding="utf-8-sig", errors="replace"), sub.name)
+def _sync_subtitle_segments(ws: Workspace, media: Path, segments: list[dict], japanese_audio, what: str):
+    """Retime subtitle segments to this release against voice activity in its Japanese audio."""
     reference = subsync.reference_from_audio(extract_audio(ws, media, japanese_audio()))
     spans = [(s["start_ms"], s["end_ms"]) for s in segments if s.get("start_ms") is not None and s.get("end_ms") is not None]
     result = subsync.align(spans, reference)
-    print(f"    sync: {result.describe()}")
+    print(f"    sync ({what}): {result.describe()}")
     if result.score < 0.6:
         print("    warning: weak match. This subtitle may be for a different cut; spot-check a clip.", file=sys.stderr)
     return (lambda segs: subsync.apply(segs, result)) if result.applied else None
+
+
+def _sync_subtitle(ws: Workspace, media: Path, sub: Path, japanese_audio):
+    segments, _fmt = parse_subtitles(sub.read_text(encoding="utf-8-sig", errors="replace"), sub.name)
+    return _sync_subtitle_segments(ws, media, segments, japanese_audio, "Japanese subtitles")
 
 
 def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
@@ -170,7 +185,20 @@ def _cmd_process(ws: Workspace, args: argparse.Namespace) -> int:
             print(f"    text: {note}")
             if args.dry_run:
                 continue
-            bundle, n, _tok = _tokenize_to_bundle(ws, source, sudachi=not args.no_sudachi, retime=retime)
+            english = None
+            if not args.no_translations:
+                sidecars = [ws.root / s for s in e.subtitles if (ws.root / s) != source]
+                try:
+                    english = find_english(media, sidecars)
+                except ClipError as exc:
+                    print(f"    translations: skipped ({exc})")
+                if english is None:
+                    print("    translations: none (no English text subtitles; image-based tracks can't be read)")
+                elif english[1] == "file" and not args.no_sync:
+                    en_sync = _sync_subtitle_segments(ws, media, english[0], japanese_audio, "English subtitles")
+                    if en_sync:
+                        english = (en_sync(english[0]), english[1], english[2])
+            bundle, n, _tok = _tokenize_to_bundle(ws, source, sudachi=not args.no_sudachi, retime=retime, english=english)
             print(f"    bundle: {ws.rel(bundle)} ({n} lines)")
             proxy = None
             if e.kind == "video" and not args.no_proxy:
@@ -250,6 +278,7 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--retranscribe", action="store_true", help="ignore an existing machine transcript")
     pr.add_argument("--no-proxy", action="store_true", help="skip the browser-friendly video copy")
     pr.add_argument("--no-sudachi", action="store_true")
+    pr.add_argument("--no-translations", action="store_true", help="don't attach English subtitle lines")
     pr.add_argument("--no-sync", action="store_true", help="keep a subtitle file's own timing")
     pr.add_argument("--dry-run", action="store_true", help="only say what would be done")
     pr.set_defaults(func=_cmd_process)

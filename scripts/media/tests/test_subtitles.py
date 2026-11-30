@@ -70,3 +70,23 @@ def test_fansub_credits_are_dropped():
     srt = "1\n00:00:01,000 --> 00:00:02,000\n本字幕由諸神字幕組出品 www.example.org\n\n2\n00:00:03,000 --> 00:00:04,000\nいらっしゃいませ\n"
     segs, _ = parse_subtitles(srt, "x.srt")
     assert [s["text"] for s in segs] == ["いらっしゃいませ"]
+
+
+ASS_EN = """[Script Info]
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""" + "".join(f"Dialogue: 0,0:00:0{i}.00,0:00:0{i}.90,Main,,0,0,0,,Line {i}\n" for i in range(1, 7)) + \
+    "Dialogue: 0,0:00:01.00,0:00:05.00,OP-R,,0,0,0,,{\\k20}la la\nDialogue: 0,0:00:02.00,0:00:03.00,Tuna,,0,0,0,,TUNA SALE\n"
+
+
+def test_english_lines_attach_by_time_and_skip_songs_and_signs():
+    from shizen_media.subtitles import parse_ass
+    from shizen_media.translate import _ass_style_filter, attach_translations
+
+    en = parse_ass(ASS_EN, keep_style=_ass_style_filter(ASS_EN))
+    assert [e["text"] for e in en] == [f"Line {i}" for i in range(1, 7)]
+    ja = [{"start_ms": 1000, "end_ms": 1950, "text": "一"}, {"start_ms": 2100, "end_ms": 3950, "text": "二"}, {"start_ms": 9000, "end_ms": 9500, "text": "無"}]
+    assert attach_translations(ja, en) == 2
+    assert ja[0]["translation"] == "Line 1"
+    assert ja[1]["translation"] == "Line 2 Line 3"
+    assert ja[2]["translation"] is None
